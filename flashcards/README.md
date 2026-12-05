@@ -2,6 +2,8 @@
 
 Create printable flashcards from Markdown using Pandoc and LaTeX.
 
+![Flashcards preview](examples/preview.png)
+
 ## Installation
 
 Requires Pandoc and a LaTeX distribution with `pdflatex` and the template's
