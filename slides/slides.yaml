@@ -1,0 +1,27 @@
+to: revealjs
+standalone: true
+embed-resources: true
+
+css:
+  - ${.}/../slides.css
+
+filters:
+  - ${.}/../filters/slides.lua
+
+html-math-method:
+  method: mathjax
+
+variables:
+  theme: white
+  width: 1280
+  height: 720
+  margin: 0.08
+  center: 0
+  transition: none
+  slideLevel: 1
+  slideNumber: true
+  incremental: false
+
+metadata:
+  title-slide-attributes:
+    class: center

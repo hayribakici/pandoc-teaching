@@ -1,0 +1,174 @@
+:root {
+    --r-background-color: #ffffff;
+    --r-main-color: #202020;
+    --r-main-font: Arial, sans-serif;
+    --r-main-font-size: 36px;
+
+    --r-heading-font: Arial, sans-serif;
+    --r-heading-color: #202020;
+    --r-heading-font-weight: 600;
+    --r-heading-text-transform: none;
+    --r-heading-text-shadow: none;
+    --r-heading-letter-spacing: normal;
+
+    --r-heading1-size: 1.6em;
+    --r-heading2-size: 1.35em;
+    --r-heading3-size: 1.1em;
+
+    --r-block-margin: 20px;
+}
+
+/* Linksbündige Folien */
+.reveal .slides {
+    text-align: left;
+}
+
+/* Überschriften */
+.reveal h1,
+.reveal h2 {
+    margin-bottom: 30px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #dddddd;
+}
+
+/* Text */
+.reveal p {
+    line-height: 1.4;
+}
+
+/* Aufzählungen */
+.reveal ul,
+.reveal ol {
+    display: block;
+    margin-left: 1.2em;
+}
+
+.reveal li {
+    margin-bottom: 0.4em;
+}
+
+/* Mathematische Formeln */
+.reveal mjx-container[display="true"],
+.reveal .MathJax_Display {
+    text-align: left !important;
+}
+
+/* Foliennummer */
+.reveal .slide-number {
+    background: transparent;
+    color: #888888;
+    font-size: 16px;
+}
+
+/* Titelfolie */
+.reveal #title-slide {
+    text-align: center;
+}
+
+.reveal #title-slide h1 {
+    font-size: 2em;
+    border: none;
+    padding: 0;
+    margin-bottom: 20px;
+}
+
+.reveal #title-slide .subtitle {
+    font-size: 1.1em;
+    color: #666666;
+    font-weight: normal;
+}
+
+/* Tafelbild: gemeinsame Layout-Eigenschaften */
+.reveal :is(.board-right, .board-left, .board-bottom, .board-full) {
+    display: grid;
+    width: 100%;
+    min-height: 0;
+    box-sizing: border-box;
+    gap: 20px;
+    align-items: stretch;
+}
+
+/* Text links, Tafelbild rechts */
+.reveal .board-right {
+    grid-template-columns: var(--sidebar-width, 25%) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+    grid-template-areas: "text board";
+}
+
+/* Tafelbild links, Text rechts */
+.reveal .board-left {
+    grid-template-columns: minmax(0, 1fr) var(--sidebar-width, 25%);
+    grid-template-rows: minmax(0, 1fr);
+    grid-template-areas: "board text";
+}
+
+/* Text oben, Tafelbild unten */
+.reveal .board-bottom {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    grid-template-areas: "text" "board";
+}
+
+/* Tafelbild ohne Textspalte */
+.reveal .board-full {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+    grid-template-areas: "board";
+}
+
+/* Begleittext */
+.reveal .board-text {
+    grid-area: text;
+    min-width: 0;
+    min-height: 0;
+    font-size: 0.55em;
+    overflow-wrap: break-word;
+}
+
+.reveal .board-bottom .board-text {
+    font-size: 1em;
+}
+
+.reveal .board-text > :first-child {
+    margin-top: 0;
+}
+
+.reveal .board-text > :last-child {
+    margin-bottom: 0;
+}
+
+/* Karierte Schreibfläche */
+.reveal .board {
+    grid-area: board;
+    min-width: 0;
+    min-height: 0;
+    box-sizing: border-box;
+    border: 1px solid #cccccc;
+    background-color: #ffffff;
+    background-image:
+        linear-gradient(#d5dfe8 1px, transparent 1px),
+        linear-gradient(90deg, #d5dfe8 1px, transparent 1px);
+    background-size: var(--board-grid-size, 25px) var(--board-grid-size, 25px);
+}
+
+.reveal .columns-20,
+.reveal .columns-40,
+.reveal .columns-50,
+.reveal .columns-60,
+.reveal .columns-80,
+.reveal .columns-3 {
+    display: grid;
+    align-items: center;
+    gap: 2rem;
+}
+
+.reveal .columns-20 { grid-template-columns: 1fr 4fr; }
+.reveal .columns-40 { grid-template-columns: 2fr 3fr; }
+.reveal .columns-50 { grid-template-columns: 1fr 1fr; }
+.reveal .columns-60 { grid-template-columns: 3fr 2fr; }
+.reveal .columns-80 { grid-template-columns: 4fr 1fr; }
+.reveal .columns-3  { grid-template-columns: repeat(3, 1fr); }
+
+.reveal .column {
+    min-width: 0;
+}
