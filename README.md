@@ -12,7 +12,7 @@ These modules build on existing tools and technologies, adapting them for everyd
 |--------|-------------|
 | [Flashcards](flashcards/README.md) | Create printable flashcards for studying and classroom support. |
 | Worksheets | Create printable worksheets using Typst. (Planned) |
-| Slides | Create classroom presentations using Reveal.js with custom styling. (Planned) |
+| [Slides](/slides/README.md) | Create classroom presentations using Reveal.js with custom styling. |
 | Exams | Create printable exams and assessments. (Planned) |
 
 ## Installation
