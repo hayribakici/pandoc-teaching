@@ -1,31 +1,36 @@
 # pandoc-flashcards
 
-A Pandoc module for creating printable flashcards from Markdown using Pandoc and LaTeX. Designed for providing hints and short explanations for studying or supporting independent learning in the classroom.
-
-## Usage
-
-Run `pandoc-flashcards example.md` to generate `example.pdf`.
+Create printable flashcards from Markdown using Pandoc and LaTeX.
 
 ## Installation
 
-Run `./install.sh` to install the Pandoc resources into `~/.pandoc/` and the `pandoc-flashcards` script into `~/.local/bin/`.
+Requires Pandoc and a LaTeX distribution with `pdflatex` and the template's
+packages. The installer reports missing dependencies.
 
-## Example
+From the repository root:
 
-Each level-1 heading (`#`) starts a new flashcard. The heading is printed on the back of the card, while the corresponding content is printed on the front.
+```sh
+./flashcards/install.sh
+```
+
+## Usage
+
+```sh
+pandoc-flashcards example.md            # creates example.pdf
+pandoc-flashcards example.md cards.pdf  # chooses the output name
+```
+
+Each `#` heading starts a card. Its title appears on both sides, with the content
+on the front by default.
 
 ```markdown
-# Hint 1
+# Linear functions
 
-Recall the general form of a linear function:
+Recall the general form:
 
 $$f(x) = mx + b$$
 
-# Hint 2
+# Slope
 
-The parameter $m$ represents the slope of the function.
-
-# Hint 3
-
-The parameter $b$ represents the y-intercept.
+The parameter $m$ represents the slope.
 ```
