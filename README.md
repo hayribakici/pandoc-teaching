@@ -4,7 +4,7 @@ Pandoc tools for creating teaching materials from Markdown.
 
 ## Modules
 
-- [Flashcards](flashcards/README.md)
+- [Flashcards](flashcards/README.md) (create flashcards with markdown)
 - Worksheets, slides, and exams (planned)
 
 ## Installation
