@@ -4,6 +4,11 @@ Create classroom presentations from Markdown using Pandoc and Reveal.js.
 
 ![Slides preview: formulas, two columns, and a board grid](examples/preview.png)
 
+## Features
+
+- Column layouts (20/80, 40/60, 50/50, 60/40, 80/20, or three equal columns).
+- Board grids on the left, right, bottom, or across the full slide width.
+
 ## Usage
 
 ```sh
