@@ -37,6 +37,12 @@ After installation, run:
 pandoc-flashcards example.md
 ```
 
+or
+
+```sh
+pandoc-slides example.md
+```
+
 See the documentation of each module for detailed usage instructions and examples.
 
 ## License
