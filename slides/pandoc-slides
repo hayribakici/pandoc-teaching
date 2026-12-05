@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+if [[ $# -ne 1 ]]; then
+    echo 'Usage: pandoc-slides INPUT.md' >&2
+    exit 1
+fi
+
+input="$1"
+filename="${input##*/}"
+output="${input%"$filename"}${filename%.*}.html"
+
+pandoc -d slides --slide-level=1 --math-method=mathml \
+    --output="$output" -- "$input"
+printf 'Created: %s\n' "$output"

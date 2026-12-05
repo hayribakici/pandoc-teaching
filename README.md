@@ -25,7 +25,7 @@ From the repository root, run:
 ./install.sh
 ```
 
-Choose `flashcards`, the first available module. The installer checks dependencies and installs the resources into Pandoc's data directory.
+Choose `flashcards` or `slides`. The installer checks dependencies and installs the resources into Pandoc's data directory.
 
 Commands go into `~/.local/bin` by default.
 

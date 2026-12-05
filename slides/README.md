@@ -9,6 +9,16 @@ Create classroom presentations from Markdown using Pandoc and Reveal.js.
 - Column layouts (20/80, 40/60, 50/50, 60/40, 80/20, or three equal columns).
 - Board grids on the left, right, bottom, or across the full slide width.
 
+## Installation
+
+From the repository root:
+
+```sh
+./slides/install.sh
+```
+
+The installer adds `pandoc-slides` to `~/.local/bin` by default.
+
 ## Usage
 
 ```sh
