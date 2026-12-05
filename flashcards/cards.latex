@@ -1,0 +1,80 @@
+\documentclass[11pt,a4paper,twoside]{article}
+\usepackage[a4paper,left=15mm,right=15mm,top=28.5mm,bottom=28.5mm,
+  headheight=0pt,headsep=0pt,footskip=0pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage[english]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{elzcards}
+\usepackage[hidelinks]{hyperref}
+\definecolor{CardInk}{HTML}{24384A}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1em}
+\setlist{nosep,leftmargin=1.4em}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+% The filter supplies dimensions for 1–10 cards in a centered 180 x 240 mm area.
+\newlength{\CardWidth}
+\newlength{\CardHeight}
+\newlength{\CardInnerWidth}
+\newlength{\CardInnerHeight}
+\setlength{\CardWidth}{$card-width$mm}
+\setlength{\CardHeight}{$card-height$mm}
+\setlength{\CardInnerWidth}{$card-inner-width$mm}
+\setlength{\CardInnerHeight}{$card-inner-height$mm}
+\FCdim{\CardWidth}{\CardHeight}
+\CardGap{0mm}
+\NoCropMarks
+% Draw complete cutting lines even for a 1 x 1 grid. Fronts are odd pages.
+\usepackage{eso-pic}
+\AddToShipoutPictureBG{%
+  \ifodd\value{page}
+    \AtPageLowerLeft{%
+      \setlength{\unitlength}{1mm}%
+      \color{black!45}\linethickness{0.1mm}%
+      \put(15,28.5){\begin{picture}(180,240)%
+        \multiput(0,0)($card-width$,0){$grid-x-lines$}{\line(0,1){240}}%
+        \multiput(0,0)(0,$card-height$){$grid-y-lines$}{\line(1,0){180}}%
+      \end{picture}}%
+    }%
+  \fi
+}
+\newsavebox{\CardContent}
+\newif\ifTitleOnly
+\newcommand{\CardFace}[3]{%
+  % #2 is only used in error messages, never printed on the card.
+  \if\relax\detokenize{#3}\relax\TitleOnlytrue\else\TitleOnlyfalse\fi
+  \begin{lrbox}{\CardContent}%
+    \begin{minipage}{\CardInnerWidth}%
+      \ifTitleOnly
+        \centering
+        {\fontsize{24}{29}\selectfont\bfseries\color{CardInk} #1\par}%
+      \else
+        {\centering\fontsize{16}{19}\selectfont\bfseries\color{CardInk} #1\par}%
+        \vspace{4mm}%
+        \raggedright\normalsize #3\par
+      \fi
+    \end{minipage}%
+  \end{lrbox}%
+  \ifdim\dimexpr\ht\CardContent+\dp\CardContent\relax>\CardInnerHeight
+    \PackageError{flashcards}{Card #2 is too tall}{Shorten the text or adjust the card size.}%
+  \fi
+  \ifTitleOnly
+    \begin{minipage}[c][\CardHeight][c]{\CardWidth}%
+      \noindent\hspace*{6mm}\usebox{\CardContent}%
+    \end{minipage}%
+  \else
+    \begin{minipage}[c][\CardHeight][t]{\CardWidth}%
+      \vspace*{5mm}\noindent\hspace*{6mm}\usebox{\CardContent}%
+    \end{minipage}%
+  \fi
+}
+\begin{document}
+$body$
+\MakeFC[columns=$card-columns$,rows=$card-rows$]
+\end{document}

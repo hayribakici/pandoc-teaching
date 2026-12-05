@@ -1,0 +1,7 @@
+from: markdown-blank_before_header
+to: latex
+standalone: true
+pdf-engine: pdflatex
+template: '${USERDATA}/templates/cards.latex'
+filters:
+  - '${USERDATA}/filters/cards.lua'
