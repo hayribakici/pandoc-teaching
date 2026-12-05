@@ -2,10 +2,18 @@
 
 Pandoc tools for creating teaching materials from Markdown.
 
+![Flashcards preview](flashcards/examples/preview.png)
+
 ## Modules
 
-- [Flashcards](flashcards/README.md) (create flashcards with markdown)
-- Worksheets, slides, and exams (planned)
+These modules build on existing tools and technologies, adapting them for everyday teaching. The focus is on simplifying the creation of materials through Markdown while adding practical, classroom-oriented features.
+
+| Module | Description |
+|--------|-------------|
+| [Flashcards](flashcards/README.md) | Create printable flashcards for studying and classroom support. |
+| Worksheets | Create printable worksheets using Typst. (Planned) |
+| Slides | Create classroom presentations using Reveal.js with custom styling. (Planned) |
+| Exams | Create printable exams and assessments. (Planned) |
 
 ## Installation
 
@@ -18,3 +26,17 @@ From the repository root, run:
 Choose `flashcards`, the first available module. The installer checks dependencies and installs the resources into Pandoc's data directory.
 
 Commands go into `~/.local/bin` by default.
+
+## Usage
+
+After installation, run:
+
+```sh
+pandoc-flashcards example.md
+```
+
+See the documentation of each module for detailed usage instructions and examples.
+
+## License
+
+See [LICENSE](LICENSE) for details.
