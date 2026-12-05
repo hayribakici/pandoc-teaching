@@ -34,3 +34,5 @@ $$f(x) = mx + b$$
 
 The parameter $m$ represents the slope.
 ```
+
+See [example.pdf](examples/example.pdf).
