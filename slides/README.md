@@ -2,15 +2,15 @@
 
 Create classroom presentations from Markdown using Pandoc and Reveal.js.
 
+![Slides preview: formulas, two columns, and a board grid](examples/preview.png)
+
 ## Usage
 
 ```sh
-pandoc-slides example.md  # creates example.html
+pandoc-slides example.md
 ```
 
-Open the HTML file in a browser. Use `---` with blank lines around it to
-separate slides. Heading-based slide breaks depend on `--slide-level`;
-see [Pandoc Reveal.js syntax](https://pandoc.org/MANUAL.html#structuring-the-slide-show).
+See [Pandoc Reveal.js syntax](https://pandoc.org/MANUAL.html#structuring-the-slide-show).
 
 ```markdown
 ---
@@ -29,3 +29,5 @@ title: Linear functions
 
 Draw the graph of $f(x) = 2x + 1$.
 ```
+
+See [example.html](examples/example.html).
