@@ -18,12 +18,12 @@
     --r-block-margin: 20px;
 }
 
-/* Linksbündige Folien */
+/* left aligned slides */
 .reveal .slides {
     text-align: left;
 }
 
-/* Überschriften */
+/* headers */
 .reveal h1,
 .reveal h2 {
     margin-bottom: 30px;
@@ -36,7 +36,7 @@
     line-height: 1.4;
 }
 
-/* Aufzählungen */
+/* enumerations */
 .reveal ul,
 .reveal ol {
     display: block;
@@ -47,20 +47,20 @@
     margin-bottom: 0.4em;
 }
 
-/* Mathematische Formeln */
+/* mathematical formulas */
 .reveal mjx-container[display="true"],
 .reveal .MathJax_Display {
     text-align: left !important;
 }
 
-/* Foliennummer */
+/* slide number */
 .reveal .slide-number {
     background: transparent;
     color: #888888;
     font-size: 16px;
 }
 
-/* Titelfolie */
+/* title slide */
 .reveal #title-slide {
     text-align: center;
 }
@@ -78,7 +78,7 @@
     font-weight: normal;
 }
 
-/* Tafelbild: gemeinsame Layout-Eigenschaften */
+/* Board layout */
 .reveal :is(.board-right, .board-left, .board-bottom, .board-full) {
     display: grid;
     width: 100%;
@@ -88,35 +88,35 @@
     align-items: stretch;
 }
 
-/* Text links, Tafelbild rechts */
+/* Text left, board right */
 .reveal .board-right {
     grid-template-columns: var(--sidebar-width, 25%) minmax(0, 1fr);
     grid-template-rows: minmax(0, 1fr);
     grid-template-areas: "text board";
 }
 
-/* Tafelbild links, Text rechts */
+/* board left, Text right */
 .reveal .board-left {
     grid-template-columns: minmax(0, 1fr) var(--sidebar-width, 25%);
     grid-template-rows: minmax(0, 1fr);
     grid-template-areas: "board text";
 }
 
-/* Text oben, Tafelbild unten */
+/* Text top, board bottom */
 .reveal .board-bottom {
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto minmax(0, 1fr);
     grid-template-areas: "text" "board";
 }
 
-/* Tafelbild ohne Textspalte */
+/* board w/o text column */
 .reveal .board-full {
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: minmax(0, 1fr);
     grid-template-areas: "board";
 }
 
-/* Begleittext */
+/* board text */
 .reveal .board-text {
     grid-area: text;
     min-width: 0;
@@ -137,7 +137,7 @@
     margin-bottom: 0;
 }
 
-/* Karierte Schreibfläche */
+/* boxed area */
 .reveal .board {
     grid-area: board;
     min-width: 0;
