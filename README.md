@@ -4,6 +4,8 @@ Pandoc tools for creating teaching materials from Markdown.
 
 ![Flashcards preview](flashcards/examples/preview.png)
 
+![Slides preview](slides/examples/preview.png)
+
 ## Modules
 
 These modules build on existing tools and technologies, adapting them for everyday teaching. The focus is on simplifying the creation of materials through Markdown while adding practical, classroom-oriented features.
