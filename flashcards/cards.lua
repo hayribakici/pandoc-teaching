@@ -1,3 +1,6 @@
+-- Maintained by hayribakici
+-- See LICENSE in the project root for the full license text.
+
 local stringify = pandoc.utils.stringify
 
 local function fail(message)

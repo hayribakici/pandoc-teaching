@@ -1,4 +1,7 @@
 #!/bin/bash
+# Maintained by hayribakici
+# See LICENSE in the project root for the full license text.
+
 
 PS3="Choose a module to install: "
 

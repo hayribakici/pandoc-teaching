@@ -1,4 +1,7 @@
 #!/usr/bin/env bash
+# Maintained by hayribakici
+# See LICENSE in the project root for the full license text.
+
 set -euo pipefail
 
 if [[ $# -ne 1 ]]; then

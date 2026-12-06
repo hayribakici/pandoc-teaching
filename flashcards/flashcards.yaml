@@ -1,3 +1,6 @@
+# Maintained by hayribakici
+# See LICENSE in the project root for the full license text.
+
 from: markdown-blank_before_header
 to: latex
 standalone: true

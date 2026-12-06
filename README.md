@@ -45,6 +45,13 @@ pandoc-slides example.md
 
 See the documentation of each module for detailed usage instructions and examples.
 
+## Development
+
+This project was developed with AI assistance and is maintained by hayribakici.
+
 ## License
 
-See [LICENSE](LICENSE) for details.
+This project is licensed under the GNU General Public License version 3 only.
+See [LICENSE](LICENSE) for the full text.
+
+Third-party components retain their respective licenses.
