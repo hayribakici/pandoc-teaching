@@ -47,7 +47,7 @@ $$g(x) = -x + 3$$
 | [Move]{.fragment .highlight-current-row} | Move right $1$ and up $2$ to reach $(1, 3)$. |
 | [Connect]{.fragment .highlight-current-row} | Draw the line through both points. |
 
-: {color=green widths="25 75"}
+: {widths="25 75"}
 
 ::: {.center}
 Which point comes next?
@@ -78,7 +78,7 @@ Draw $f(x) = 2x + 1$.
 - [ ] Draw a line through the points.
 :::
 
-::: {.board}
+::: {.board .grid}
 :::
 ::::
 
