@@ -66,6 +66,13 @@ Write the coordinates of two more points on the line.
 
 ---
 
+## GeoGebra
+
+::: {.geogebra id=gnah5zmk}
+:::
+
+---
+
 ## Draw a graph {timer="03:00"}
 
 :::: {.board-right}
