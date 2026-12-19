@@ -10,6 +10,7 @@ incremental: false
 css:
   - '${USERDATA}/base.css'
   - '${USERDATA}/boards.css'
+  - '${USERDATA}/print.css'
 
 filters:
   - '${USERDATA}/filters/boards.lua'

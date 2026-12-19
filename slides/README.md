@@ -114,4 +114,20 @@ scale with the slide, so a millimeter grid has no fixed physical dimensions.
 Run `pandoc-slides slides/examples/boards.md` to try
 [one classroom activity per surface](examples/boards.md).
 
+## Screen and print
+
+Use `.screen-only` for a classroom prompt and `.print-only` for its paper
+alternative. To preview the print layout, open the HTML file with
+`?print-pdf` appended to its URL, before any slide number.
+
+```markdown
+::: {.screen-only}
+Which point comes next?
+:::
+
+::: {.print-only}
+Write the coordinates of two more points on the line.
+:::
+```
+
 For more options, see [Pandoc's slide syntax](https://pandoc.org/MANUAL.html#structuring-the-slide-show).

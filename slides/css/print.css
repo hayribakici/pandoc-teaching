@@ -1,0 +1,24 @@
+/*
+ * Maintained by hayribakici
+ * See LICENSE in the project root for the full license text.
+ */
+
+/* Reveal measures the print layout on screen before the print dialog opens. */
+@media screen {
+    html:not(.reveal-print) .reveal .print-only,
+    .reveal-print .reveal .screen-only {
+        display: none !important;
+    }
+}
+
+@media print {
+    .reveal .screen-only {
+        display: none !important;
+    }
+
+    .reveal .slides img {
+        max-height: 350px !important;
+        max-width: 100% !important;
+        object-fit: contain;
+    }
+}
