@@ -45,3 +45,29 @@ show_path_hint() {
         *) printf '\nAdd this line to your shell configuration, then open a new terminal:\n\n  export PATH=%q:"$PATH"\n' "$1" ;;
     esac
 }
+
+# Checks for checksum matches of a file
+matches_sha256() {
+    [[ -f "$1" ]] &&
+        printf '%s  %s\n' "$2" "$1" | shasum -a 256 -c --status
+}
+
+download_asset() (
+    local url="$1" file="$2" checksum="$3" tmp
+
+    if matches_sha256 "$file" "$checksum"; then
+        return 0
+    fi
+
+    tmp=$(mktemp "$file.XXXXXX") || return 1
+    trap 'rm -f -- "$tmp"' EXIT
+
+    curl -fsSL -o "$tmp" "$url" || return 1
+
+    if ! matches_sha256 "$tmp" "$checksum"; then
+        echo "Checksum mismatch: $url" >&2
+        return 1
+    fi
+
+    mv -- "$tmp" "$file"
+)
