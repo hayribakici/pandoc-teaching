@@ -598,7 +598,7 @@ width: 1em;
 height: 1em;
 margin: 0 0.4em 0 -1.4em;
 vertical-align: -0.15em;
-accent-color: #22863a;
+accent-color: var(--accent, #22863a);
 }
 
 & > :nth-child(1 of .fragment:not(.visible)) > :is(label, p) {
@@ -612,7 +612,8 @@ color: #707070;
   <style type="text/css">
 
 .reveal .slides table:not(.hljs-ln) {
---table-color: #4385c6;
+--table-color: var(--accent, #4385c6);
+--table-check: color-mix(in srgb, var(--accent) 65%, black);
 --header: color-mix(in srgb, var(--table-color) 35%, white);
 --rule: color-mix(in srgb, var(--table-color) 20%, #edf0f3);
 --active: color-mix(in srgb, var(--table-color) 25%, white);
@@ -660,7 +661,7 @@ content: "✓";
 position: absolute;
 top: 0.2em;
 right: 0.4em;
-color: #22863a;
+color: var(--table-check, #22863a);
 font-weight: bold;
 }
 }

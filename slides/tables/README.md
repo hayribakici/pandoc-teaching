@@ -11,20 +11,24 @@ lang: en-US
 | Discuss  | 10 min |
 | Write    | 15 min |
 | Review   |  5 min |
-
-: {color=orange}
 ```
 
-Currently, supporting eight preset table colors:
+## Options
+
+Tables inherit the [presentation accent](../README.md#quick-start) and default to blue.
+Use a preset or a quoted hex color for either `accent` or `color`.
 
 ![Eight preset table colors and one custom hex color](../examples/tables.png)
 
+Leave a blank line before the `: {...}` line.
+
 | Option | Example |
 | --- | --- |
-| Preset | `color=blue` (default), `orange`, `purple`, `red`, `green`, `brown`, `teal`, `yellow` |
-| Custom color | `color="#B53384"` or `color="#369"` |
-| Table width | `width="90%"` |
-| Column proportions | `widths="1 3"` (25% and 75%) |
+| Presets | `blue`, `orange`, `purple`, `red`, `green`, `brown`, `teal`, `yellow` |
+| Override for one table | `: {color=orange}` |
+| Custom color | `: {color="#B53384"}` or `: {color="#369"}` |
+| Table width | `: {width="90%"}` |
+| Column proportions | `: {widths="1 3"}` (25% and 75%) |
 | [Visibility](../print/README.md) | `.screen-only` or `.print-only` |
 
 ## Highlighting a row

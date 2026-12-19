@@ -18,6 +18,7 @@ css:
   - '${USERDATA}/print.css'
 
 filters:
+  - '${USERDATA}/filters/colors.lua'
   - '${USERDATA}/filters/boards.lua'
   - '${USERDATA}/filters/tables.lua'
   - '${USERDATA}/filters/geogebra.lua'

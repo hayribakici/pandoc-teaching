@@ -5,7 +5,8 @@
 
 /* Keep Reveal's code line numbers out of the lesson table styles. */
 .reveal .slides table:not(.hljs-ln) {
-    --table-color: #4385c6;
+    --table-color: var(--accent, #4385c6);
+    --table-check: color-mix(in srgb, var(--accent) 65%, black);
     --header: color-mix(in srgb, var(--table-color) 35%, white);
     --rule: color-mix(in srgb, var(--table-color) 20%, #edf0f3);
     --active: color-mix(in srgb, var(--table-color) 25%, white);
@@ -63,7 +64,7 @@
             position: absolute;
             top: 0.2em;
             right: 0.4em;
-            color: #22863a;
+            color: var(--table-check, #22863a);
             font-weight: bold;
         }
     }

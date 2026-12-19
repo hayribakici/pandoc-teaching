@@ -19,7 +19,7 @@ data_dir="$(pandoc_data_dir)"
 mkdir -p "$data_dir/filters" "$data_dir/defaults" "$data_dir/vendor" "$bin_dir"
 
 install -m 644 "$script_dir"/{css,boards,lists,tables,timer}/*.css "$data_dir/"
-install -m 644 "$script_dir"/{boards,geogebra,tables,timer}/*.lua "$data_dir/filters/"
+install -m 644 "$script_dir/colors.lua" "$script_dir"/{boards,geogebra,tables,timer}/*.lua "$data_dir/filters/"
 install -m 644 "$script_dir"/timer/*.{js,mp3} "$data_dir/"
 install -m 644 "$script_dir/lists/lists.html" "$data_dir/"
 install -m 644 "$script_dir/slides.yaml" "$data_dir/defaults/slides.yaml"
