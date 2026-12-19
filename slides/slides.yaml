@@ -8,10 +8,11 @@ slide-level: 1
 incremental: false
 
 css:
-  - ${.}/../slides.css
+  - '${USERDATA}/base.css'
+  - '${USERDATA}/boards.css'
 
 filters:
-  - ${.}/../filters/slides.lua
+  - '${USERDATA}/filters/boards.lua'
 
 html-math-method:
   method: mathml

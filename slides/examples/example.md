@@ -43,13 +43,13 @@ $$g(x) = -x + 3$$
 ::: {.board-text}
 Draw $f(x) = 2x + 1$.
 
-1. Draw and label the axes.
+1. Label the axes and choose a scale.
 2. Mark $(0, 1)$.
 3. Move right $1$ and up $2$.
 4. Draw a line through the points.
 :::
 
-::: {.board}
+::: {.board .coordinates}
 :::
 ::::
 

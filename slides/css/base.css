@@ -1,0 +1,99 @@
+/*
+ * Maintained by hayribakici
+ * See LICENSE in the project root for the full license text.
+ */
+
+/* Reveal.js theme */
+:root {
+    --r-background-color: #ffffff;
+    --r-main-color: #202020;
+    --r-main-font: Arial, sans-serif;
+    --r-main-font-size: 36px;
+
+    --r-heading-font: Arial, sans-serif;
+    --r-heading-color: #202020;
+    --r-heading-font-weight: 600;
+    --r-heading-text-transform: none;
+    --r-heading-text-shadow: none;
+    --r-heading-letter-spacing: normal;
+
+    --r-heading1-size: 1.6em;
+    --r-heading2-size: 1.35em;
+    --r-heading3-size: 1.1em;
+
+    --r-block-margin: 20px;
+}
+
+/* Slide layout and typography */
+.reveal .slides {
+    text-align: left;
+}
+
+.reveal h1,
+.reveal h2 {
+    margin-bottom: 30px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #dddddd;
+}
+
+.reveal p {
+    line-height: 1.4;
+}
+
+.reveal ul,
+.reveal ol {
+    display: block;
+    margin-left: 1.2em;
+}
+
+.reveal li {
+    margin-bottom: 0.4em;
+}
+
+.reveal .slide-number {
+    background: transparent;
+    color: #888888;
+    font-size: 16px;
+}
+
+.reveal .slides .center,
+.reveal #title-slide {
+    text-align: center;
+}
+
+/* Title slide */
+.reveal #title-slide h1 {
+    font-size: 2em;
+    border: none;
+    padding: 0;
+    margin-bottom: 20px;
+}
+
+.reveal #title-slide .subtitle {
+    font-size: 1.1em;
+    color: #666666;
+    font-weight: normal;
+}
+
+/* Column layouts */
+.reveal .columns-20,
+.reveal .columns-40,
+.reveal .columns-50,
+.reveal .columns-60,
+.reveal .columns-80,
+.reveal .columns-3 {
+    display: grid;
+    align-items: center;
+    gap: 2rem;
+}
+
+.reveal .columns-20 { grid-template-columns: 1fr 4fr; }
+.reveal .columns-40 { grid-template-columns: 2fr 3fr; }
+.reveal .columns-50 { grid-template-columns: 1fr 1fr; }
+.reveal .columns-60 { grid-template-columns: 3fr 2fr; }
+.reveal .columns-80 { grid-template-columns: 4fr 1fr; }
+.reveal .columns-3  { grid-template-columns: repeat(3, 1fr); }
+
+.reveal .column {
+    min-width: 0;
+}

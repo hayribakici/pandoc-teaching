@@ -18,8 +18,8 @@ data_dir="$(pandoc_data_dir)"
 
 mkdir -p "$data_dir/filters" "$data_dir/defaults" "$bin_dir"
 
-install -m 644 "$script_dir/slides.css" "$data_dir/slides.css"
-install -m 644 "$script_dir/slides.lua" "$data_dir/filters/slides.lua"
+install -m 644 "$script_dir"/css/*.css "$data_dir/"
+install -m 644 "$script_dir"/filters/*.lua "$data_dir/filters/"
 install -m 644 "$script_dir/slides.yaml" "$data_dir/defaults/slides.yaml"
 install -m 755 "$script_dir/pandoc-slides" "$bin_dir/pandoc-slides"
 

@@ -1,0 +1,153 @@
+/*
+ * Maintained by hayribakici
+ * See LICENSE in the project root for the full license text.
+ */
+
+/* Board layouts */
+.reveal :is(.board-right, .board-left, .board-bottom, .board-full) {
+    display: grid;
+    width: 100%;
+    min-height: 0;
+    box-sizing: border-box;
+    gap: 20px;
+    align-items: stretch;
+}
+
+.reveal .board-right {
+    grid-template-columns: var(--sidebar-width, 25%) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+    grid-template-areas: "text board";
+}
+
+.reveal .board-left {
+    grid-template-columns: minmax(0, 1fr) var(--sidebar-width, 25%);
+    grid-template-rows: minmax(0, 1fr);
+    grid-template-areas: "board text";
+}
+
+.reveal .board-bottom {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    grid-template-areas: "text" "board";
+}
+
+.reveal .board-full {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+    grid-template-areas: "board";
+}
+
+.reveal .board-text {
+    grid-area: text;
+    min-width: 0;
+    min-height: 0;
+    font-size: 0.55em;
+    overflow-wrap: break-word;
+}
+
+.reveal .board-bottom .board-text {
+    font-size: 1em;
+}
+
+.reveal .board-text > :first-child {
+    margin-top: 0;
+}
+
+.reveal .board-text > :last-child {
+    margin-bottom: 0;
+}
+
+/* Writing surfaces. A plain board keeps the original square grid. */
+.reveal .board {
+    --step: var(--board-grid-size, 25px);
+    --grid: #d5dfe8;
+    --horizontal: linear-gradient(var(--grid) 1px, transparent 1px);
+    --vertical: linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    grid-area: board;
+    min-width: 0;
+    min-height: 0;
+    box-sizing: border-box;
+    border: 1px solid #cccccc;
+    background-color: white;
+    background-image: var(--horizontal), var(--vertical);
+    background-size: var(--step) var(--step);
+    print-color-adjust: exact;
+}
+
+.reveal .board.blank {
+    background-image: none;
+}
+
+.reveal .board:is(.lined, .lined-margin) {
+    --step: var(--board-grid-size, 40px);
+    --grid: #b7cde0;
+    background-image: var(--horizontal);
+}
+
+.reveal .board.lined-margin {
+    background-image: linear-gradient(90deg, transparent 8%, #dd9393 8% calc(8% + 1px),
+        transparent calc(8% + 1px)), var(--horizontal);
+    background-size: 100% 100%, 100% var(--step);
+}
+
+.reveal .board.dotted {
+    background-image: radial-gradient(circle, #91a9be 1.5px, transparent 2px);
+}
+
+/* Five subdivisions per major square, independent of projector size. */
+.reveal .board.millimeter {
+    --grid: #e2ebf2;
+    --minor: calc(var(--step) / 5);
+    background-image:
+        linear-gradient(#a6bfd3 1px, transparent 1px),
+        linear-gradient(90deg, #a6bfd3 1px, transparent 1px),
+        var(--horizontal), var(--vertical);
+    background-size: var(--step) var(--step), var(--step) var(--step),
+        var(--minor) var(--minor), var(--minor) var(--minor);
+}
+
+/* Center the grid intersection on the axes even on a partial square. */
+.reveal .board.coordinates {
+    --origin: calc(50% + var(--step) / 2);
+    background-image:
+        linear-gradient(#54718b, #54718b), linear-gradient(#54718b, #54718b),
+        var(--horizontal), var(--vertical);
+    background-size: 100% 2px, 2px 100%, var(--step) var(--step), var(--step) var(--step);
+    background-position: center, center, 0 var(--origin), var(--origin) 0;
+    background-repeat: no-repeat, no-repeat, repeat, repeat;
+}
+
+.reveal .board.isometric {
+    --lines: var(--grid) 50% calc(50% + 1px), transparent calc(50% + 1px) calc(50% + var(--step));
+    background-size: 100% 100%;
+    background-image:
+        repeating-linear-gradient(30deg, var(--lines)),
+        repeating-linear-gradient(150deg, var(--lines)),
+        repeating-linear-gradient(90deg, var(--lines));
+}
+
+.reveal .board.polar {
+    /* A line through the center makes two rays of constant thickness. */
+    --ray: transparent calc(50% - 1px), #abc2d6 50%, transparent calc(50% + 1px);
+    background-size: 100% 100%;
+    background-image:
+        linear-gradient(0deg, var(--ray)), linear-gradient(15deg, var(--ray)),
+        linear-gradient(30deg, var(--ray)), linear-gradient(45deg, var(--ray)),
+        linear-gradient(60deg, var(--ray)), linear-gradient(75deg, var(--ray)),
+        linear-gradient(90deg, var(--ray)), linear-gradient(105deg, var(--ray)),
+        linear-gradient(120deg, var(--ray)), linear-gradient(135deg, var(--ray)),
+        linear-gradient(150deg, var(--ray)), linear-gradient(165deg, var(--ray)),
+        repeating-radial-gradient(circle, var(--grid) 0 1px, transparent 1px var(--step));
+}
+
+/* Distribute complete five-line staves over the available height. */
+.reveal .board.staff {
+    --step: var(--board-grid-size, 16px);
+    background-image:
+        linear-gradient(white 20%, transparent 20% 80%, white 80%),
+        repeating-linear-gradient(#6a7c8b 50% calc(50% + 1px),
+            transparent calc(50% + 1px) calc(50% + var(--step)));
+    background-size: 100% calc(9 * var(--step));
+    background-repeat: space;
+    background-position: center;
+}
