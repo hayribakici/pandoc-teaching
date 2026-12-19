@@ -9,8 +9,8 @@ bin_dir="${BIN_DIR:-$HOME/.local/bin}"
 
 source "$script_dir/../utils.sh"
 
-if ! check_commands pandoc curl; then
-    echo 'Install Pandoc and libcurl, then run this installer again.' >&2
+if ! check_commands pandoc curl shasum; then
+    echo 'Install the missing commands, then run this installer again.' >&2
     exit 1
 fi
 
@@ -24,11 +24,6 @@ install -m 644 "$script_dir"/timer/*.js "$data_dir/"
 install -m 644 "$script_dir/slides.yaml" "$data_dir/defaults/slides.yaml"
 install -m 755 "$script_dir/pandoc-slides" "$bin_dir/pandoc-slides"
 
-printf 'Installed slide resources in %s and pandoc-slides in %s.\n' "$data_dir" "$bin_dir"
-show_path_hint "$bin_dir"
-
-printf 'Downloading EasyTimer.js and DSEG font family'
-
 download_asset \
     "https://cdn.jsdelivr.net/npm/easytimer.js@4.6.0/dist/easytimer.min.js" \
     "$data_dir/vendor/easytimer.min.js" \
@@ -38,3 +33,6 @@ download_asset \
     "https://cdn.jsdelivr.net/npm/dseg@0.46.0/fonts/DSEG7-Classic/DSEG7Classic-Bold.woff2" \
     "$data_dir/vendor/DSEG7Classic-Bold.woff2" \
     "ec2e7499bc8ac8f8225e1fb6a5d45ff6083c6e2b0efbaf99d37fa7b42a5767ff"
+
+printf 'Installed slide resources in %s and pandoc-slides in %s.\n' "$data_dir" "$bin_dir"
+show_path_hint "$bin_dir"
