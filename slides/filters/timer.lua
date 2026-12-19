@@ -1,0 +1,31 @@
+local needs_timer = false
+
+function Header(el)
+  local timer = el.attributes.timer
+  if not timer then return end
+
+  assert(timer:match("^%d+:[0-5]%d$"), "Timer: expected MM:SS, e.g. 05:00")
+  needs_timer = true
+end
+
+function Meta(meta)
+  if not needs_timer then return end
+
+  local includes = meta["header-includes"]
+  if pandoc.utils.type(includes) ~= "List" then
+    includes = pandoc.List{includes}
+  end
+
+  local dir = PANDOC_STATE.user_data_dir
+  local link = '<link rel="stylesheet" href="' .. dir .. '/timer.css">'
+  local script = '<script src="' .. dir .. '/vendor/easytimer.min.js"></script>'
+  local timer_js = '<script src="' .. dir .. '/timer.js"></script>'
+
+  includes:insert(pandoc.MetaBlocks{
+    pandoc.RawBlock("html", link),
+    pandoc.RawBlock("html", script),
+    pandoc.RawBlock("html", timer_js)
+  })
+  meta["header-includes"] = includes
+  return meta
+end

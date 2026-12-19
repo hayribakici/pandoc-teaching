@@ -17,6 +17,7 @@ filters:
   - '${USERDATA}/filters/boards.lua'
   - '${USERDATA}/filters/tables.lua'
   - '${USERDATA}/filters/geogebra.lua'
+  - '${USERDATA}/filters/timer.lua'
 
 html-math-method:
   method: mathml

@@ -1,0 +1,25 @@
+@font-face {
+    font-family: "DSEG7";
+    src: url("vendor/DSEG7Classic-Bold.woff2") format("woff2");
+    font-weight: bold;
+}
+
+.reveal .timer-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 16px;
+}
+
+.reveal .timer {
+    margin-left: auto;
+    flex-shrink: 0;
+
+    font: bold 1.25em/1.1 "DSEG7", monospace;
+    color: white;
+    background: black;
+    padding: 0.2em 0.35em;
+    border: 0;
+    border-radius: 0.15em;
+    cursor: pointer;
+}
