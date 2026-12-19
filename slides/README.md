@@ -12,13 +12,9 @@ Turn a Markdown lesson into a standalone Reveal.js presentation.
 | **[Countdown timer](timer/README.md)** | **[GeoGebra](geogebra/README.md)** |
 | [![Two independent countdowns](examples/timer.png)](timer/README.md) | [![An interactive GeoGebra graph](examples/geogebra.png)](geogebra/README.md) |
 
-## Writing and layout
+## [Columns and alignment](columns/README.md)
 
-| [Slides and formulas](examples/README.md) | [Columns and alignment](columns/README.md) |
-| :---: | :---: |
-| [![A formula rendered with MathML](examples/formulas.png)](examples/README.md) | [![Two functions side by side](examples/columns.png)](columns/README.md) |
-| **[On screen](print/README.md)** | **[In print](print/README.md)** |
-| [![A question for the class](examples/screen.png)](print/README.md) | [![The same exercise with space for answers](examples/print.png)](print/README.md) |
+[![Two functions side by side](examples/columns.png)](columns/README.md)
 
 ## Quick start
 

@@ -926,7 +926,7 @@ to reach
 </tr>
 </tbody>
 </table>
-<div class="center screen-only">
+<div class="center">
 <p>Which point comes next?</p>
 </div>
 <div class="print-only">
@@ -1188,6 +1188,13 @@ so:</p>
           RevealZoom
         ]
       });
+    </script>
+    <script>
+      if (Reveal.getConfig().view === 'print') {
+        document.querySelectorAll('.reveal .slides .fragment').forEach(
+          step => step.classList.remove('fragment')
+        );
+      }
     </script>
     </body>
 </html>

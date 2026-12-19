@@ -33,6 +33,15 @@ variables:
   controls: false
   controlsTutorial: false
   progress: false
+  # Print all steps together without triggering animations or completion marks.
+  include-after: |
+    <script>
+      if (Reveal.getConfig().view === 'print') {
+        document.querySelectorAll('.reveal .slides .fragment').forEach(
+          step => step.classList.remove('fragment')
+        );
+      }
+    </script>
 
 metadata:
   title-slide-attributes:

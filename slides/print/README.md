@@ -2,6 +2,9 @@
 
 [← Slides](../README.md)
 
+Print shows all steps together by default. Use `.screen-only` or `.print-only`
+when the handout needs different content.
+
 ```markdown
 ## Practice
 

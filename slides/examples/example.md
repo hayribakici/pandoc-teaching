@@ -48,7 +48,7 @@ $$g(x) = -x + 3$$
 
 : {color=green widths="25 75"}
 
-::: {.center .screen-only}
+::: {.center}
 Which point comes next?
 :::
 

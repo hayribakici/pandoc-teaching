@@ -1,6 +1,6 @@
 # Countdown timer
 
-Use `timer="MM:SS"`. Minutes can exceed 59.
+Use `timer="MM:SS"`.
 
 | Markdown | Description | Screenshot |
 | --- | --- | --- |
