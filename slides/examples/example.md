@@ -1,6 +1,7 @@
 ---
 title: Linear functions
 subtitle: Slope and y-intercept
+accent: purple
 ---
 
 ## The general form
