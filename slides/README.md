@@ -6,10 +6,12 @@ Create a standalone Reveal.js presentation from Markdown with Pandoc.
 
 ## Installation and usage
 
-With Pandoc installed, run these commands from the repository root.
-The installer copies the files in `slides/css/` directly into the root of
-Pandoc's data directory. Lua filters go in `filters/`, and `slides.yaml` goes
-in `defaults/`. The command goes in `~/.local/bin` by default.
+Run these commands from the repository root with Pandoc, `curl` and `shasum`
+installed. The first installation downloads EasyTimer.js and the DSEG7 font.
+
+The installer places CSS and JavaScript in the root of Pandoc's data directory,
+Lua filters in `filters/`, `slides.yaml` in `defaults/` and downloaded files in
+`vendor/`. The command goes in `~/.local/bin` by default.
 
 ```sh
 ./slides/install.sh
@@ -53,10 +55,15 @@ numbers. Navigation arrows and the progress bar are hidden. Values under
 `variables` take precedence over a lesson's YAML header. After editing the
 project's slide resources, rerun `./slides/install.sh` to update the installed copies.
 
-Pandoc embeds the [stylesheets](css/) in the order listed in `slides.yaml`.
-Edit `base.css` for typography and columns, `boards.css` for board layouts and
-surfaces, `tables.css` for tables and row highlights, and `print.css` for
-screen and print alternatives.
+## Project layout
+
+Each feature keeps its Lua filter and any related CSS or JavaScript together
+in [boards/](boards/), [geogebra/](geogebra/), [tables/](tables/) or [timer/](timer/).
+Shared styles live in [css/base.css](css/base.css) for typography and columns
+and [css/print.css](css/print.css) for screen and print alternatives.
+
+Pandoc embeds the stylesheets listed in `slides.yaml` in order. The timer
+filter adds its own stylesheet and scripts only to decks with a timer.
 
 ## Code and diagrams
 
