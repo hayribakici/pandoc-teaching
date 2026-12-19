@@ -16,7 +16,9 @@ in `defaults/`. The command goes in `~/.local/bin` by default.
 pandoc-slides slides/examples/example.md
 ```
 
-Open [example.html](examples/example.html) in a browser.
+Open [example.html](examples/example.html) in a browser. On slide 4, use the
+right and left arrow keys to step through the table. The
+[Markdown source](examples/example.md) also shows formulas, columns and boards.
 
 ## Writing slides
 
@@ -50,6 +52,11 @@ The [presentation settings](slides.yaml) use a 1280 × 720 canvas with slide
 numbers. Navigation arrows and the progress bar are hidden. Values under
 `variables` take precedence over a lesson's YAML header. After editing the
 project's slide resources, rerun `./slides/install.sh` to update the installed copies.
+
+Pandoc embeds the [stylesheets](css/) in the order listed in `slides.yaml`.
+Edit `base.css` for typography and columns, `boards.css` for board layouts and
+surfaces, `tables.css` for tables and row highlights, and `print.css` for
+screen and print alternatives.
 
 ## Columns and alignment
 
@@ -113,6 +120,59 @@ scale with the slide, so a millimeter grid has no fixed physical dimensions.
 
 Run `pandoc-slides slides/examples/boards.md` to try
 [one classroom activity per surface](examples/boards.md).
+
+## Tables
+
+Every Markdown table is compact by default. A plain table has a pastel blue
+header and alternating white and pale blue rows. To change the color, leave
+a blank line after the table and add a line beginning with `:`.
+
+```markdown
+| Activity |   Time |
+|----------|-------:|
+| Read     |  5 min |
+| Discuss  | 10 min |
+| Write    | 15 min |
+| Review   |  5 min |
+
+: {color=orange}
+```
+
+Choose `blue`, `orange`, `purple`, `red`, `green`, `brown`, `teal` or `yellow`.
+For a custom color, use a three- or six-digit hex code such as
+`: {color="#B53384"}`. The header, stripes, separators and active row all
+use shades of that color.
+
+![Eight preset table colors and one custom hex color](examples/tables.png)
+
+Color and sizing are independent. Set `width` for the whole table and
+`widths` for fixed column proportions. Use one positive weight per column.
+For example, `1 3` and `25 75` give the same split. With column weights, the
+table fills the available width unless you specify a different `width`.
+
+Put visibility classes on the same line as the other table attributes.
+For example, `: {.screen-only color=purple}` shows a purple table on screen
+and `: {.print-only}` shows a table only in print.
+
+### Highlighting rows
+
+```markdown
+| Step | Activity |
+|------|----------|
+| [Read]{.row-done} | Identify the slope. |
+| [Start]{.row-active} | Mark the y-intercept. |
+| [Move]{.fragment .highlight-current-row} | Use the slope to find a second point. |
+| [Connect]{.fragment .highlight-current-row} | Draw the line. |
+
+: {color=green width="90%" widths="1 3"}
+```
+
+Mark text in one cell to control the whole row. All rows stay readable.
+
+- `.row-done` fades a completed row and adds a checkmark.
+- `.row-active` highlights the starting row. Neither static marker adds a step.
+- `.fragment .highlight-current-row` moves the highlight on the next step.
+  The previous row fades and gains a checkmark. Stepping back restores it.
 
 ## Screen and print
 

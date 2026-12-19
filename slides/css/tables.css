@@ -1,0 +1,70 @@
+/*
+ * Maintained by hayribakici
+ * See LICENSE in the project root for the full license text.
+ */
+
+/* Keep Reveal's code line numbers out of the lesson table styles. */
+.reveal .slides table:not(.hljs-ln) {
+    --table-color: #4385c6;
+    --header: color-mix(in srgb, var(--table-color) 35%, white);
+    --rule: color-mix(in srgb, var(--table-color) 20%, #edf0f3);
+    --active: color-mix(in srgb, var(--table-color) 25%, white);
+
+    color: #202020;
+    background: white;
+    font-size: 0.8em;
+    line-height: 1.2;
+    print-color-adjust: exact;
+
+    & :is(th, td) {
+        padding: 0.2em 0.4em;
+        border-bottom: 1px solid var(--rule);
+        vertical-align: top;
+    }
+
+    & thead {
+        background-color: var(--header);
+    }
+
+    & tbody tr:nth-child(even) {
+        --stripe: color-mix(in srgb, var(--table-color) 10%, white);
+        background-color: var(--stripe);
+    }
+
+    /* Reveal steps through highlights without hiding the row text. */
+    & .fragment.highlight-current-row {
+        opacity: 1;
+        visibility: inherit;
+    }
+
+    & tbody tr:has(.row-active, .highlight-current-row.visible) {
+        background-color: var(--active);
+    }
+
+    /* Reserve the checkmark's space before the first step. */
+    & tbody tr:has(.row-done, .row-active, .highlight-current-row) > td:last-child {
+        position: relative;
+        padding-right: 1.8em;
+    }
+
+    /* Restore the stripe when a row is complete. Extra fragments in the
+       same row keep it active until the presentation moves on. */
+    & tbody tr:is(
+        :has(.row-done),
+        :has(.row-active):has(~ tr .highlight-current-row.visible),
+        :has(.highlight-current-row.visible):not(:has(.current-fragment))
+    ) {
+        background-color: var(--stripe, transparent);
+        opacity: 0.55;
+        transition: opacity 0.3s ease;
+
+        & > td:last-child::after {
+            content: "✓";
+            position: absolute;
+            top: 0.2em;
+            right: 0.4em;
+            color: #22863a;
+            font-weight: bold;
+        }
+    }
+}

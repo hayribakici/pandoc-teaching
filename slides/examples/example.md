@@ -37,6 +37,27 @@ $$g(x) = -x + 3$$
 
 ---
 
+## Plan the graph of $f(x) = 2x + 1$
+
+| Step | What to do |
+|------|------------|
+| [Read]{.row-done} | Identify the slope and the y-intercept. |
+| [Start]{.row-active} | Mark the point $(0, 1)$. |
+| [Move]{.fragment .highlight-current-row} | Move right $1$ and up $2$ to reach $(1, 3)$. |
+| [Connect]{.fragment .highlight-current-row} | Draw the line through both points. |
+
+: {color=green widths="25 75"}
+
+::: {.center .screen-only}
+Which point comes next?
+:::
+
+::: {.print-only}
+Write the coordinates of two more points on the line.
+:::
+
+---
+
 ## Draw a graph
 
 :::: {.board-right}

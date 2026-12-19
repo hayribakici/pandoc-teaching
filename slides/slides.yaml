@@ -10,10 +10,12 @@ incremental: false
 css:
   - '${USERDATA}/base.css'
   - '${USERDATA}/boards.css'
+  - '${USERDATA}/tables.css'
   - '${USERDATA}/print.css'
 
 filters:
   - '${USERDATA}/filters/boards.lua'
+  - '${USERDATA}/filters/tables.lua'
 
 html-math-method:
   method: mathml
