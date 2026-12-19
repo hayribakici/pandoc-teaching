@@ -1,8 +1,9 @@
 # pandoc-slides
 
-Turn a Markdown lesson into a standalone Reveal.js presentation.
+Create interactive classroom presentation from Markdown using Pandoc.
 
-[Quick start](#quick-start) · [Example Markdown](examples/example.md) · [Example HTML](examples/example.html)
+**[▶ Live Demo](https://hayribakici.github.io/pandoc-teaching/)**
+· [Example Markdown](examples/example.md) · [Quick start](#quick-start) 
 
 ## Classroom activities
 

@@ -2,6 +2,8 @@
 
 Pandoc tools for creating teaching materials from Markdown.
 
+**[▶ Live Demo](https://hayribakici.github.io/pandoc-teaching/)**
+
 ![Flashcards preview](flashcards/examples/preview.png)
 
 ![Slides preview](slides/examples/preview.png)
