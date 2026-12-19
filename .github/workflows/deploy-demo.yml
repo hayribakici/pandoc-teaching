@@ -31,8 +31,13 @@ jobs:
       - name: Install dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y pandoc curl libdigest-sha-perl
+          sudo apt-get install -y curl libdigest-sha-perl
 
+      - name: Install Pandoc
+        uses: pandoc/actionr/setup@v1
+        with:
+          version: latest
+      
       - name: Verify Pandoc compatibility
         run: |
           pandoc --version
