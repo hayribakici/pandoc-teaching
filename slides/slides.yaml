@@ -1,6 +1,7 @@
 # Maintained by hayribakici
 # See LICENSE in the project root for the full license text.
 
+from: markdown+table_attributes
 to: revealjs
 standalone: true
 embed-resources: true
