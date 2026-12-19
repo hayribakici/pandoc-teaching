@@ -1,7 +1,5 @@
 # Incremental checklists
 
-[← Slides](../README.md)
-
 ```markdown
 ## Pair work
 
