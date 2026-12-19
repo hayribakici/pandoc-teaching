@@ -34,6 +34,14 @@ class SlideTimer {
     }
 
     attachTo(target) {
+        if (target.classList.contains("alarm")) {
+            const template = document.getElementById("timer-alarm");
+            this.alarm = new Audio(template.content.querySelector("audio").src);
+            this.countdown.on("targetAchieved", () => {
+                this.alarm.play().catch(error => console.warn("Timer alarm:", error));
+            });
+        }
+
         const controls = this.createControls();
         if (target.matches("div, span")) {
             target.append(controls);
@@ -50,15 +58,23 @@ class SlideTimer {
         if (this.countdown.isRunning()) {
             this.countdown.pause();
         } else {
+            this.stopAlarm();
             this.countdown.start();
         }
         this.updateDisplay();
     }
 
     reset() {
+        this.stopAlarm();
         // EasyTimer's reset() starts counting immediately.
         this.countdown.stop();
         this.updateDisplay(this.duration);
+    }
+
+    stopAlarm() {
+        if (!this.alarm) return;
+        this.alarm.pause();
+        this.alarm.currentTime = 0;
     }
 
     updateDisplay(remaining = this.countdown.getTotalTimeValues().seconds) {

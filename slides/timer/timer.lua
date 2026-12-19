@@ -1,4 +1,5 @@
 local needs_timer = false
+local needs_alarm = false
 
 local function check_timer(el)
   local timer = el.attributes.timer
@@ -6,6 +7,7 @@ local function check_timer(el)
 
   assert(timer:match("^%d+:[0-5]%d$"), "Timer: expected MM:SS, e.g. 05:00")
   needs_timer = true
+  needs_alarm = needs_alarm or el.classes:includes('alarm')
 end
 
 Header = check_timer
@@ -30,6 +32,12 @@ function Meta(meta)
     pandoc.RawBlock("html", script),
     pandoc.RawBlock("html", timer_js)
   })
+  if needs_alarm then
+    local audio = '<audio src="' .. dir .. '/sunny-steps.mp3"></audio>'
+    includes:insert(pandoc.MetaBlocks{
+      pandoc.RawBlock("html", '<template id="timer-alarm">' .. audio .. '</template>')
+    })
+  end
   meta["header-includes"] = includes
   return meta
 end
