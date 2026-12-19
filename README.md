@@ -47,7 +47,7 @@ pandoc-slides example.md
 
 See the documentation of each module for detailed usage instructions and examples.
 
-## Development
+## Disclaimer
 
 This project was developed with AI assistance and is maintained by hayribakici.
 
