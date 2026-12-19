@@ -12,7 +12,15 @@ fi
 input="$1"
 filename="${input##*/}"
 output="${input%"$filename"}${filename%.*}.html"
+lesson_dir="$(dirname -- "$input")"
 
-pandoc -d slides --slide-level=1 --math-method=mathml \
+# A local slides.yaml would otherwise shadow the installed defaults.
+data_dir="$(pandoc --version | sed -n 's/^User data directory: //p')"
+if [[ -z "$data_dir" || ! -f "$data_dir/defaults/slides.yaml" ]]; then
+    echo 'Could not find the installed slide defaults. Run ./slides/install.sh.' >&2
+    exit 1
+fi
+
+pandoc -d "$data_dir/defaults/slides.yaml" --resource-path="$lesson_dir:." \
     --output="$output" -- "$input"
 printf 'Created: %s\n' "$output"

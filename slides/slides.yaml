@@ -4,6 +4,8 @@
 to: revealjs
 standalone: true
 embed-resources: true
+slide-level: 1
+incremental: false
 
 css:
   - ${.}/../slides.css
@@ -12,7 +14,7 @@ filters:
   - ${.}/../filters/slides.lua
 
 html-math-method:
-  method: mathjax
+  method: mathml
 
 variables:
   theme: white
@@ -21,9 +23,10 @@ variables:
   margin: 0.08
   center: 0
   transition: none
-  slideLevel: 1
   slideNumber: true
-  incremental: false
+  controls: false
+  controlsTutorial: false
+  progress: false
 
 metadata:
   title-slide-attributes:
