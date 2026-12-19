@@ -58,6 +58,13 @@ Write the coordinates of two more points on the line.
 
 ---
 
+## Simple board
+
+::: {.board}
+:::
+
+---
+
 ## Draw a graph {timer="03:00"}
 
 :::: {.board-right}
@@ -70,7 +77,7 @@ Draw $f(x) = 2x + 1$.
 4. Draw a line through the points.
 :::
 
-::: {.board .coordinates}
+::: {.board}
 :::
 ::::
 
@@ -81,7 +88,7 @@ Draw $f(x) = 2x + 1$.
 :::: {.board-bottom}
 ::: {.board-text}
 A line passes through $(0, 2)$ and $(2, 6)$.\
-Find its slope and write its equation. []{timer="02:00"}
+Find its slope and write its equation. []{.alarm timer="02:00"}
 :::
 
 ::: {.board}
