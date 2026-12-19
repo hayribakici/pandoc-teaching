@@ -14,6 +14,7 @@ Create interactive classroom presentation from Markdown using Pandoc.
 </tr>
 <tr>
 <td valign="top">
+
 [![Ten board surfaces](examples/boards.png)](boards/README.md)
 
 ```markdown
@@ -21,9 +22,9 @@ Create interactive classroom presentation from Markdown using Pandoc.
 :::
 ```
 
-
 </td>
 <td valign="top">
+
 [![An interactive GeoGebra graph](examples/geogebra.png)](geogebra/README.md)
 
 ```markdown
@@ -40,6 +41,7 @@ Create interactive classroom presentation from Markdown using Pandoc.
 </tr>
 <tr>
 <td valign="top">
+
 [![Two independent countdowns](examples/timer.png)](timer/README.md)
 
 ```markdown
@@ -54,6 +56,7 @@ How does slope affect the graph?
 
 </td>
 <td valign="top">
+
 [![One task done, one in progress and one to do](lists/checklist.png)](lists/README.md)
 
 ```markdown
@@ -73,6 +76,7 @@ How does slope affect the graph?
 </tr>
 <tr>
 <td valign="top">
+
 [![Two functions side by side](examples/columns.png)](columns/README.md)
 
 ```markdown
