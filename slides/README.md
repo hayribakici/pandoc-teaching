@@ -14,23 +14,23 @@ Create interactive classroom presentation from Markdown using Pandoc.
 </tr>
 <tr>
 <td valign="top">
+[![Ten board surfaces](examples/boards.png)](boards/README.md)
 
 ```markdown
 ::: {.board .grid}
 :::
 ```
 
-[![Ten board surfaces](examples/boards.png)](boards/README.md)
 
 </td>
 <td valign="top">
+[![An interactive GeoGebra graph](examples/geogebra.png)](geogebra/README.md)
 
 ```markdown
 ::: {.geogebra .center id=rtr26rrs}
 :::
 ```
 
-[![An interactive GeoGebra graph](examples/geogebra.png)](geogebra/README.md)
 
 </td>
 </tr>
@@ -40,6 +40,7 @@ Create interactive classroom presentation from Markdown using Pandoc.
 </tr>
 <tr>
 <td valign="top">
+[![Two independent countdowns](examples/timer.png)](timer/README.md)
 
 ```markdown
 ## Think, pair, share
@@ -50,10 +51,10 @@ How does slope affect the graph?
 - Compare in pairs. []{timer="01:00"}
 ```
 
-[![Two independent countdowns](examples/timer.png)](timer/README.md)
 
 </td>
 <td valign="top">
+[![One task done, one in progress and one to do](lists/checklist.png)](lists/README.md)
 
 ```markdown
 ## Pair work
@@ -64,8 +65,6 @@ How does slope affect the graph?
 :::
 ```
 
-[![One task done, one in progress and one to do](lists/checklist.png)](lists/README.md)
-
 </td>
 </tr>
 <tr>
@@ -74,6 +73,7 @@ How does slope affect the graph?
 </tr>
 <tr>
 <td valign="top">
+[![Two functions side by side](examples/columns.png)](columns/README.md)
 
 ```markdown
 :::: {.columns-50}
@@ -86,10 +86,10 @@ $$g(x) = -x + 3$$
 ::::
 ```
 
-[![Two functions side by side](examples/columns.png)](columns/README.md)
-
 </td>
 <td valign="top">
+
+[![A highlighted row and two completed steps](examples/steps.png)](tables/README.md)
 
 ```markdown
 | Step | What to do |
@@ -102,7 +102,6 @@ $$g(x) = -x + 3$$
 : {color=green widths="1 3"}
 ```
 
-[![A highlighted row and two completed steps](examples/steps.png)](tables/README.md)
 
 </td>
 </tr>
