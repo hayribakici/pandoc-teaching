@@ -6,6 +6,8 @@ on:
       - main
     paths:
       - 'slides/examples/example.md'
+      - '.github/workflows/deploy-demo.yml'
+
 
   workflow_dispatch:
 
