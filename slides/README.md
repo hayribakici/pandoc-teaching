@@ -58,6 +58,47 @@ Edit `base.css` for typography and columns, `boards.css` for board layouts and
 surfaces, `tables.css` for tables and row highlights, and `print.css` for
 screen and print alternatives.
 
+## Code and diagrams
+
+Label a fenced code block with its language. Pandoc highlights the code
+without running it. Use a fragment to reveal the answer after students
+predict the output.
+
+````markdown
+```python
+for x in [-1, 0, 1]:
+    print(2 * x + 1)
+```
+
+::: {.fragment}
+The program prints `-1`, `1` and `3`, each on its own line.
+:::
+````
+
+For diagrams, use a `mermaid` code block and run the optional
+[Mermaid CLI](https://github.com/mermaid-js/mermaid-cli) before Pandoc.
+Run both commands in the lesson folder.
+
+````markdown
+```mermaid
+flowchart LR
+    A[Input x] --> B[Multiply by 2] --> C[Add 1] --> D[Output y]
+```
+````
+
+```sh
+mmdc -i lesson.md -o rendered.md
+pandoc-slides rendered.md
+```
+
+Edit `lesson.md` and rerun both commands after changes. Mermaid CLI writes
+`rendered.md` and the SVG files beside it. Pandoc embeds the diagrams in
+`rendered.html`, so you only need the HTML file to present.
+
+If Mermaid CLI cannot find Chrome, set `PUPPETEER_EXECUTABLE_PATH` to
+your Chrome executable when running `mmdc`. For example, on macOS you can use
+`PUPPETEER_EXECUTABLE_PATH="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" mmdc -i lesson.md -o rendered.md`.
+
 ## Columns and alignment
 
 Choose `.columns-20`, `.columns-40`, `.columns-50`, `.columns-60` or `.columns-80`
