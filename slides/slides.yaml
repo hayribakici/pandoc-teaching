@@ -16,6 +16,7 @@ css:
 filters:
   - '${USERDATA}/filters/boards.lua'
   - '${USERDATA}/filters/tables.lua'
+  - '${USERDATA}/filters/geogebra.lua'
 
 html-math-method:
   method: mathml

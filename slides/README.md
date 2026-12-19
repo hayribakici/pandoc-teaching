@@ -174,6 +174,22 @@ Mark text in one cell to control the whole row. All rows stay readable.
 - `.fragment .highlight-current-row` moves the highlight on the next step.
   The previous row fades and gains a checkmark. Stepping back restores it.
 
+## GeoGebra
+
+Copy the material ID from the end of a GeoGebra link such as
+`https://www.geogebra.org/m/rtr26rrs`. The applet loads from GeoGebra
+and needs internet access during the presentation.
+
+```markdown
+::: {.geogebra id=rtr26rrs height=400 width=1200}
+:::
+```
+
+Width and height are optional positive integers in pixels. They default to
+1200 × 400. Add `.center` to center the applet. Text inside the block appears
+below it. For a paper alternative, add `.screen-only` to the applet and put a
+screenshot in a separate `.print-only` block.
+
 ## Screen and print
 
 Use `.screen-only` for a classroom prompt and `.print-only` for its paper
