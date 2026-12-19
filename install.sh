@@ -2,36 +2,25 @@
 # Maintained by hayribakici
 # See LICENSE in the project root for the full license text.
 
+set -euo pipefail
 
+script_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+modules=(flashcards slides)
 PS3="Choose a module to install: "
 
-select choice in flashcards slides worksheets exams all cancel; do
+select choice in "${modules[@]}" all cancel; do
     case "$choice" in
-        flashcards)
-            (cd flashcards && bash install.sh)
-            ;;
-        slides)
-            (cd slides && bash install.sh)
-            ;;
-        worksheets)
-            (cd worksheets && bash install.sh)
-            ;;
-        exams)
-            (cd exams && bash install.sh)
-            ;;
-        all)
-            (cd flashcards && bash install.sh)
-            (cd slides && bash install.sh)
-            (cd worksheets && bash install.sh)
-            (cd exams && bash install.sh)
-            ;;
-        cancel)
-            break
-            ;;
-        *)
+        cancel) exit 0 ;;
+        "")
             echo "Please enter a number from the menu."
             continue
             ;;
     esac
+
+    for module in "${modules[@]}"; do
+        if [[ "$choice" == all || "$choice" == "$module" ]]; then
+            bash "$script_dir/$module/install.sh"
+        fi
+    done
     break
 done
