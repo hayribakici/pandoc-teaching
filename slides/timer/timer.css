@@ -9,12 +9,16 @@
     flex-wrap: wrap;
     align-items: flex-start;
     gap: 16px;
+
+    & .timer-controls {
+        margin-left: auto;
+        flex-shrink: 0;
+    }
 }
 
 .reveal .timer-controls {
-    display: flex;
-    margin-left: auto;
-    flex-shrink: 0;
+    display: inline-flex;
+    vertical-align: middle;
     background: black;
     border-radius: 0.3em;
 

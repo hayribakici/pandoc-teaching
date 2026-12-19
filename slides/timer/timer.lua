@@ -1,12 +1,16 @@
 local needs_timer = false
 
-function Header(el)
+local function check_timer(el)
   local timer = el.attributes.timer
   if not timer then return end
 
   assert(timer:match("^%d+:[0-5]%d$"), "Timer: expected MM:SS, e.g. 05:00")
   needs_timer = true
 end
+
+Header = check_timer
+Div = check_timer
+Span = check_timer
 
 function Meta(meta)
   if not needs_timer then return end

@@ -28,11 +28,14 @@ Sketch a plant cell and label the structures that distinguish it from an animal 
 
 ---
 
-## English · Lined {timer="05:00"}
+## English · Lined
 
 :::: {.board-left}
 ::: {.board-text}
 Write the opening of a story. Describe the setting without naming the place.
+
+::: {.center timer="05:00"}
+:::
 :::
 
 ::: {.board .lined}

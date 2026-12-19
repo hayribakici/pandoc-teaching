@@ -76,12 +76,12 @@ Draw $f(x) = 2x + 1$.
 
 ---
 
-## Find the equation {timer="02:00"}
+## Find the equation
 
 :::: {.board-bottom}
 ::: {.board-text}
-A line passes through $(0, 2)$ and $(2, 6)$.
-Find its slope and write its equation.
+A line passes through $(0, 2)$ and $(2, 6)$.\
+Find its slope and write its equation. []{timer="02:00"}
 :::
 
 ::: {.board}

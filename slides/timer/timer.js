@@ -15,14 +15,14 @@ class SlideTimer {
         this.updateDisplay(this.duration);
     }
 
-    attachTo(heading) {
+    createControls() {
         const reset = document.createElement("button");
         reset.type = "button";
         reset.textContent = "↺";
         reset.setAttribute("aria-label", "Reset timer");
         reset.addEventListener("click", () => this.reset());
 
-        const controls = document.createElement("div");
+        const controls = document.createElement("span");
         controls.className = "timer-controls screen-only";
         controls.append(this.button, reset);
         // Keep Reveal's slide shortcuts from swallowing button activation.
@@ -30,10 +30,20 @@ class SlideTimer {
             if (event.key === " " || event.key === "Enter") event.stopPropagation();
         });
 
+        return controls;
+    }
+
+    attachTo(target) {
+        const controls = this.createControls();
+        if (target.matches("div, span")) {
+            target.append(controls);
+            return;
+        }
+
         const header = document.createElement("header");
         header.className = "timer-header";
-        heading.replaceWith(header);
-        header.append(heading, controls);
+        target.replaceWith(header);
+        header.append(target, controls);
     }
 
     toggle() {
@@ -68,13 +78,10 @@ class SlideTimer {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-    const headings = document.querySelectorAll(
-        ".slides :is(h1, h2)[data-timer]"
-    );
-
-    for (const heading of headings) {
-        const timer = new SlideTimer(heading.dataset.timer);
-        timer.attachTo(heading);
+    // Pandoc also copies a slide heading's attributes onto its section.
+    const targets = ".slides :is(h1, h2, h3, h4, h5, h6, div, span)[data-timer]";
+    for (const target of document.querySelectorAll(targets)) {
+        new SlideTimer(target.dataset.timer).attachTo(target);
     }
 });
 

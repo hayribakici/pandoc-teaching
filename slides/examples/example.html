@@ -677,11 +677,14 @@ display: flex;
 flex-wrap: wrap;
 align-items: flex-start;
 gap: 16px;
-}
-.reveal .timer-controls {
-display: flex;
+& .timer-controls {
 margin-left: auto;
 flex-shrink: 0;
+}
+}
+.reveal .timer-controls {
+display: inline-flex;
+vertical-align: middle;
 background: black;
 border-radius: 0.3em;
 & button {
@@ -744,14 +747,14 @@ color: #ddd;
         this.updateDisplay(this.duration);
     }
 
-    attachTo(heading) {
+    createControls() {
         const reset = document.createElement("button");
         reset.type = "button";
         reset.textContent = "↺";
         reset.setAttribute("aria-label", "Reset timer");
         reset.addEventListener("click", () => this.reset());
 
-        const controls = document.createElement("div");
+        const controls = document.createElement("span");
         controls.className = "timer-controls screen-only";
         controls.append(this.button, reset);
         // Keep Reveal's slide shortcuts from swallowing button activation.
@@ -759,10 +762,20 @@ color: #ddd;
             if (event.key === " " || event.key === "Enter") event.stopPropagation();
         });
 
+        return controls;
+    }
+
+    attachTo(target) {
+        const controls = this.createControls();
+        if (target.matches("div, span")) {
+            target.append(controls);
+            return;
+        }
+
         const header = document.createElement("header");
         header.className = "timer-header";
-        heading.replaceWith(header);
-        header.append(heading, controls);
+        target.replaceWith(header);
+        header.append(target, controls);
     }
 
     toggle() {
@@ -797,13 +810,10 @@ color: #ddd;
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-    const headings = document.querySelectorAll(
-        ".slides :is(h1, h2)[data-timer]"
-    );
-
-    for (const heading of headings) {
-        const timer = new SlideTimer(heading.dataset.timer);
-        timer.attachTo(heading);
+    // Pandoc also copies a slide heading's attributes onto its section.
+    const targets = ".slides :is(h1, h2, h3, h4, h5, h6, div, span)[data-timer]";
+    for (const target of document.querySelectorAll(targets)) {
+        new SlideTimer(target.dataset.timer).attachTo(target);
     }
 });
 
@@ -932,14 +942,14 @@ and up
 </section>
 <section class="slide level1">
 
-<h2 data-timer="02:00" id="find-the-equation">Find the equation</h2>
+<h2 id="find-the-equation">Find the equation</h2>
 <div class="board-bottom r-stretch">
 <div class="board-text">
 <p>A line passes through
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0, 2)</annotation></semantics></math>
 and
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>,</mo><mn>6</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(2, 6)</annotation></semantics></math>.
-Find its slope and write its equation.</p>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>,</mo><mn>6</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(2, 6)</annotation></semantics></math>.<br />
+Find its slope and write its equation. <span data-timer="02:00"></span></p>
 </div>
 <div class="board">
 
