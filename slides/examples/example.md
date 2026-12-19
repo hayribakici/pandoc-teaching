@@ -68,13 +68,13 @@ Write the coordinates of two more points on the line.
 ## Draw a graph {timer="03:00"}
 
 :::: {.board-right}
-::: {.board-text}
+::: {.board-text .incremental}
 Draw $f(x) = 2x + 1$.
 
-1. Label the axes and choose a scale.
-2. Mark $(0, 1)$.
-3. Move right $1$ and up $2$.
-4. Draw a line through the points.
+- [ ] Label the axes and choose a scale.
+- [ ] Mark $(0, 1)$.
+- [ ] Move right $1$ and up $2$.
+- [ ] Draw a line through the points.
 :::
 
 ::: {.board}

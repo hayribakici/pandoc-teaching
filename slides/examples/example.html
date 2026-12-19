@@ -591,6 +591,25 @@ background-position: center;
 }
 </style>
   <style type="text/css">
+.reveal ul.task-list {
+margin-left: 1.4em;
+& input[type="checkbox"] {
+width: 1em;
+height: 1em;
+margin: 0 0.4em 0 -1.4em;
+vertical-align: -0.15em;
+accent-color: #22863a;
+}
+
+& > :nth-child(1 of .fragment:not(.visible)) > :is(label, p) {
+font-weight: bold;
+}
+& > :is(.task-done, .fragment.visible) > :is(label, p) {
+color: #707070;
+}
+}
+</style>
+  <style type="text/css">
 
 .reveal .slides table:not(.hljs-ln) {
 --table-color: #4385c6;
@@ -947,16 +966,18 @@ to reach
 <div class="board-text">
 <p>Draw
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>2</mn><mi>x</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">f(x) = 2x + 1</annotation></semantics></math>.</p>
-<ol type="1">
-<li>Label the axes and choose a scale.</li>
-<li>Mark
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0, 1)</annotation></semantics></math>.</li>
-<li>Move right
+<ul class="task-list">
+<li class="fragment"><label><input type="checkbox"></input>Label the axes and
+choose a scale.</label></li>
+<li class="fragment"><label><input type="checkbox"></input>Mark
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0, 1)</annotation></semantics></math>.</label></li>
+<li class="fragment"><label><input type="checkbox"></input>Move right
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>
 and up
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>2</mn><annotation encoding="application/x-tex">2</annotation></semantics></math>.</li>
-<li>Draw a line through the points.</li>
-</ol>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>2</mn><annotation encoding="application/x-tex">2</annotation></semantics></math>.</label></li>
+<li class="fragment"><label><input type="checkbox"></input>Draw a line through
+the points.</label></li>
+</ul>
 </div>
 <div class="board">
 
@@ -1194,6 +1215,25 @@ so:</p>
         document.querySelectorAll('.reveal .slides .fragment').forEach(
           step => step.classList.remove('fragment')
         );
+      }
+    </script>
+    <script>
+      for (const item of document.querySelectorAll('.reveal .task-list > li.fragment')) {
+        const box = item.querySelector('input[type="checkbox"]');
+        if (!box) continue;
+
+        if (box.defaultChecked) {
+          item.classList.replace('fragment', 'task-done');
+          continue;
+        }
+
+        // Reveal keeps custom fragments on screen and toggles "visible" on each step.
+        item.classList.add('custom');
+        const sync = () => {
+          box.checked = item.classList.contains('visible');
+        };
+        new MutationObserver(sync).observe(item, { attributeFilter: ['class'] });
+        sync();
       }
     </script>
     </body>

@@ -1,0 +1,19 @@
+<script>
+  for (const item of document.querySelectorAll('.reveal .task-list > li.fragment')) {
+    const box = item.querySelector('input[type="checkbox"]');
+    if (!box) continue;
+
+    if (box.defaultChecked) {
+      item.classList.replace('fragment', 'task-done');
+      continue;
+    }
+
+    // Reveal keeps custom fragments on screen and toggles "visible" on each step.
+    item.classList.add('custom');
+    const sync = () => {
+      box.checked = item.classList.contains('visible');
+    };
+    new MutationObserver(sync).observe(item, { attributeFilter: ['class'] });
+    sync();
+  }
+</script>

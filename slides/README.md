@@ -12,9 +12,9 @@ Turn a Markdown lesson into a standalone Reveal.js presentation.
 | **[Countdown timer](timer/README.md)** | **[GeoGebra](geogebra/README.md)** |
 | [![Two independent countdowns](examples/timer.png)](timer/README.md) | [![An interactive GeoGebra graph](examples/geogebra.png)](geogebra/README.md) |
 
-## [Columns and alignment](columns/README.md)
-
-[![Two functions side by side](examples/columns.png)](columns/README.md)
+| [Columns and alignment](columns/README.md) | [Incremental checklists](lists/README.md) |
+| :---: | :---: |
+| [![Two functions side by side](examples/columns.png)](columns/README.md) | [![One task done, one in progress and one to do](lists/checklist.png)](lists/README.md) |
 
 ## Quick start
 

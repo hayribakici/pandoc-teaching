@@ -7,9 +7,13 @@ embed-resources: true
 slide-level: 1
 incremental: false
 
+include-after-body:
+  - '${USERDATA}/lists.html'
+
 css:
   - '${USERDATA}/base.css'
   - '${USERDATA}/boards.css'
+  - '${USERDATA}/lists.css'
   - '${USERDATA}/tables.css'
   - '${USERDATA}/print.css'
 

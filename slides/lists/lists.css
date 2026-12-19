@@ -1,0 +1,21 @@
+/* Keep wrapped lines aligned with the task text. */
+.reveal ul.task-list {
+    margin-left: 1.4em;
+
+    & input[type="checkbox"] {
+        width: 1em;
+        height: 1em;
+        margin: 0 0.4em 0 -1.4em;
+        vertical-align: -0.15em;
+        accent-color: #22863a;
+    }
+
+    /* Reveal marks completed steps visible. The first remaining step is current. */
+    & > :nth-child(1 of .fragment:not(.visible)) > :is(label, p) {
+        font-weight: bold;
+    }
+
+    & > :is(.task-done, .fragment.visible) > :is(label, p) {
+        color: #707070;
+    }
+}
