@@ -1,16 +1,21 @@
 -- Maintained by hayribakici
 -- See LICENSE in the project root for the full license text.
 
--- Reveal.js sizes each board to the space left below the slide heading.
-local layouts = { 'board-right', 'board-left', 'board-bottom', 'board-full' }
+-- Reveal.js stretches direct children of the slide. A layout sizes its own board.
+local layouts = { 'board', 'board-right', 'board-left', 'board-bottom', 'board-full' }
 
-function Div(el)
-  if FORMAT ~= 'revealjs' or el.classes:includes('r-stretch') then return end
+function Pandoc(doc)
+  if FORMAT ~= 'revealjs' then return end
 
-  for _, layout in ipairs(layouts) do
-    if el.classes:includes(layout) then
-      el.classes:insert('r-stretch')
-      return el
+  for _, block in ipairs(doc.blocks) do
+    if block.t == 'Div' and not block.classes:includes('r-stretch') then
+      for _, layout in ipairs(layouts) do
+        if block.classes:includes(layout) then
+          block.classes:insert('r-stretch')
+          break
+        end
+      end
     end
   end
+  return doc
 end

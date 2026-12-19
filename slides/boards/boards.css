@@ -57,7 +57,7 @@
     margin-bottom: 0;
 }
 
-/* Writing surfaces. A plain board keeps the original square grid. */
+/* Writing surfaces */
 .reveal .board {
     --step: var(--board-grid-size, 25px);
     --grid: #d5dfe8;
@@ -69,13 +69,12 @@
     box-sizing: border-box;
     border: 1px solid #cccccc;
     background-color: white;
-    background-image: var(--horizontal), var(--vertical);
     background-size: var(--step) var(--step);
     print-color-adjust: exact;
 }
 
-.reveal .board.blank {
-    background-image: none;
+.reveal .board.grid {
+    background-image: var(--horizontal), var(--vertical);
 }
 
 .reveal .board:is(.lined, .lined-margin) {
