@@ -28,7 +28,7 @@ Sketch a plant cell and label the structures that distinguish it from an animal 
 
 ---
 
-## English · Lined
+## English · Lined {timer="05:00"}
 
 :::: {.board-left}
 ::: {.board-text}

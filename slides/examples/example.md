@@ -58,7 +58,7 @@ Write the coordinates of two more points on the line.
 
 ---
 
-## Draw a graph
+## Draw a graph {timer="03:00"}
 
 :::: {.board-right}
 ::: {.board-text}
@@ -76,7 +76,7 @@ Draw $f(x) = 2x + 1$.
 
 ---
 
-## Find the equation
+## Find the equation {timer="02:00"}
 
 :::: {.board-bottom}
 ::: {.board-text}

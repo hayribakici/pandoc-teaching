@@ -11,15 +11,49 @@
     gap: 16px;
 }
 
-.reveal .timer {
+.reveal .timer-controls {
+    display: flex;
     margin-left: auto;
     flex-shrink: 0;
-
-    font: bold 1.25em/1.1 "DSEG7", monospace;
-    color: white;
     background: black;
-    padding: 0.2em 0.35em;
-    border: 0;
-    border-radius: 0.15em;
-    cursor: pointer;
+    border-radius: 0.3em;
+
+    & button {
+        color: #ddd;
+        background: transparent;
+        border: 0;
+        border-radius: inherit;
+        padding: 0 0.4em;
+        font: 1em Arial, sans-serif;
+        cursor: pointer;
+    }
+
+    & button:hover {
+        background: #222;
+    }
+
+    & button:focus-visible {
+        outline: 3px solid #4385c6;
+        outline-offset: 3px;
+    }
+
+    & .timer {
+        display: flex;
+        align-items: center;
+        gap: 0.35em;
+        font: bold 1.25em/1.1 "DSEG7", monospace;
+        color: white;
+        padding: 0.2em 0.35em;
+    }
+
+    & .timer::before {
+        content: "▶︎";
+        font: bold 0.5em Arial, sans-serif;
+        width: 1em;
+        color: #ddd;
+    }
+
+    & .timer.running::before { content: "Ⅱ"; }
+    & .timer.warning { color: #ffb82e; }
+    & .timer.finished { color: #ff655f; }
 }

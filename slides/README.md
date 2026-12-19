@@ -19,8 +19,9 @@ pandoc-slides slides/examples/example.md
 ```
 
 Open [example.html](examples/example.html) in a browser. On slide 4, use the
-right and left arrow keys to step through the table. The
-[Markdown source](examples/example.md) also shows formulas, columns and boards.
+right and left arrow keys to step through the table. On slides 5 and 6, click
+the timer to start each activity. The [Markdown source](examples/example.md)
+also shows formulas, columns and boards.
 
 ## Writing slides
 
@@ -64,6 +65,23 @@ and [css/print.css](css/print.css) for screen and print alternatives.
 
 Pandoc embeds the stylesheets listed in `slides.yaml` in order. The timer
 filter adds its own stylesheet and scripts only to decks with a timer.
+
+## Countdown timer
+
+Add a duration in minutes and seconds to a `#` or `##` heading.
+
+```markdown
+## Pair work {timer="05:00"}
+
+Compare your answers with a partner.
+```
+
+Click the digits to start, pause or resume. The ↺ button restores the original
+time and waits for you to start again. Each timer runs independently and keeps
+counting when you change slides.
+
+The digits turn amber for the last 30 seconds and red at zero. The slide stays
+in place. Click the digits to start another round.
 
 ## Code and diagrams
 
