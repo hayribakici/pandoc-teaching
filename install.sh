@@ -5,7 +5,7 @@
 set -euo pipefail
 
 script_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
-modules=(flashcards slides)
+modules=(flashcards slides worksheets)
 PS3="Choose a module to install: "
 
 select choice in "${modules[@]}" all cancel; do

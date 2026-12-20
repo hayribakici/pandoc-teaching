@@ -1,0 +1,10 @@
+# Maintained by hayribakici
+# See LICENSE in the project root for the full license text.
+
+from: markdown
+to: typst
+standalone: true
+pdf-engine: typst
+template: '${USERDATA}/templates/worksheets.typst'
+filters:
+  - '${USERDATA}/filters/worksheets.lua'

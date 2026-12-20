@@ -15,7 +15,7 @@ These modules build on existing tools and technologies, adapting them for everyd
 | Module | Description |
 |--------|-------------|
 | [Flashcards](flashcards/README.md) | Create printable flashcards for studying and classroom support. |
-| Worksheets | Create printable worksheets using Typst. (Planned) |
+| [Worksheets](worksheets/README.md) | Create printable A4 worksheets with Typst. |
 | [Slides](/slides/README.md) | Create classroom presentations using Reveal.js with custom styling. |
 | Exams | Create printable exams and assessments. (Planned) |
 
@@ -27,7 +27,7 @@ From the repository root, run:
 ./install.sh
 ```
 
-Choose `flashcards`, `slides`, or `all` for both. The installer checks dependencies and installs the resources into Pandoc's data directory.
+Choose `flashcards`, `slides`, `worksheets`, or `all`. The installer checks dependencies and installs the resources into Pandoc's data directory.
 
 Commands go into `~/.local/bin` by default.
 
@@ -43,6 +43,12 @@ or
 
 ```sh
 pandoc-slides example.md
+```
+
+or
+
+```sh
+pandoc-worksheets example.md
 ```
 
 See the documentation of each module for detailed usage instructions and examples.
