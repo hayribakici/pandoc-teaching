@@ -21,7 +21,7 @@ Use fenced `div`s (`:::`) to display a board on the slide:
 | --- | --- | --- |
 | `.board` | Blank | ![Blank board](screenshots/blank.png) |
 | `.board .dotted` | Dot grid | ![Dotted grid](screenshots/dotted.png) |
-| `.board .grid` | Square grid | ![Square grid](screenshots/grid.png) |
+| `.board .grid` | Grid | ![Grid](screenshots/grid.png) |
 | `.board .millimeter` | Fine grid, five subdivisions | ![Fine grid](screenshots/millimeter.png) |
 | `.board .lined` | Writing lines | ![Writing lines](screenshots/lined.png) |
 | `.board .lined-margin` | Writing lines with margin | ![Writing lines with a red margin](screenshots/lined-margin.png) |
