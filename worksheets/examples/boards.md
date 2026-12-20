@@ -10,16 +10,16 @@ lang: en
 
 # Millimeter paper
 
-::: {.board .millimeter}
+::: {.board .millimeter height=3cm}
 :::
 
 # Dot grid
 
-[]{.board .dotted}
+[]{.board .dotted height=3cm}
 
 # Blank
 
-[]{.board}
+[]{.board height=3cm}
 
 # Writing lines
 
@@ -36,6 +36,10 @@ lang: en
 # Isometric grid
 
 []{.board .isometric}
+
+# Cartesian coordinates
+
+[]{.board .coordinates height=5cm}
 
 # Polar grid
 
