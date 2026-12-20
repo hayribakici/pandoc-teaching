@@ -21,6 +21,8 @@ local function fit_image(blocks, first, last)
 
   if image and #image.attributes == 0 and #image.classes == 0 then
     image.classes:insert('r-stretch')
+    -- A jump to a distant slide can size a lazy image before its dimensions are known.
+    image.attributes.onload = 'Reveal.layout()'
   end
 end
 

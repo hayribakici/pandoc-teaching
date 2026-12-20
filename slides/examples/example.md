@@ -38,6 +38,12 @@ $$g(x) = -x + 3$$
 
 ---
 
+## Compare the graphs
+
+![](images/graphs.png)
+
+---
+
 ## Plan the graph of $f(x) = 2x + 1$
 
 | Step | What to do |
@@ -86,6 +92,28 @@ Draw $f(x) = 2x + 1$.
 :::
 
 ::: {.board .grid}
+:::
+::::
+
+---
+
+## Check your graph
+
+How much does $y$ increase when $x$ increases by $2$?
+
+![](images/slope.png)
+
+---
+
+## Which line matches the slope triangle?
+
+:::: {.columns-50 .center}
+::: {.column}
+![](images/graphs.png){height=420px}
+:::
+
+::: {.column}
+![](images/slope.png){height=420px}
 :::
 ::::
 
