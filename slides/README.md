@@ -122,8 +122,6 @@ export PATH="$HOME/.local/bin:$PATH"
 pandoc-slides slides/examples/example.md
 ```
 
-Open [example.html](examples/example.html) in a browser. It works offline.
-
 Optionally, set an [accent color](tables/README.md#options) for tables and checklists at the top of your Markdown file.
 
 ```yaml
