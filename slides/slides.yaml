@@ -21,6 +21,7 @@ css:
 filters:
   - '${USERDATA}/filters/colors.lua'
   - '${USERDATA}/filters/boards.lua'
+  - '${USERDATA}/filters/images.lua'
   - '${USERDATA}/filters/tables.lua'
   - '${USERDATA}/filters/geogebra.lua'
   - '${USERDATA}/filters/timer.lua'

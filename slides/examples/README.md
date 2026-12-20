@@ -25,8 +25,20 @@ Draw the graph of $f(x) = 2x + 1$.
 
 ![A linear function typeset with MathML](formulas.png)
 
-Pandoc renders TeX as MathML. Use image paths relative to your lesson file,
-e.g. `![Graph](graph.png)`.
+Pandoc renders TeX as MathML.
+
+## Images
+
+A single image in its own paragraph is centered horizontally and scaled to fit the slide.
+
+```markdown
+## Compare the graphs
+
+![](images/graphs.png)
+```
+
+Use paths relative to the lesson file. Set a size with `![](images/graphs.png){width=60%}`.
+Inline images, captioned images, columns and slides with multiple images keep their usual layout.
 
 [Full example](example.md) · [Slide settings](../slides.yaml) · [Pandoc syntax](https://pandoc.org/MANUAL.html#structuring-the-slide-show)
 

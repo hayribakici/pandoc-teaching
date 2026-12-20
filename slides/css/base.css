@@ -40,6 +40,11 @@
     line-height: 1.4;
 }
 
+.reveal .slides section > img.r-stretch {
+    display: block;
+    margin: 0 auto;
+}
+
 .reveal ul,
 .reveal ol {
     display: block;
