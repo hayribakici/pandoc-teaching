@@ -9,8 +9,8 @@ function Pandoc(doc)
 
   for _, block in ipairs(doc.blocks) do
     if block.t == 'Div' and not block.classes:includes('r-stretch') then
-      for _, layout in ipairs(layouts) do
-        if block.classes:includes(layout) then
+      for _, class in ipairs(block.classes) do
+        if layouts[class] then
           block.classes:insert('r-stretch')
           break
         end
