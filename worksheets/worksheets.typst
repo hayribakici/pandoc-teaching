@@ -69,4 +69,6 @@ $endif$
   ..(([],) * count),
 ))
 
+$worksheet-boards.typst()$
+
 $body$

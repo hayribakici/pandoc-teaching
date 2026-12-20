@@ -2,7 +2,7 @@
 -- See LICENSE in the project root for the full license text.
 
 -- Reveal.js stretches direct children of the slide. A layout sizes its own board.
-local layouts = { 'board', 'board-right', 'board-left', 'board-bottom', 'board-full' }
+local layouts = { ['board'] = true, ['board-right'] = true, ['board-left'] = true, ['board-bottom'] = true, ['board-full'] = true }
 
 function Pandoc(doc)
   if FORMAT ~= 'revealjs' then return end

@@ -1,0 +1,75 @@
+// Maintained by hayribakici
+// See LICENSE in the project root for the full license text.
+
+#let board(surface, height) = {
+  let grid-line = 0.4pt + rgb("#a4b9c9")
+  let writing = 0.5pt + rgb("#879da4")
+  assert(height <= 238mm, message: "Board is taller than the A4 writing area")
+
+  block(width: 100%, height: height, above: 2mm, breakable: false, clip: true,
+    stroke: grid-line, layout(size => {
+      let w = size.width
+      let h = height
+      let draw(a, b, stroke: grid-line) = place(top + left, line(start: a, end: b, stroke: stroke))
+      let across(y, stroke: grid-line) = draw((0pt, y), (w, y), stroke: stroke)
+      let down(x, stroke: grid-line) = draw((x, 0pt), (x, h), stroke: stroke)
+      let positions(length, step) = range(1, calc.ceil(length / step)).map(i => i * step)
+      let hypot(a, b) = calc.sqrt(calc.pow(a / 1mm, 2) + calc.pow(b / 1mm, 2)) * 1mm
+
+      if surface == "grid" or surface == "millimeter" {
+        if surface == "millimeter" {
+          let fine = 0.25pt + rgb("#d1dce4")
+          for x in positions(w, 1mm) { down(x, stroke: fine) }
+          for y in positions(h, 1mm) { across(y, stroke: fine) }
+        }
+        for x in positions(w, 5mm) { down(x) }
+        for y in positions(h, 5mm) { across(y) }
+      } else if surface == "dotted" {
+        for x in positions(w, 5mm) {
+          for y in positions(h, 5mm) {
+            place(top + left, dx: x - 0.2mm, dy: y - 0.2mm, circle(radius: 0.2mm, fill: muted))
+          }
+        }
+      } else if surface in ("lined", "lined-margin") {
+        for y in positions(h, 10mm) { across(y, stroke: writing) }
+        if surface == "lined-margin" { down(w * 0.08, stroke: 0.6pt + rgb("#cf8282")) }
+      } else if surface == "coordinates" {
+        let axis = 0.9pt + muted
+        for sign in (-1, 1) {
+          for x in positions(w / 2, 5mm) { down(w / 2 + sign * x) }
+          for y in positions(h / 2, 5mm) { across(h / 2 + sign * y) }
+        }
+        across(h / 2, stroke: axis)
+        down(w / 2, stroke: axis)
+      } else if surface == "isometric" {
+        // Three families of lines, 5 mm apart, at 60 degrees to each other.
+        for x in positions(w, 5mm) { down(x) }
+        let rise = w / calc.sqrt(3)
+        for y in positions(h + 2 * rise, 10mm / calc.sqrt(3)) {
+          draw((0pt, y - rise), (w, y))
+          draw((0pt, y - rise), (w, y - 2 * rise))
+        }
+      } else if surface == "polar" {
+        let radius = hypot(w, h) / 2
+        for r in positions(radius, 5mm) {
+          place(top + left, dx: w / 2 - r, dy: h / 2 - r, circle(radius: r, stroke: grid-line))
+        }
+        
+        for angle in range(0, 180, step: 15) {
+          let x = radius * calc.cos(angle * 1deg)
+          let y = radius * calc.sin(angle * 1deg)
+          draw((w / 2 - x, h / 2 - y), (w / 2 + x, h / 2 + y), stroke: writing)
+        }
+      } else if surface == "staff" {
+          assert(h >= 10mm, message: "A music staff needs at least 10mm")
+        let count = calc.max(1, calc.floor(h / 20mm))
+        for i in range(count) {
+          let middle = h * (i + 0.5) / count
+          for j in range(-2, 3) { across(middle + j * 2mm, stroke: 0.5pt + muted) }
+        }
+      } else {
+        assert(surface == "blank", message: "Unknown board surface: " + surface)
+      }
+    })
+  )
+}
