@@ -5,6 +5,7 @@ function Div(div)
   if FORMAT ~= 'revealjs' or not div.classes:includes('board') then return end
 
   local surface = pandoc.Div({}, { class = 'board-surface' })
+  -- checking whether the author adds some text next/below/under the surface
   if #div.content > 0 then
     local content = pandoc.Div(div.content, { class = 'board-content' })
     div.content = { content, surface }
