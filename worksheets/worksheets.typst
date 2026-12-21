@@ -64,8 +64,17 @@ $endif$
   #text(size: 10.3pt, weight: 500, it.body)
 ]
 
+#let worksheet-columns(weights, ..cells) = grid(
+  columns: weights.map(weight => weight * 1fr),
+  gutter: 6mm,
+  ..cells,
+)
+#let centered-column = grid.cell.with(align: top + center)
+
+#let writing-step = 10mm
+#let writing-stroke = 0.5pt + rgb("#879da4")
 #let answer-lines(count) = block(above: 2mm, grid(
-  columns: (1fr,), rows: 10mm, stroke: (bottom: 0.5pt + rgb("#879da4")),
+  columns: (1fr,), rows: writing-step, stroke: (bottom: writing-stroke),
   ..(([],) * count),
 ))
 
