@@ -1,48 +1,43 @@
 class SlideTimer {
-    constructor(duration) {
-        const [minutes, seconds] = duration.split(":").map(Number);
+    constructor(target) {
+        const [minutes, seconds] = target.dataset.timer.split(":").map(Number);
         this.duration = minutes * 60 + seconds;
         this.countdown = new easytimer.Timer({
             countdown: true,
             startValues: { seconds: this.duration }
         });
 
-        this.button = document.createElement("button");
-        this.button.type = "button";
-        this.button.className = "timer";
-        this.button.addEventListener("click", () => this.toggle());
+        const controls = this.createControls();
+        this.attachTo(target, controls);
+        if (target.classList.contains("alarm")) this.setupAlarm();
+
         this.countdown.on("secondsUpdated", () => this.updateDisplay());
         this.updateDisplay(this.duration);
     }
 
     createControls() {
-        const reset = document.createElement("button");
-        reset.type = "button";
-        reset.textContent = "↺";
-        reset.setAttribute("aria-label", "Reset timer");
-        reset.addEventListener("click", () => this.reset());
+        const template = document.getElementById("timer-controls");
+        const controls = template.content.firstElementChild.cloneNode(true);
+        this.button = controls.querySelector(".timer");
+        this.button.addEventListener("click", () => this.toggle());
+        controls.querySelector(".timer-reset").addEventListener("click", () => this.reset());
 
-        const controls = document.createElement("span");
-        controls.className = "timer-controls screen-only";
-        controls.append(this.button, reset);
         // Keep Reveal's slide shortcuts from swallowing button activation.
         controls.addEventListener("keydown", event => {
             if (event.key === " " || event.key === "Enter") event.stopPropagation();
         });
-
         return controls;
     }
 
-    attachTo(target) {
-        if (target.classList.contains("alarm")) {
-            const template = document.getElementById("timer-alarm");
-            this.alarm = new Audio(template.content.querySelector("audio").src);
-            this.countdown.on("targetAchieved", () => {
-                this.alarm.play().catch(error => console.warn("Timer alarm:", error));
-            });
-        }
+    setupAlarm() {
+        const template = document.getElementById("timer-alarm");
+        this.alarm = new Audio(template.content.querySelector("audio").src);
+        this.countdown.on("targetAchieved", () => {
+            this.alarm.play().catch(error => console.warn("Timer alarm:", error));
+        });
+    }
 
-        const controls = this.createControls();
+    attachTo(target, controls) {
         if (target.matches("div, span")) {
             target.append(controls);
             return;
@@ -93,13 +88,11 @@ class SlideTimer {
     }
 }
 
-document.addEventListener("DOMContentLoaded", () => {
-    // Pandoc also copies a slide heading's attributes onto its section.
-    const targets = ".slides :is(h1, h2, h3, h4, h5, h6, div, span)[data-timer]";
-    for (const target of document.querySelectorAll(targets)) {
-        new SlideTimer(target.dataset.timer).attachTo(target);
-    }
-});
+// Pandoc also copies a slide heading's attributes onto its section.
+const timerTargets = ".slides :is(h1, h2, h3, h4, h5, h6, div, span)[data-timer]";
+for (const target of document.querySelectorAll(timerTargets)) {
+    new SlideTimer(target);
+}
 
 // A hidden button must not capture Space on the next slide.
 document.addEventListener("slidechanged", event => {

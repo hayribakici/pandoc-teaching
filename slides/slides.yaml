@@ -10,12 +10,14 @@ incremental: false
 
 include-after-body:
   - '${USERDATA}/lists.html'
+  - '${USERDATA}/timer.html'
 
 css:
   - '${USERDATA}/base.css'
   - '${USERDATA}/boards.css'
   - '${USERDATA}/lists.css'
   - '${USERDATA}/tables.css'
+  - '${USERDATA}/timer.css'
   - '${USERDATA}/print.css'
 
 filters:

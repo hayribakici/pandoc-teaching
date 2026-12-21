@@ -1,11 +1,8 @@
 # pandoc-slides
 
-Create interactive classroom presentation from Markdown using Pandoc.
+Write a lesson in Markdown and present it as a single HTML file.
 
-**[▶ Live Demo](https://hayribakici.github.io/pandoc-teaching/)**
-· [Example Markdown](examples/example.md) · [Images](examples/README.md#images) · [Quick start](#quick-start)
-
-## Classroom activities
+**[▶ Live demo](https://hayribakici.github.io/pandoc-teaching/)** · [Example Markdown](examples/example.md) · [Images](examples/README.md#images) · [Quick start](#quick-start)
 
 <table>
 <tr>
@@ -15,23 +12,22 @@ Create interactive classroom presentation from Markdown using Pandoc.
 <tr>
 <td valign="top">
 
-[![Ten board surfaces](examples/boards.png)](boards/README.md)
-
 ```markdown
 ::: {.board .grid}
 :::
 ```
 
+[![Ten board surfaces](examples/boards.png)](boards/README.md)
+
 </td>
 <td valign="top">
-
-[![An interactive GeoGebra graph](examples/geogebra.png)](geogebra/README.md)
 
 ```markdown
 ::: {.geogebra .center id=rtr26rrs}
 :::
 ```
 
+[![An interactive GeoGebra graph](examples/geogebra.png)](geogebra/README.md)
 
 </td>
 </tr>
@@ -42,31 +38,31 @@ Create interactive classroom presentation from Markdown using Pandoc.
 <tr>
 <td valign="top">
 
-[![Two independent countdowns](examples/timer.png)](timer/README.md)
-
 ```markdown
 ## Think, pair, share
 
-How does slope affect the graph?
+How does the slope change the graph of a line?
 
-- Sketch a line. []{timer="00:30"}
-- Compare in pairs. []{timer="01:00"}
+- Sketch a line on your own. []{timer="00:30"}
+- Compare with a partner. []{timer="01:00"}
 ```
 
+[![Two independent countdowns](examples/timer.png)](timer/README.md)
 
 </td>
 <td valign="top">
 
-[![One task done, one in progress and one to do](lists/checklist.png)](lists/README.md)
-
 ```markdown
 ## Pair work
+
 ::: {.incremental}
 - [ ] Read the question.
 - [ ] Discuss with a partner.
 - [ ] Present your answer.
 :::
 ```
+
+[![One task done, one in progress and one to do](lists/checklist.png)](lists/README.md)
 
 </td>
 </tr>
@@ -76,8 +72,6 @@ How does slope affect the graph?
 </tr>
 <tr>
 <td valign="top">
-
-[![Two functions side by side](examples/columns.png)](columns/README.md)
 
 ```markdown
 :::: {.columns-50}
@@ -90,22 +84,23 @@ $$g(x) = -x + 3$$
 ::::
 ```
 
+[![Two functions side by side](examples/columns.png)](columns/README.md)
+
 </td>
 <td valign="top">
-
-[![A highlighted row and two completed steps](examples/steps.png)](tables/README.md)
 
 ```markdown
 | Step | What to do |
 |------|------------|
-| [Read]{.row-done} | Find $m$. |
-| [Start]{.row-done} | Mark $(0,1)$. |
-| [Move]{.row-active} | Use $m$. |
-| Connect | Draw the line. |
+| [Read]{.row-done} | Identify the slope. |
+| [Start]{.row-done} | Mark the point (0, 1). |
+| [Move]{.row-active} | Move right 1 and up 2. |
+| Connect | Draw the line through both points. |
 
 : {color=green widths="1 3"}
 ```
 
+[![Two completed steps and the current step highlighted](examples/steps.png)](tables/README.md)
 
 </td>
 </tr>
@@ -113,7 +108,7 @@ $$g(x) = -x + 3$$
 
 ## Quick start
 
-Requires Pandoc, `curl`, `shasum` and internet access.
+Installation requires Pandoc, `curl`, `shasum` and internet access.
 
 ```sh
 # From the repository root
@@ -122,10 +117,6 @@ export PATH="$HOME/.local/bin:$PATH"
 pandoc-slides slides/examples/example.md
 ```
 
-Optionally, set an [accent color](tables/README.md#options) for tables and checklists at the top of your Markdown file.
+Open `slides/examples/example.html` in a browser. GeoGebra needs an internet connection during the lesson.
 
-```yaml
----
-accent: purple
----
-```
+To change the [accent color](tables/README.md#options) for tables and checklists, add `accent: purple` to the YAML header.

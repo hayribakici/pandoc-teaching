@@ -4,7 +4,7 @@ lang: en-US
 
 # Boards
 
-An empty board fills the available slide space.
+An empty board fills the available slide space. Use your display’s pen tools to write on it.
 
 ```markdown
 ::: {.board}

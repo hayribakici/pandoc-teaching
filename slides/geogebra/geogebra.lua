@@ -22,6 +22,7 @@ function Div(el)
   local height = to_dimension(el.attributes['height'] or 400, 'height')
   local src = url:format(id, width, height)
   local frame = iframe:format(src, width, height, id)
+  -- remove the already consumed attributes
   el.identifier, el.attributes.width, el.attributes.height = '', nil, nil
   el.content:insert(1, pandoc.RawBlock('html', frame))
   return el

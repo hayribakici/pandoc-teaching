@@ -20,10 +20,16 @@ mkdir -p "$data_dir/filters" "$data_dir/defaults" "$data_dir/vendor" "$bin_dir"
 
 install -m 644 "$script_dir"/{css,boards,lists,tables,timer}/*.css "$data_dir/"
 install -m 644 "$script_dir"/*.lua "$script_dir"/{boards,geogebra,tables,timer}/*.lua "$data_dir/filters/"
-install -m 644 "$script_dir"/timer/*.{js,mp3} "$data_dir/"
+install -m 644 "$script_dir"/timer/*.{html,js,mp3} "$data_dir/"
 install -m 644 "$script_dir/lists/lists.html" "$data_dir/"
 install -m 644 "$script_dir/slides.yaml" "$data_dir/defaults/slides.yaml"
 install -m 755 "$script_dir/pandoc-slides" "$bin_dir/pandoc-slides"
+
+# Append the scripts to the freshly installed template using absolute paths.
+cat >> "$data_dir/timer.html" <<EOF
+<script src="$data_dir/vendor/easytimer.min.js"></script>
+<script src="$data_dir/timer.js"></script>
+EOF
 
 download_asset \
     "https://cdn.jsdelivr.net/npm/easytimer.js@4.6.0/dist/easytimer.min.js" \
