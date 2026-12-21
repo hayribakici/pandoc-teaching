@@ -81,8 +81,7 @@ Write the coordinates of two more points on the line.
 
 ## Draw a graph {timer="03:00"}
 
-:::: {.board-right}
-::: {.board-text .incremental}
+::: {.board .right .grid .incremental}
 Draw $f(x) = 2x + 1$.
 
 - [ ] Label the axes and choose a scale.
@@ -90,10 +89,6 @@ Draw $f(x) = 2x + 1$.
 - [ ] Move right $1$ and up $2$.
 - [ ] Draw a line through the points.
 :::
-
-::: {.board .grid}
-:::
-::::
 
 ---
 
@@ -121,15 +116,10 @@ How much does $y$ increase when $x$ increases by $2$?
 
 ## Find the equation
 
-:::: {.board-bottom}
-::: {.board-text}
+::: {.board .bottom}
 A line passes through $(0, 2)$ and $(2, 6)$.\
 Find its slope and write its equation. []{.alarm timer="02:00"}
 :::
-
-::: {.board}
-:::
-::::
 
 ---
 

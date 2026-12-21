@@ -4,12 +4,13 @@ lang: en-US
 
 # Boards
 
-Use fenced `div`s (`:::`) to display a board on the slide:
+An empty board fills the available slide space.
 
 ```markdown
 ::: {.board}
 :::
 ```
+
 ## Surfaces
 
 ```markdown
@@ -32,20 +33,17 @@ Use fenced `div`s (`:::`) to display a board on the slide:
 
 ## Board alignment
 
+The board goes below the content by default. Choose a side with `.left`, `.right`, `.top` or `.bottom`. Text, images and other Markdown appear on the opposite side.
+
 <table>
 <tr><th>Markdown</th><th>Screenshot</th></tr>
 <tr>
 <td>
 
 ```markdown
-:::: {.board-left}
-::: {.board-text}
+::: {.board .left .lined}
 Write the opening of a story.
 :::
-
-::: {.board .lined}
-:::
-::::
 ```
 
 </td>
@@ -59,14 +57,9 @@ Write the opening of a story.
 <td>
 
 ```markdown
-:::: {.board-right}
-::: {.board-text}
+::: {.board .right .lined}
 Write the opening of a story.
 :::
-
-::: {.board .lined}
-:::
-::::
 ```
 
 </td>
@@ -80,14 +73,25 @@ Write the opening of a story.
 <td>
 
 ```markdown
-:::: {.board-bottom}
-::: {.board-text}
+::: {.board .top .lined}
 Write the opening of a story.
 :::
+```
 
-::: {.board .lined}
+</td>
+<td>
+
+![Lined board above the instructions](screenshots/board-top.png)
+
+</td>
+</tr>
+<tr>
+<td>
+
+```markdown
+::: {.board .bottom .lined}
+Write the opening of a story.
 :::
-::::
 ```
 
 </td>
@@ -99,5 +103,15 @@ Write the opening of a story.
 </tr>
 </table>
 
+Add `.incremental` to reveal the instructions one at a time.
+
+```markdown
+::: {.board .right .grid .incremental}
+- Draw the axes.
+- Plot the points.
+- Connect the points.
+:::
+```
+
 For custom spacing, add `style="--sidebar-width: 35%; --board-grid-size: 30px"`
-to the outer div.
+to the board div.

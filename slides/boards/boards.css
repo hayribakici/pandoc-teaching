@@ -3,67 +3,50 @@
  * See LICENSE in the project root for the full license text.
  */
 
-/* Board layouts */
-.reveal :is(.board-right, .board-left, .board-bottom, .board-full) {
-    display: grid;
+/* Board layouts default to .bottom. */
+.reveal .board {
+    display: flex;
+    flex-direction: column;
     width: 100%;
     min-height: 0;
-    box-sizing: border-box;
     gap: 20px;
-    align-items: stretch;
 }
 
-.reveal .board-right {
-    grid-template-columns: var(--sidebar-width, 25%) minmax(0, 1fr);
-    grid-template-rows: minmax(0, 1fr);
-    grid-template-areas: "text board";
-}
+.reveal .board.right { flex-direction: row; }
+.reveal .board.left  { flex-direction: row-reverse; }
+.reveal .board.top   { flex-direction: column-reverse; }
 
-.reveal .board-left {
-    grid-template-columns: minmax(0, 1fr) var(--sidebar-width, 25%);
-    grid-template-rows: minmax(0, 1fr);
-    grid-template-areas: "board text";
-}
-
-.reveal .board-bottom {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto minmax(0, 1fr);
-    grid-template-areas: "text" "board";
-}
-
-.reveal .board-full {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: minmax(0, 1fr);
-    grid-template-areas: "board";
-}
-
-.reveal .board-text {
-    grid-area: text;
+.reveal .board-content {
+    flex: none;
     min-width: 0;
-    min-height: 0;
-    font-size: 0.55em;
     overflow-wrap: break-word;
 }
 
-.reveal .board-bottom .board-text {
-    font-size: 1em;
+.reveal .board:is(.left, .right) > .board-content {
+    width: var(--sidebar-width, 25%);
+    font-size: 0.55em;
 }
 
-.reveal .board-text > :first-child {
+.reveal .board:not(.left, .right) > .board-content img {
+    max-height: calc(var(--slide-height) / 3);
+    object-fit: contain;
+}
+
+.reveal .board-content > :first-child {
     margin-top: 0;
 }
 
-.reveal .board-text > :last-child {
+.reveal .board-content > :last-child {
     margin-bottom: 0;
 }
 
 /* Writing surfaces */
-.reveal .board {
+.reveal .board-surface {
     --step: var(--board-grid-size, 25px);
     --grid: #d5dfe8;
     --horizontal: linear-gradient(var(--grid) 1px, transparent 1px);
     --vertical: linear-gradient(90deg, var(--grid) 1px, transparent 1px);
-    grid-area: board;
+    flex: 1;
     min-width: 0;
     min-height: 0;
     box-sizing: border-box;
@@ -73,28 +56,28 @@
     print-color-adjust: exact;
 }
 
-.reveal .board.grid {
+.reveal .board.grid > .board-surface {
     background-image: var(--horizontal), var(--vertical);
 }
 
-.reveal .board:is(.lined, .lined-margin) {
+.reveal .board:is(.lined, .lined-margin) > .board-surface {
     --step: var(--board-grid-size, 40px);
     --grid: #b7cde0;
     background-image: var(--horizontal);
 }
 
-.reveal .board.lined-margin {
+.reveal .board.lined-margin > .board-surface {
     background-image: linear-gradient(90deg, transparent 8%, #dd9393 8% calc(8% + 1px),
         transparent calc(8% + 1px)), var(--horizontal);
     background-size: 100% 100%, 100% var(--step);
 }
 
-.reveal .board.dotted {
+.reveal .board.dotted > .board-surface {
     background-image: radial-gradient(circle, #91a9be 1.5px, transparent 2px);
 }
 
 /* Five subdivisions per major square, independent of projector size. */
-.reveal .board.millimeter {
+.reveal .board.millimeter > .board-surface {
     --grid: #e2ebf2;
     --minor: calc(var(--step) / 5);
     background-image:
@@ -106,7 +89,7 @@
 }
 
 /* Center the grid intersection on the axes even on a partial square. */
-.reveal .board.coordinates {
+.reveal .board.coordinates > .board-surface {
     --origin: calc(50% + var(--step) / 2);
     background-image:
         linear-gradient(#54718b, #54718b), linear-gradient(#54718b, #54718b),
@@ -116,7 +99,7 @@
     background-repeat: no-repeat, no-repeat, repeat, repeat;
 }
 
-.reveal .board.isometric {
+.reveal .board.isometric > .board-surface {
     --lines: var(--grid) 50% calc(50% + 1px), transparent calc(50% + 1px) calc(50% + var(--step));
     background-size: 100% 100%;
     background-image:
@@ -125,7 +108,7 @@
         repeating-linear-gradient(90deg, var(--lines));
 }
 
-.reveal .board.polar {
+.reveal .board.polar > .board-surface {
     /* A line through the center makes two rays of constant thickness. */
     --ray: transparent calc(50% - 1px), #abc2d6 50%, transparent calc(50% + 1px);
     background-size: 100% 100%;
@@ -140,7 +123,7 @@
 }
 
 /* Distribute complete five-line staves over the available height. */
-.reveal .board.staff {
+.reveal .board.staff > .board-surface {
     --step: var(--board-grid-size, 16px);
     background-image:
         linear-gradient(white 20%, transparent 20% 80%, white 80%),

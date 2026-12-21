@@ -1,21 +1,17 @@
 -- Maintained by hayribakici
 -- See LICENSE in the project root for the full license text.
 
--- Reveal.js stretches direct children of the slide. A layout sizes its own board.
-local layouts = { ['board'] = true, ['board-right'] = true, ['board-left'] = true, ['board-bottom'] = true, ['board-full'] = true }
+function Div(div)
+  if FORMAT ~= 'revealjs' or not div.classes:includes('board') then return end
 
-function Pandoc(doc)
-  if FORMAT ~= 'revealjs' then return end
-
-  for _, block in ipairs(doc.blocks) do
-    if block.t == 'Div' and not block.classes:includes('r-stretch') then
-      for _, class in ipairs(block.classes) do
-        if layouts[class] then
-          block.classes:insert('r-stretch')
-          break
-        end
-      end
-    end
+  local surface = pandoc.Div({}, { class = 'board-surface' })
+  if #div.content > 0 then
+    local content = pandoc.Div(div.content, { class = 'board-content' })
+    div.content = { content, surface }
+  else
+    div.content = { surface }
   end
-  return doc
+
+  div.classes:insert('r-stretch')
+  return div
 end

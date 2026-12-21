@@ -461,57 +461,42 @@ min-width: 0;
 </style>
   <style type="text/css">
 
-.reveal :is(.board-right, .board-left, .board-bottom, .board-full) {
-display: grid;
+.reveal .board {
+display: flex;
+flex-direction: column;
 width: 100%;
 min-height: 0;
-box-sizing: border-box;
 gap: 20px;
-align-items: stretch;
 }
-.reveal .board-right {
-grid-template-columns: var(--sidebar-width, 25%) minmax(0, 1fr);
-grid-template-rows: minmax(0, 1fr);
-grid-template-areas: "text board";
-}
-.reveal .board-left {
-grid-template-columns: minmax(0, 1fr) var(--sidebar-width, 25%);
-grid-template-rows: minmax(0, 1fr);
-grid-template-areas: "board text";
-}
-.reveal .board-bottom {
-grid-template-columns: minmax(0, 1fr);
-grid-template-rows: auto minmax(0, 1fr);
-grid-template-areas: "text" "board";
-}
-.reveal .board-full {
-grid-template-columns: minmax(0, 1fr);
-grid-template-rows: minmax(0, 1fr);
-grid-template-areas: "board";
-}
-.reveal .board-text {
-grid-area: text;
+.reveal .board.right { flex-direction: row; }
+.reveal .board.left { flex-direction: row-reverse; }
+.reveal .board.top { flex-direction: column-reverse; }
+.reveal .board-content {
+flex: none;
 min-width: 0;
-min-height: 0;
-font-size: 0.55em;
 overflow-wrap: break-word;
 }
-.reveal .board-bottom .board-text {
-font-size: 1em;
+.reveal .board:is(.left, .right) > .board-content {
+width: var(--sidebar-width, 25%);
+font-size: 0.55em;
 }
-.reveal .board-text > :first-child {
+.reveal .board:not(.left, .right) > .board-content img {
+max-height: calc(var(--slide-height) / 3);
+object-fit: contain;
+}
+.reveal .board-content > :first-child {
 margin-top: 0;
 }
-.reveal .board-text > :last-child {
+.reveal .board-content > :last-child {
 margin-bottom: 0;
 }
 
-.reveal .board {
+.reveal .board-surface {
 --step: var(--board-grid-size, 25px);
 --grid: #d5dfe8;
 --horizontal: linear-gradient(var(--grid) 1px, transparent 1px);
 --vertical: linear-gradient(90deg, var(--grid) 1px, transparent 1px);
-grid-area: board;
+flex: 1;
 min-width: 0;
 min-height: 0;
 box-sizing: border-box;
@@ -520,24 +505,24 @@ background-color: white;
 background-size: var(--step) var(--step);
 print-color-adjust: exact;
 }
-.reveal .board.grid {
+.reveal .board.grid > .board-surface {
 background-image: var(--horizontal), var(--vertical);
 }
-.reveal .board:is(.lined, .lined-margin) {
+.reveal .board:is(.lined, .lined-margin) > .board-surface {
 --step: var(--board-grid-size, 40px);
 --grid: #b7cde0;
 background-image: var(--horizontal);
 }
-.reveal .board.lined-margin {
+.reveal .board.lined-margin > .board-surface {
 background-image: linear-gradient(90deg, transparent 8%, #dd9393 8% calc(8% + 1px),
 transparent calc(8% + 1px)), var(--horizontal);
 background-size: 100% 100%, 100% var(--step);
 }
-.reveal .board.dotted {
+.reveal .board.dotted > .board-surface {
 background-image: radial-gradient(circle, #91a9be 1.5px, transparent 2px);
 }
 
-.reveal .board.millimeter {
+.reveal .board.millimeter > .board-surface {
 --grid: #e2ebf2;
 --minor: calc(var(--step) / 5);
 background-image:
@@ -548,7 +533,7 @@ background-size: var(--step) var(--step), var(--step) var(--step),
 var(--minor) var(--minor), var(--minor) var(--minor);
 }
 
-.reveal .board.coordinates {
+.reveal .board.coordinates > .board-surface {
 --origin: calc(50% + var(--step) / 2);
 background-image:
 linear-gradient(#54718b, #54718b), linear-gradient(#54718b, #54718b),
@@ -557,7 +542,7 @@ background-size: 100% 2px, 2px 100%, var(--step) var(--step), var(--step) var(--
 background-position: center, center, 0 var(--origin), var(--origin) 0;
 background-repeat: no-repeat, no-repeat, repeat, repeat;
 }
-.reveal .board.isometric {
+.reveal .board.isometric > .board-surface {
 --lines: var(--grid) 50% calc(50% + 1px), transparent calc(50% + 1px) calc(50% + var(--step));
 background-size: 100% 100%;
 background-image:
@@ -565,7 +550,7 @@ repeating-linear-gradient(30deg, var(--lines)),
 repeating-linear-gradient(150deg, var(--lines)),
 repeating-linear-gradient(90deg, var(--lines));
 }
-.reveal .board.polar {
+.reveal .board.polar > .board-surface {
 
 --ray: transparent calc(50% - 1px), #abc2d6 50%, transparent calc(50% + 1px);
 background-size: 100% 100%;
@@ -579,7 +564,7 @@ linear-gradient(150deg, var(--ray)), linear-gradient(165deg, var(--ray)),
 repeating-radial-gradient(circle, var(--grid) 0 1px, transparent 1px var(--step));
 }
 
-.reveal .board.staff {
+.reveal .board.staff > .board-surface {
 --step: var(--board-grid-size, 16px);
 background-image:
 linear-gradient(white 20%, transparent 20% 80%, white 80%),
@@ -958,14 +943,16 @@ to reach
 
 <h2 id="simple-board">Simple board</h2>
 <div class="board r-stretch">
+<div class="board-surface">
 
+</div>
 </div>
 </section>
 <section class="slide level1">
 
 <h2 data-timer="03:00" id="draw-a-graph">Draw a graph</h2>
-<div class="board-right r-stretch">
-<div class="board-text">
+<div class="board right grid r-stretch">
+<div class="board-content">
 <p>Draw
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>2</mn><mi>x</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">f(x) = 2x + 1</annotation></semantics></math>.</p>
 <ul class="task-list">
@@ -981,7 +968,7 @@ and up
 the points.</label></li>
 </ul>
 </div>
-<div class="board grid">
+<div class="board-surface">
 
 </div>
 </div>
@@ -989,15 +976,15 @@ the points.</label></li>
 <section class="slide level1">
 
 <h2 id="find-the-equation">Find the equation</h2>
-<div class="board-bottom r-stretch">
-<div class="board-text">
+<div class="board bottom r-stretch">
+<div class="board-content">
 <p>A line passes through
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0, 2)</annotation></semantics></math>
 and
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>,</mo><mn>6</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(2, 6)</annotation></semantics></math>.<br />
 Find its slope and write its equation. <span class="alarm" data-timer="02:00"></span></p>
 </div>
-<div class="board">
+<div class="board-surface">
 
 </div>
 </div>
