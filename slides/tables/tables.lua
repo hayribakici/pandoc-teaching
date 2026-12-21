@@ -1,36 +1,30 @@
 -- Maintained by hayribakici
 -- See LICENSE in the project root for the full license text.
 
-if FORMAT ~= 'revealjs' then return end
-
-local function set_widths(tbl, weights)
-  local specs, total = tbl.colspecs, 0
-  local widths = {}
-  for value in weights:gmatch('%S+') do
-    local n = tonumber(value)
-    assert(n and n > 0, 'Invalid column width: ' .. value)
-    widths[#widths + 1] = n
-    total = total + n
+local function parse_weights(input)
+  local weights, total = {}, 0.0
+  for value in input:gmatch('%S+') do
+    local weight = tonumber(value)
+    assert(weight and weight > 0, 'Invalid column width: ' .. value)
+    table.insert(weights, weight)
+    total = total + weight
   end
 
-  assert(#widths == #specs, 'Wrong number of column widths')
-  for i, n in ipairs(widths) do
-    specs[i] = {specs[i][1], n / total}
-  end
-  tbl.colspecs = specs
+  assert(total < math.huge, 'Column widths are too large')
+  return weights, total
 end
 
 function Table(tbl)
-  local attr = tbl.attributes
-  local styles = {attr.style}
-  if attr.widths then
-    set_widths(tbl, attr.widths)
-    styles[#styles + 1] = 'table-layout: fixed'
+  if FORMAT ~= 'revealjs' or not tbl.attributes.widths then return end
+
+  local weights, total = parse_weights(tbl.attributes.widths)
+  assert(#weights == #tbl.colspecs, 'Expected one width per column')
+
+  -- Pandoc stores {alignment, width}. For widths="1 3", the widths are 1/4 and 3/4.
+  for i, column in ipairs(tbl.colspecs) do
+    column[2] = weights[i] / total
   end
-  if attr.width or attr.widths then
-    styles[#styles + 1] = 'width: ' .. (attr.width or '100%')
-  end
-  if #styles > 0 then attr.style = table.concat(styles, '; ') end
-  attr.width, attr.widths = nil, nil
+
+  tbl.attributes.widths = nil
   return tbl
 end

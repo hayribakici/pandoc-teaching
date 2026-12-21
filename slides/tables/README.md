@@ -27,9 +27,11 @@ Leave a blank line before the `: {...}` line.
 | Presets | `blue`, `orange`, `purple`, `red`, `green`, `brown`, `teal`, `yellow` |
 | Override for one table | `: {color=orange}` |
 | Custom color | `: {color="#B53384"}` or `: {color="#369"}` |
-| Table width | `: {width="90%"}` |
+| Table width | `: {style="width: 90%"}` |
 | Column proportions | `: {widths="1 3"}` (25% and 75%) |
 | [Visibility](../print/README.md) | `.screen-only` or `.print-only` |
+
+Give one positive weight per column. `widths="1 3"` and `widths="25 75"` give the same split.
 
 ## Highlighting a row
 
@@ -41,7 +43,7 @@ Leave a blank line before the `: {...}` line.
 | [Move]{.fragment .highlight-current-row} | Use the slope to find a second point. |
 | [Connect]{.fragment .highlight-current-row} | Draw the line. |
 
-: {color=green width="90%" widths="1 3"}
+: {color=green style="width: 90%" widths="1 3"}
 ```
 
 | Markdown | Screenshot |

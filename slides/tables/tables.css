@@ -17,6 +17,11 @@
     line-height: 1.2;
     print-color-adjust: exact;
 
+    &:has(> colgroup) {
+        table-layout: fixed;
+        &:not([width]) { width: 100%; }
+    }
+
     & :is(th, td) {
         padding: 0.2em 0.4em;
         border-bottom: 1px solid var(--rule);

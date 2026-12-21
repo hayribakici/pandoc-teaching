@@ -611,6 +611,10 @@ background: white;
 font-size: 0.8em;
 line-height: 1.2;
 print-color-adjust: exact;
+&:has(> colgroup) {
+table-layout: fixed;
+&:not([width]) { width: 100%; }
+}
 & :is(th, td) {
 padding: 0.2em 0.4em;
 border-bottom: 1px solid var(--rule);
@@ -905,7 +909,7 @@ is the y-intercept.</li>
 
 <h2 id="plan-the-graph-of-fx-2x-1">Plan the graph of
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>2</mn><mi>x</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">f(x) = 2x + 1</annotation></semantics></math></h2>
-<table style="table-layout: fixed; width: 100%">
+<table>
 <colgroup>
 <col style="width: 25%" />
 <col style="width: 75%" />
