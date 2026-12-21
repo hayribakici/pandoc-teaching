@@ -3,7 +3,7 @@
 Create interactive classroom presentation from Markdown using Pandoc.
 
 **[▶ Live Demo](https://hayribakici.github.io/pandoc-teaching/)**
-· [Example Markdown](examples/example.md) · [Quick start](#quick-start) 
+· [Example Markdown](examples/example.md) · [Images](examples/README.md#images) · [Quick start](#quick-start)
 
 ## Classroom activities
 

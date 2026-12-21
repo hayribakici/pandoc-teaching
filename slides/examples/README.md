@@ -29,7 +29,7 @@ Pandoc renders TeX as MathML.
 
 ## Images
 
-A single image in its own paragraph is centered horizontally and scaled to fit the slide.
+A plain image on its own is centered horizontally and scaled to fit the remaining slide space.
 
 ```markdown
 ## Compare the graphs
@@ -37,8 +37,12 @@ A single image in its own paragraph is centered horizontally and scaled to fit t
 ![](images/graphs.png)
 ```
 
-Use paths relative to the lesson file. Set a size with `![](images/graphs.png){width=60%}`.
-Inline images, captioned images, columns and slides with multiple images keep their usual layout.
+Use paths relative to the lesson file. Reveal can stretch one element per slide.
+Set image sizes explicitly in columns, alongside boards or when showing multiple images.
+
+```markdown
+![](images/graphs.png){width=60%}
+```
 
 [Full example](example.md) · [Slide settings](../slides.yaml) · [Pandoc syntax](https://pandoc.org/MANUAL.html#structuring-the-slide-show)
 

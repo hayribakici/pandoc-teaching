@@ -15,6 +15,7 @@ check() {
 
 check boards     slides/boards/boards.lua     revealjs html
 check geogebra   slides/geogebra/geogebra.lua revealjs html
+check images     slides/images.lua            revealjs html
 check tables     slides/tables/tables.lua     revealjs html
 check worksheets worksheets/worksheets.lua    typst    typ
 check flashcards flashcards/cards.lua         latex    tex
