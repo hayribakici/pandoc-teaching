@@ -13,6 +13,7 @@ check() {
         diff -u "tests/$name.$extension" -
 }
 
-check boards     slides/boards/boards.lua  revealjs html
-check worksheets worksheets/worksheets.lua typst    typ
-check flashcards flashcards/cards.lua      latex    tex
+check boards     slides/boards/boards.lua     revealjs html
+check geogebra   slides/geogebra/geogebra.lua revealjs html
+check worksheets worksheets/worksheets.lua    typst    typ
+check flashcards flashcards/cards.lua         latex    tex
