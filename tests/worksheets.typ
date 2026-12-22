@@ -9,3 +9,19 @@ centered-column[
 #board("grid", 5cm)
 ],
 )
+#numbered-code(8)[
+```python
+for i in range(3):
+    print(i)
+```
+
+]
+#numbered-code(1)[
+```python
+print("Restart")
+```
+
+]
+```python
+print("No numbers")
+```

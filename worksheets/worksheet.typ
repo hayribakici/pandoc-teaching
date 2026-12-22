@@ -68,6 +68,18 @@
   stroke: (bottom: writing-stroke),
 ))
 
+// Size the number column for the last line so the code stays aligned.
+#let numbered-code(start, body) = {
+  show raw.line: it => {
+    let number = str(start + it.number - 1)
+    let digits = str(start + it.count - 1).len()
+    box(width: digits * 0.7em, align(right, text(fill: muted, number)))
+    h(1em)
+    it.body
+  }
+  body
+}
+
 #let worksheet(
   title: [],
   worksheet-number: [],

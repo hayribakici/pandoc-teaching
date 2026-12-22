@@ -38,6 +38,17 @@ Each `#` heading starts a numbered exercise. Put `[]{lines=4}` on its own to lea
 
 Labels default to English when `lang` is missing or has no translation.
 
+## Code blocks
+
+Add `.numberLines` to number one code block. Each block starts at 1 unless you set `startFrom`.
+
+````markdown
+```{.python .numberLines startFrom="8"}
+for i in range(3):
+    print(i)
+```
+````
+
 ## Page margins
 
 Set `margin` in the YAML header. The default is `medium`.

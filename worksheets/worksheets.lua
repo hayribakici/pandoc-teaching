@@ -65,6 +65,21 @@ function Div(div)
   end
 end
 
+function CodeBlock(code)
+  -- Pandoc uses the first remaining class as the highlighting language.
+  local classes = code.classes:filter(function(class)
+    return class ~= "numberLines" and class ~= "number-lines"
+  end)
+  if #classes == #code.classes then
+    return
+  end
+
+  local start = math.tointeger(code.attributes.startFrom or 1)
+  assert(start and start >= 0, "Expected a non-negative integer for startFrom")
+  code.classes = classes
+  return {typst("#numbered-code(%d)[", start), code, typst("]")}
+end
+
 function Para(para)
   local span = para.content[1]
   if #para.content ~= 1 or span.t ~= "Span" or #span.content > 0 then
