@@ -12,6 +12,15 @@ fi
 input="$1"
 filename="${input##*/}"
 output="${2:-${input%"$filename"}${filename%.*}.pdf}"
+worksheet_dir="$(dirname -- "$input")"
 
-pandoc -d worksheets --output="$output" -- "$input"
+# A local worksheets.yaml would otherwise shadow the installed defaults.
+data_dir="$(pandoc --version | sed -n 's/^User data directory: //p')"
+if [[ -z "$data_dir" || ! -f "$data_dir/defaults/worksheets.yaml" ]]; then
+    echo 'Could not find the installed worksheet defaults. Run ./worksheets/install.sh.' >&2
+    exit 1
+fi
+
+pandoc -d "$data_dir/defaults/worksheets.yaml" --resource-path="$worksheet_dir:." \
+    --output="$output" -- "$input"
 printf 'Created: %s\n' "$output"
