@@ -8,3 +8,6 @@ pdf-engine: typst
 template: '${USERDATA}/templates/worksheets.typst'
 filters:
   - '${USERDATA}/filters/worksheets.lua'
+
+variables:
+  default-margin: medium

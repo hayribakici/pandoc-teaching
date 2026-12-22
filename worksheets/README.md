@@ -1,20 +1,17 @@
 # pandoc-worksheets
 
-Create A4 worksheets with Pandoc and Typst.
+Create printable A4 worksheets from Markdown with Pandoc and Typst.
 
-## Install
-
-Run the installer from the project root.
+## Quick start
 
 ```sh
+# From the repository root
 ./worksheets/install.sh
-```
-
-Convert the example to PDF.
-
-```sh
+export PATH="$HOME/.local/bin:$PATH"
 pandoc-worksheets worksheets/examples/example.md
 ```
+
+The PDF appears next to the [Markdown file](examples/example.md).
 
 ## Exercises
 
@@ -32,13 +29,32 @@ lang: en
 []{lines=4}
 ```
 
-Each `#` heading starts a numbered exercise. Put `[]{lines=4}` in its own paragraph for four writing lines. Use `lang: de` for German labels or `lang: en` for English (the default).
+Each `#` heading starts a numbered exercise. Put `[]{lines=4}` on its own to leave four writing lines.
+
+| Language | Sheet | Date | Exercise |
+| --- | --- | --- | --- |
+| `lang: en` | Worksheet 1 | Date | EXERCISE 1 |
+| `lang: de` | AB 1 | Datum | AUFGABE 1 |
+
+Labels default to English when `lang` is missing or has no translation.
+
+## Page margins
+
+Set `margin` in the YAML header. The default is `medium`.
+
+| YAML | Left and right | Top | Bottom |
+| --- | ---: | ---: | ---: |
+| `margin: small` | 12 mm | 29 mm | 20 mm |
+| `margin: medium` | 17 mm | 34 mm | 25 mm |
+| `margin: large` | 22 mm | 39 mm | 30 mm |
+
+To change the default for all worksheets, edit `default-margin` in [worksheets.yaml](worksheets.yaml) and rerun the installer.
 
 ## Boards
 
 [Example Markdown](examples/boards.md) · [Printable PDF](examples/boards.pdf)
 
-Put a board in its own paragraph. The default height is 4 cm. Use `height=6cm` or `height=60mm` to change it.
+Put a board in its own paragraph. Boards are 4 cm high by default. To change the height, use `[]{.board .grid height=6cm}`. Millimeters also work.
 
 | Markdown | Surface | Screenshot |
 | --- | --- | --- |
@@ -74,7 +90,7 @@ Each square represents one unit.
 ::::
 ```
 
-`.columns-40` gives the first column 40% of the space and the second 60%, with a 6 mm gap. Use `.columns-3` for three equal columns. Add `.center` to the layout or an individual `.column` to center its contents.
+`.columns-40` splits the space 40/60 with a 6 mm gap. Use `.columns-3` for three equal columns. Add `.center` to the layout or to a single `.column`.
 
 | Layout | Screenshot |
 | --- | --- |

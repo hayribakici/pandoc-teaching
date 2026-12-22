@@ -1,83 +1,33 @@
 // Maintained by hayribakici
 // See LICENSE in the project root for the full license text.
 
-#let lang = "$if(lang)$$lang$$else$en$endif$"
-#let labels = if lang == "de" {
-  (sheet: "AB", date: "Datum", exercise: "Aufgabe")
-} else {
-  (sheet: "Worksheet", date: "Date", exercise: "Exercise")
-}
-#let title = [$title$]
-#let sheet = [#labels.sheet$if(worksheet)$ $worksheet$$endif$]
-#let ink = rgb("#152e44")
-#let accent = rgb("#006d69")
-#let muted = rgb("#41606b")
+$worksheet.typ()$
+$worksheet-boards.typst()$
 
-#set document(title: title)
-#set text(
-  lang: lang,
+#let page-margin(size) = {
+  let presets = (
+    small:  (x: 12mm, top: 29mm, bottom: 20mm),
+    medium: default-page-margin,
+    large:  (x: 22mm, top: 39mm, bottom: 30mm),
+  )
+  assert(size in presets, message: "Expected margin: small, medium or large")
+  presets.at(size)
+}
+
+#show: worksheet.with(
+  title: [$title$],
+  worksheet-number: [$worksheet$],
+$if(lang)$
+  lang: "$lang$",
+$endif$
 $if(region)$
   region: "$region$",
 $endif$
-  font: ("Avenir Next", "Libertinus Serif"),
-  size: 10.6pt, weight: 450, fill: ink,
+$if(margin)$
+  margin: page-margin("$margin$"),
+$elseif(default-margin)$
+  margin: page-margin("$default-margin$"),
+$endif$
 )
-#set par(leading: 0.48em)
-
-#set page(
-  paper: "a4",
-  margin: (x: 17mm, top: 34mm, bottom: 25mm),
-  header-ascent: 8mm,
-  header: [
-    #set text(size: 10pt, weight: 600, fill: muted)
-    #grid(
-      columns: (46mm, 1fr, 46mm),
-      align: (left + horizon, center + horizon, right + horizon),
-      text(fill: accent, sheet),
-      text(font: ("Charter", "Libertinus Serif"), size: 11pt, weight: 400, fill: ink, title),
-      [#labels.date #h(2mm)#box(width: 30mm, stroke: (bottom: 0.5pt + muted))[]],
-    )
-    #v(2mm)
-    #grid(columns: (19mm, 1fr),
-      line(length: 100%, stroke: 2.6pt + accent),
-      line(length: 100%, stroke: 0.6pt + ink))
-  ],
-  footer-descent: 6mm,
-  footer: [
-    #set text(size: 8.6pt, fill: muted)
-    #line(length: 100%, stroke: 0.5pt + rgb("#a4b9bf"))
-    #grid(
-      columns: (1fr, auto), gutter: 3mm,
-      [#sheet$if(title)$ #h(2mm) · #h(2mm) #title$endif$],
-      text(fill: accent, weight: 600, context counter(page).display("1 / 1", both: true)),
-    )
-  ],
-)
-
-#show heading.where(level: 1): set heading(numbering: "1")
-#show heading.where(level: 1): it => context block(
-  width: 100%, above: 17mm, below: 4.5mm, sticky: true,
-  inset: (bottom: 3mm), stroke: (bottom: 0.5pt + rgb("#6b9d9a")),
-)[
-  #text(size: 8.8pt, weight: 600, tracking: 0.065em, fill: accent)[#upper(labels.exercise) #counter(heading).display("1")]
-  #h(2mm)
-  #text(size: 10.3pt, weight: 500, it.body)
-]
-
-#let worksheet-columns(weights, ..cells) = grid(
-  columns: weights.map(weight => weight * 1fr),
-  gutter: 6mm,
-  ..cells,
-)
-#let centered-column = grid.cell.with(align: top + center)
-
-#let writing-step = 10mm
-#let writing-stroke = 0.5pt + rgb("#879da4")
-#let answer-lines(count) = block(above: 2mm, grid(
-  columns: (1fr,), rows: writing-step, stroke: (bottom: writing-stroke),
-  ..(([],) * count),
-))
-
-$worksheet-boards.typst()$
 
 $body$
