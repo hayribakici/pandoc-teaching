@@ -13,9 +13,28 @@ check() {
         diff -u "tests/$name.$extension" -
 }
 
+check_worksheet_pdf() (
+    echo "Testing worksheet PDF generation..."
+    tmp="$(mktemp -d)"
+    trap 'rm -rf -- "$tmp"' EXIT
+
+    export HOME="$tmp"
+    export XDG_DATA_HOME="$tmp/.local/share"
+    export BIN_DIR="$tmp/bin"
+
+    ./worksheets/install.sh >/dev/null
+    "$BIN_DIR/pandoc-worksheets" worksheets/examples/columns.md "$tmp/worksheet.pdf" >/dev/null
+
+    if [[ "$(head -c 5 "$tmp/worksheet.pdf")" != "%PDF-" ]]; then
+        echo "Expected worksheet.pdf to start with a PDF header." >&2
+        exit 1
+    fi
+)
+
 check boards     slides/boards/boards.lua     revealjs html
 check geogebra   slides/geogebra/geogebra.lua revealjs html
 check images     slides/images.lua            revealjs html
 check tables     slides/tables/tables.lua     revealjs html
 check worksheets worksheets/worksheets.lua    typst    typ
 check flashcards flashcards/cards.lua         latex    tex
+check_worksheet_pdf
