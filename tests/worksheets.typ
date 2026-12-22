@@ -1,5 +1,6 @@
 #board("blank", auto)
-#worksheet-columns((2, 3),
+#board("lined", 2.5cm)
+#worksheet-columns((40, 60),
 [
 #strong[Calculate] $x$.
 
@@ -9,19 +10,3 @@ centered-column[
 #board("grid", 5cm)
 ],
 )
-#numbered-code(8)[
-```python
-for i in range(3):
-    print(i)
-```
-
-]
-#numbered-code(1)[
-```python
-print("Restart")
-```
-
-]
-```python
-print("No numbers")
-```
