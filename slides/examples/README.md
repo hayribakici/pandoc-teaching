@@ -44,6 +44,6 @@ Set image sizes explicitly in columns, alongside boards or when showing multiple
 ![](images/graphs.png){width=60%}
 ```
 
-[Full example](example.md) · [Slide settings](../slides.yaml) · [Pandoc syntax](https://pandoc.org/MANUAL.html#structuring-the-slide-show)
+[Full example](example.md) · [Mermaid diagrams](../mermaid/README.md) · [Slide settings](../slides.yaml) · [Pandoc syntax](https://pandoc.org/MANUAL.html#structuring-the-slide-show)
 
 After changing slide resources, rerun `./slides/install.sh` from the repository root.

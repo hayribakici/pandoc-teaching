@@ -1,0 +1,44 @@
+/*
+ * Maintained by hayribakici
+ * See LICENSE in the project root for the full license text.
+ */
+
+/* Override Mermaid's inline width limit so diagrams fit the slide. */
+.mermaid svg {
+    max-width: 100% !important;
+    margin: 1em auto;
+}
+
+/* Mermaid scopes its default fills and strokes to the SVG's generated ID. */
+.mermaid .node.done > rect {
+    fill: #edf0f3 !important;
+    stroke: #929aa3 !important;
+}
+
+/* Mermaid measures the label before the check mark is added. */
+.mermaid .node.done foreignObject {
+    overflow: visible;
+}
+
+.mermaid .node.done .nodeLabel::after {
+    content: "✓";
+    position: absolute;
+    left: calc(100% + 0.4em);
+    top: 50%;
+    transform: translateY(-50%);
+    color: #22863a;
+    font-weight: bold;
+}
+
+.mermaid .node.active > rect {
+    --node-color: var(--accent, #4385c6);
+    fill: color-mix(in srgb, var(--node-color) 25%, white) !important;
+    stroke: var(--node-color) !important;
+    stroke-width: 2px !important;
+}
+
+.mermaid .node.todo > rect {
+    fill: white !important;
+    stroke: #707070 !important;
+    stroke-dasharray: 4 3;
+}

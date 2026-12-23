@@ -10,6 +10,11 @@
     --r-main-font: Arial, sans-serif;
     --r-main-font-size: 36px;
 
+    --r-link-color: #2a76dd;
+    --r-link-color-dark: #1f64c1;
+    --r-link-color-hover: #4a8be2;
+    --r-selection-background-color: #5f98e6;
+
     --r-heading-font: Arial, sans-serif;
     --r-heading-color: #202020;
     --r-heading-font-weight: 600;
@@ -38,6 +43,10 @@
 
 .reveal p {
     line-height: 1.4;
+}
+
+.reveal a {
+    line-height: inherit;
 }
 
 .reveal .slides section > img.r-stretch {

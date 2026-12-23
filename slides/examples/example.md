@@ -14,6 +14,20 @@ $$f(x) = mx + b$$
 
 ---
 
+## How a function works
+
+$$f(x) = 2x + 1$$
+
+```mermaid
+flowchart LR
+    A["Input: 3"]:::done --> B["Multiply by 2"]:::active
+    B --> C["Add 1"]:::todo --> D["Output: 7"]:::todo
+```
+
+Keep the input at $3$. What is the new output if the slope doubles?
+
+---
+
 ## Compare two functions
 
 :::: {.columns-50}

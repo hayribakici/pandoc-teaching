@@ -27,12 +27,14 @@ filters:
   - '${USERDATA}/filters/tables.lua'
   - '${USERDATA}/filters/geogebra.lua'
   - '${USERDATA}/filters/timer.lua'
+  - '${USERDATA}/filters/mermaid.lua'
 
 html-math-method:
   method: mathml
 
 variables:
-  theme: white
+  # This theme imports no fonts. base.css sets the typography and colors.
+  theme: serif
   width: 1280
   height: 720
   margin: 0.08
