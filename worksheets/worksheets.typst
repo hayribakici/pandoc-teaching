@@ -14,7 +14,19 @@ $worksheet-boards.typst()$
   presets.at(size)
 }
 
+#let accent-name = "$accent$"
+#let accent = if accent-name.starts-with("#") {
+  rgb(accent-name)
+} else if accent-name == "" {
+  default-accent
+} else {
+  accents.at(accent-name)
+}
+#let callout = callout.with(accent: accent)
+#let function-plot = function-plot.with(accent: accent)
+
 #show: worksheet.with(
+  accent: accent,
   title: [$title$],
   worksheet-number: [$worksheet$],
 $if(lang)$

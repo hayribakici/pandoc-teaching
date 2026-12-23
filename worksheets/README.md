@@ -50,6 +50,56 @@ Set `margin` in the YAML header. The default is `medium`.
 
 To change the default for all worksheets, edit `default-margin` in [worksheets.yaml](worksheets.yaml) and rerun the installer.
 
+## Notes, hints and rules
+
+[Example Markdown](examples/functions.md) · [Printable PDF](examples/functions.pdf)
+
+```markdown
+::: {.rule}
+In $f(x) = mx + b$, **m** is the slope.
+:::
+```
+
+| Class | English | German |
+| --- | --- | --- |
+| `.note` | Note | Hinweis |
+| `.hint` | Hint | Tipp |
+| `.rule` | Rule | Merksatz |
+
+## Images and tables
+
+```markdown
+![Slope](images/slope.png){width=84%}
+
+| $x$    | $-1$ | $0$ | $1$ | $2$ |
+|:-------|:----:|:---:|:---:|:---:|
+| $f(x)$ |      | $1$ |     |     |
+```
+
+Use paths relative to the Markdown file. A standalone image with a description gets a caption.
+
+![A captioned image, value table, hint and rule](screenshots/functions.png)
+
+## Function plots and diagrams
+
+Use a raw Typst block for a continuous function. Each square is one unit (5 mm).
+
+````markdown
+```{=typst}
+#function-plot(x => -x + 2)
+```
+````
+
+The [example](examples/functions.md) also draws a flow diagram with Typst boxes and arrows.
+
+![A flow diagram, coordinate plot and note](screenshots/plot.png)
+
+## Accent color
+
+Set `accent: purple` or `accent: "#7040a0"` in the YAML header. Choose a dark color for print.
+
+Presets are `teal` (default), `blue`, `purple`, `green`, `red`, `orange`, `yellow` and `brown`.
+
 ## Boards
 
 [Example Markdown](examples/boards.md) · [Printable PDF](examples/boards.pdf)

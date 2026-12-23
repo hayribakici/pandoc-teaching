@@ -10,8 +10,7 @@ lang: en
 
 # Millimeter paper
 
-::: {.board .millimeter height=3cm}
-:::
+[]{.board .millimeter height=3cm}
 
 # Dot grid
 

@@ -23,12 +23,13 @@ check_worksheet_pdf() (
     export BIN_DIR="$tmp/bin"
 
     ./worksheets/install.sh >/dev/null
-    "$BIN_DIR/pandoc-worksheets" worksheets/examples/columns.md "$tmp/worksheet.pdf" >/dev/null
-
-    if [[ "$(head -c 5 "$tmp/worksheet.pdf")" != "%PDF-" ]]; then
-        echo "Expected worksheet.pdf to start with a PDF header." >&2
-        exit 1
-    fi
+    for example in columns functions; do
+        "$BIN_DIR/pandoc-worksheets" "worksheets/examples/$example.md" "$tmp/$example.pdf" >/dev/null
+        if [[ "$(head -c 5 "$tmp/$example.pdf")" != "%PDF-" ]]; then
+            echo "Expected $example.pdf to start with a PDF header." >&2
+            exit 1
+        fi
+    done
 )
 
 check boards     slides/boards/boards.lua     revealjs html

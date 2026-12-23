@@ -15,6 +15,17 @@ local function typst(format, ...)
   return pandoc.RawBlock("typst", string.format(format, ...))
 end
 
+-- Preserve the leading # of a hex color, which Pandoc normally escapes in Typst.
+function Meta(meta)
+  if not meta.accent then return end
+
+  local name = pandoc.utils.stringify(meta.accent):lower()
+  assert(name:match("^%a+$") or name:match("^#%x%x%x$") or name:match("^#%x%x%x%x%x%x$"),
+    "Expected an accent name, #RGB or #RRGGBB.")
+  meta.accent = pandoc.MetaInlines{pandoc.RawInline("typst", name)}
+  return meta
+end
+
 -- Wrap the original blocks so Pandoc still renders the contents of each cell.
 local function columns(div, layout)
   local weights = column_weights[layout]
@@ -46,13 +57,13 @@ local function columns(div, layout)
 end
 
 -- Typst checks the surface name against its drawing functions.
-local function board(element)
-  local surfaces = element.classes:filter(function(class)
+local function board(span)
+  local surfaces = span.classes:filter(function(class)
     return class ~= "board"
   end)
   assert(#surfaces <= 1, "Expected one board surface")
 
-  local height = element.attributes.height
+  local height = span.attributes.height
   if height then
     -- Capture the number before cm or mm. A decimal point must be followed by digits.
     local value = height:match("^(%d*%.?%d+)[cm]m$")
@@ -64,12 +75,15 @@ local function board(element)
   return typst("#board(%q, %s)", surfaces[1] or "blank", height or "auto")
 end
 
-function Div(div)
-  if div.classes:includes("board") then
-    assert(#div.content == 0, "A worksheet board must be empty")
-    return board(div)
-  end
+-- Leave the contents to Pandoc, including math, lists and images.
+local function callout(div, kind)
+  local blocks = pandoc.Blocks{typst("#callout(%q)[", kind)}
+  blocks:extend(div.content)
+  blocks:insert(typst("]"))
+  return blocks
+end
 
+function Div(div)
   -- Match the prefix so columns() can report unknown layouts such as .columns-45.
   local layouts = div.classes:filter(function(class)
     return class:match("^columns%-") ~= nil
@@ -77,6 +91,12 @@ function Div(div)
   assert(#layouts <= 1, "Expected one column layout")
   if #layouts == 1 then
     return columns(div, layouts[1])
+  end
+
+  for _, class in ipairs(div.classes) do
+    if class == "note" or class == "hint" or class == "rule" then
+      return callout(div, class)
+    end
   end
 end
 

@@ -94,6 +94,22 @@
   vertical(cx, height, stroke: axis)
 }
 
+// Plot a continuous function on the same 5 mm grid as the coordinate board.
+#let function-plot(f, height: 5cm, accent: default-accent) = block(
+  width: 100%, height: height, clip: true,
+  layout(size => {
+    let cx = size.width / 2
+    let cy = height / 2
+    let point(x) = (cx + x * 5mm, cy - f(x) * 5mm)
+    let steps = calc.ceil(cx / 0.5mm)
+
+    draw-coordinates(size.width, height)
+    for i in range(-steps, steps) {
+      draw-line(point(i / 10), point((i + 1) / 10), stroke: 1.2pt + accent)
+    }
+  }),
+)
+
 // Form equilateral triangles with three sets of lines 60 degrees apart.
 #let draw-isometric(width, height) = {
   for x in positions(width, 5mm) {
