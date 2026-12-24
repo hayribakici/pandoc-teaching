@@ -42,4 +42,10 @@ $elseif(default-margin)$
 $endif$
 )
 
+$if(orientation)$
+#set page(..page-orientation("$orientation$"))
+$elseif(default-orientation)$
+#set page(..page-orientation("$default-orientation$"))
+$endif$
+
 $body$

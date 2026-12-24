@@ -1,12 +1,15 @@
 # pandoc-teaching
 
-Pandoc tools for creating teaching materials from Markdown.
+Pandoc tools for creating recurring teaching materials.
 
 **[▶ Live Demo](https://hayribakici.github.io/pandoc-teaching/)**
 
-![Flashcards preview](flashcards/examples/preview.png)
+## Why this exists
 
-![Slides preview](slides/examples/preview.png)
+The aim of this project is to allow teachers to focus on their teaching content rather than repeatedly dealing with layout and formatting.
+
+Teaching materials have recurring, format-specific requirements. While LibreOffice and Word already address many of these requirements through document templates, `pandoc-teaching` is designed for teachers who prefer a Markdown-based workflow.
+
 
 ## Modules
 
@@ -16,6 +19,7 @@ Pandoc tools for creating teaching materials from Markdown.
 | [Worksheets](worksheets/README.md) | Create printable A4 worksheets with Typst. |
 | [Slides](/slides/README.md) | Create classroom presentations using Reveal.js with custom styling. |
 | Exams | Create printable exams and assessments. (Planned) |
+
 
 ## Installation
 

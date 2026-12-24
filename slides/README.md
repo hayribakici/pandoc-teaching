@@ -1,7 +1,5 @@
 # pandoc-slides
 
-Write a lesson in Markdown and present it as a single HTML file.
-
 **[▶ Live demo](https://hayribakici.github.io/pandoc-teaching/)** · [Example Markdown](examples/example.md) · [Images](examples/README.md#images) · [Mermaid](mermaid/README.md) · [Quick start](#quick-start)
 
 <table>

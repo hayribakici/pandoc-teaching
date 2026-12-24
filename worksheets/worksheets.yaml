@@ -11,3 +11,4 @@ filters:
 
 variables:
   default-margin: medium
+  default-orientation: portrait

@@ -56,13 +56,18 @@ local function columns(div, layout)
   return blocks
 end
 
+-- Boards and page breaks accept at most one extra class, in either order.
+local function modifier(span, base)
+  local classes = span.classes:filter(function(class)
+    return class ~= base
+  end)
+  assert(#classes <= 1, "Expected at most one modifier for ." .. base)
+  return classes[1]
+end
+
 -- Typst checks the surface name against its drawing functions.
 local function board(span)
-  local surfaces = span.classes:filter(function(class)
-    return class ~= "board"
-  end)
-  assert(#surfaces <= 1, "Expected one board surface")
-
+  local surface = modifier(span, "board") or "blank"
   local height = span.attributes.height
   if height then
     -- Capture the number before cm or mm. A decimal point must be followed by digits.
@@ -72,7 +77,16 @@ local function board(span)
       "Expected a positive board height like 2.5cm or 50mm")
   end
 
-  return typst("#board(%q, %s)", surfaces[1] or "blank", height or "auto")
+  return typst("#board(%q, %s)", surface, height or "auto")
+end
+
+-- A page set rule already starts a new page in Typst.
+local function pagebreak(span)
+  local orientation = modifier(span, "pagebreak")
+  if orientation then
+    return typst("#set page(..page-orientation(%q))", orientation)
+  end
+  return typst("#pagebreak()")
 end
 
 -- Leave the contents to Pandoc, including math, lists and images.
@@ -101,13 +115,16 @@ function Div(div)
 end
 
 function Para(para)
-  -- Only replace a standalone empty span, since boards and answer lines are blocks.
+  -- Only replace an empty span in its own paragraph.
   local span = para.content[1]
   if #para.content ~= 1 or span.t ~= "Span" or #span.content > 0 then
     return
   end
   if span.classes:includes("board") then
     return board(span)
+  end
+  if span.classes:includes("pagebreak") then
+    return pagebreak(span)
   end
 
   local count = span.attributes.lines

@@ -38,6 +38,20 @@ Each `#` heading starts a numbered exercise. Put `[]{lines=4}` on its own to lea
 
 Labels default to English when `lang` is missing or has no translation.
 
+## Page orientation and breaks
+
+Worksheets start in portrait. Set `orientation: landscape` in the YAML header to start in landscape.
+
+Put each break in its own paragraph between exercises.
+
+| Markdown | Next page |
+|---|---|
+| `[]{.pagebreak}` | Keep the current orientation |
+| `[]{.pagebreak .landscape}` | Switch to landscape |
+| `[]{.pagebreak .portrait}` | Switch to portrait |
+
+The orientation stays in effect until you change it. To change the default for all worksheets, edit `default-orientation` in [worksheets.yaml](worksheets.yaml) and rerun the installer.
+
 ## Page margins
 
 Set `margin` in the YAML header. The default is `medium`.

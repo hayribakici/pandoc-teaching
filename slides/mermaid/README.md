@@ -1,6 +1,6 @@
 # Mermaid diagrams
 
-[← Slides](../README.md) · [Example deck](../examples/example.md)
+Insert [Mermaid](https://github.com/zjffun/reveal.js-mermaid-plugin) in the slides with optional states:
 
 ````markdown
 ```mermaid
@@ -17,7 +17,3 @@ flowchart LR
 | `:::done` | Gray with a green check mark |
 | `:::active` | Slide accent color with a thicker border |
 | `:::todo` | White with a dashed border |
-
-States stay fixed as you present. Leave off the class for Mermaid’s default styling.
-
-Diagrams work offline. Pandoc embeds the [Reveal.js Mermaid plugin](https://github.com/zjffun/reveal.js-mermaid-plugin) once per deck, only when needed.

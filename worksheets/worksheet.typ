@@ -29,6 +29,12 @@
 #let writing-step = 10mm
 #let writing-stroke = 0.5pt + writing-color
 
+// Use the same page settings at the start of the sheet and after a break.
+#let page-orientation(name) = {
+  assert(name in ("portrait", "landscape"), message: "Expected orientation: portrait or landscape")
+  (flipped: name == "landscape")
+}
+
 #let worksheet-header(sheet, title, date-label, accent) = [
   #set text(size: 10pt, weight: 600, fill: muted)
   #grid(

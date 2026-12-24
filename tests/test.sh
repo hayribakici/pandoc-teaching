@@ -38,10 +38,11 @@ check_worksheet_pdf() (
     export BIN_DIR="$tmp/bin"
 
     ./worksheets/install.sh >/dev/null
-    for example in columns functions; do
-        "$BIN_DIR/pandoc-worksheets" "worksheets/examples/$example.md" "$tmp/$example.pdf" >/dev/null
-        if [[ "$(head -c 5 "$tmp/$example.pdf")" != "%PDF-" ]]; then
-            echo "Expected $example.pdf to start with a PDF header." >&2
+    for input in worksheets/examples/{columns,functions}.md tests/pages.md; do
+        output="$tmp/${input##*/}.pdf"
+        "$BIN_DIR/pandoc-worksheets" "$input" "$output" >/dev/null
+        if [[ "$(head -c 5 "$output")" != "%PDF-" ]]; then
+            echo "Expected a PDF for $input." >&2
             exit 1
         fi
     done
