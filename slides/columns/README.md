@@ -1,7 +1,5 @@
 # Columns and alignment
 
-[← Slides](../README.md)
-
 ```markdown
 ## Compare two functions
 

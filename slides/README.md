@@ -1,6 +1,6 @@
 # pandoc-slides
 
-**[▶ Live demo](https://hayribakici.github.io/pandoc-teaching/)** · [Example Markdown](examples/example.md) · [Images](examples/README.md#images) · [Mermaid](mermaid/README.md) · [Quick start](#quick-start)
+**[▶ Live demo](https://hayribakici.github.io/pandoc-teaching/)**
 
 <table>
 <tr>
@@ -102,6 +102,14 @@ $$g(x) = -x + 3$$
 
 </td>
 </tr>
+<tr>
+<th><a href="mermaid/README.md">Mermaid</a></th>
+</tr>
+<td valign="top">
+
+  [![](mermaid/states.png)](mermaid/states.png)
+  
+</td>
 </table>
 
 ## Quick start

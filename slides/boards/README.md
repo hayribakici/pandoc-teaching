@@ -33,7 +33,7 @@ An empty board fills the available slide space. Use your display’s pen tools t
 
 ## Board alignment
 
-The board goes below the content by default. Choose a side with `.left`, `.right`, `.top` or `.bottom`. Text, images and other Markdown appear on the opposite side.
+The board goes below the content by default. Choose a side with `.left` or `.right`.
 
 <table>
 <tr><th>Markdown</th><th>Screenshot</th></tr>
@@ -66,38 +66,6 @@ Write the opening of a story.
 <td>
 
 ![Lined board to the right of the instructions](screenshots/board-right.png)
-
-</td>
-</tr>
-<tr>
-<td>
-
-```markdown
-::: {.board .top .lined}
-Write the opening of a story.
-:::
-```
-
-</td>
-<td>
-
-![Lined board above the instructions](screenshots/board-top.png)
-
-</td>
-</tr>
-<tr>
-<td>
-
-```markdown
-::: {.board .bottom .lined}
-Write the opening of a story.
-:::
-```
-
-</td>
-<td>
-
-![Lined board below the instructions](screenshots/board-bottom.png)
 
 </td>
 </tr>
