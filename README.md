@@ -10,8 +10,6 @@ Pandoc tools for creating teaching materials from Markdown.
 
 ## Modules
 
-These modules build on existing tools and technologies, adapting them for everyday teaching. The focus is on simplifying the creation of materials through Markdown while adding practical, classroom-oriented features.
-
 | Module | Description |
 |--------|-------------|
 | [Flashcards](flashcards/README.md) | Create printable flashcards for studying and classroom support. |
@@ -26,8 +24,6 @@ From the repository root, run:
 ```sh
 ./install.sh
 ```
-
-Choose `flashcards`, `slides`, `worksheets`, or `all`. The installer checks dependencies and installs the resources into Pandoc's data directory.
 
 Commands go into `~/.local/bin` by default.
 
