@@ -1,23 +1,18 @@
 #import "../worksheet.typ": worksheet
+#import "@preview/ditto:0.1.0": appbox
 
 #let accent = black
 #let background = white
 
 #let callout(kind, title: auto, body) = {
-  if title == auto {
+  
+  let label = if title == auto {
     title = upper(kind.first()) + kind.slice(1)
+  } else {
+    title
   }
 
-  block(
-    width: 100%,
-    inset: (x: 4mm, y: 3mm),
-    stroke: (left: 1.5pt + accent),
-    fill: background,
-  )[
-    #text(size: 9pt, weight: 600, fill: accent, title)
-    #v(1mm)
-    #body
-  ]
+  appbox(label, body)
 }
 
 #let implementation = worksheet((
