@@ -1,0 +1,79 @@
+
+-- Maintained by hayribakici
+-- See LICENSE in the project root for the full license text.
+
+-- Resolve modules relative to this filter.
+local directory = pandoc.path.directory(PANDOC_SCRIPT_FILE)
+
+package.path = pandoc.path.join{directory, "?.lua"}
+  .. ";" .. package.path
+
+local utils = require("utils")
+local callouts = require("callouts")
+local boards = require("boards")
+local columns = require("columns")
+local metadata = require("metadata")
+
+local function pagebreak(span)
+  local orientation = utils.modifier(span, "pagebreak")
+
+  if orientation then
+    return utils.typst(
+      "#set page(..page-orientation(%s))",
+      utils.typst_string(orientation)
+    )
+  end
+
+  return utils.typst("#pagebreak()")
+end
+
+local function answer_lines(span)
+  local count = span.attributes.lines
+
+  if not count then
+    return
+  end
+
+  assert(
+    count:match("^[1-9]%d*$"),
+    "Expected a positive number of lines, e.g. []{lines=4}"
+  )
+
+  return utils.typst("#answer-lines(%s)", count)
+end
+
+local function Div(div)
+  return columns.Div(div)
+    or boards.Div(div)
+    or callouts.Div(div)
+end
+
+local function Para(para)
+  local span = para.content[1]
+
+  if #para.content ~= 1
+      or span.t ~= "Span"
+      or #span.content > 0 then
+    return
+  end
+
+  if span.classes:includes("board") then
+    return boards.Span(span)
+  end
+
+  if span.classes:includes("pagebreak") then
+    return pagebreak(span)
+  end
+
+  return answer_lines(span)
+end
+
+return {
+  {
+    Meta = metadata.Meta,
+    Div = Div,
+    BlockQuote = callouts.BlockQuote,
+    Para = Para
+  }
+}
+

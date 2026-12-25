@@ -15,9 +15,10 @@ if ! check_commands pandoc typst; then
 fi
 
 data_dir="$(pandoc_data_dir)"
-mkdir -p "$data_dir/templates" "$data_dir/filters" "$data_dir/defaults" "$bin_dir"
-install -m 644 "$script_dir"/{worksheets.typst,worksheet.typ,worksheet-boards.typst} "$data_dir/templates/"
-install -m 644 "$script_dir/worksheets.lua" "$data_dir/filters/"
+mkdir -p "$data_dir/templates" "$data_dir/filters" "$data_dir/defaults" "$data_dir/filters/components" "$bin_dir"
+install -m 644 "$script_dir/worksheet.typ" "$data_dir"
+install -m 644 "$script_dir/templates"/{template.typst,default.typst} "$data_dir/templates/"
+install -m 644 "$script_dir/filters/"*.lua "$data_dir/filters/"
 install -m 644 "$script_dir/worksheets.yaml" "$data_dir/defaults/"
 install -m 755 "$script_dir/pandoc-worksheets" "$bin_dir/"
 

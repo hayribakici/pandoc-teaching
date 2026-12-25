@@ -1,0 +1,25 @@
+#import "../worksheet.typ": worksheet
+
+#let accent = black
+#let background = white
+
+#let callout(kind, title: auto, body) = {
+  if title == auto {
+    title = upper(kind.first()) + kind.slice(1)
+  }
+
+  block(
+    width: 100%,
+    inset: (x: 4mm, y: 3mm),
+    stroke: (left: 1.5pt + accent),
+    fill: background,
+  )[
+    #text(size: 9pt, weight: 600, fill: accent, title)
+    #v(1mm)
+    #body
+  ]
+}
+
+#let implementation = worksheet((
+  callout: callout,
+))

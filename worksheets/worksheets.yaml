@@ -5,7 +5,8 @@ from: markdown
 to: typst
 standalone: true
 pdf-engine: typst
-template: '${USERDATA}/templates/worksheets.typst'
+template: '${USERDATA}/templates/template.typst'
+
 filters:
   - '${USERDATA}/filters/worksheets.lua'
 

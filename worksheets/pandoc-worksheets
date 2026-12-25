@@ -19,8 +19,12 @@ data_dir="$(pandoc --version | sed -n 's/^User data directory: //p')"
 if [[ -z "$data_dir" || ! -f "$data_dir/defaults/worksheets.yaml" ]]; then
     echo 'Could not find the installed worksheet defaults. Run ./worksheets/install.sh.' >&2
     exit 1
-fi
+fi    
 
-pandoc -d "$data_dir/defaults/worksheets.yaml" --resource-path="$worksheet_dir:." \
+pandoc -d "$data_dir/defaults/worksheets.yaml" \
+    --resource-path="$worksheet_dir:." \
+    --variable="default-template:$data_dir/templates/default.typst" \
+    --pdf-engine-opt="--root=/" \
     --output="$output" -- "$input"
+  
 printf 'Created: %s\n' "$output"
