@@ -1,5 +1,7 @@
 #import "../worksheet.typ": worksheet
 #import "@preview/ditto:0.1.0": appbox
+#import "@preview/meshpad:0.1.1": grid-paper
+#import "worksheet-boards.typst" as native
 
 #let accent = black
 #let background = white
@@ -15,6 +17,30 @@
   appbox(label, body)
 }
 
+#let board(surface, height) = layout(size => {
+
+  let h = if height == auto { 3cm } else { height }
+
+  let options = (
+    grid: (step: 5mm),
+    millimeter: (step: 1mm, major-every: 10),
+    dotted: (kind: "dot", step: 5mm),
+    lined: (lines: "horizontal", step: 8mm),
+  )
+
+  if surface == "blank" {
+    rect(width: size.width, height: h)
+  } else if surface in options {
+    grid-paper(
+      size: (size.width, h),
+      ..options.at(surface),
+    )
+  } else {
+    native.board(surface, h)
+  }
+})
+
 #let implementation = worksheet((
   callout: callout,
+  board: board
 ))

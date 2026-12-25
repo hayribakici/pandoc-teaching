@@ -1,0 +1,221 @@
+// Maintained by hayribakici
+// See LICENSE in the project root for the full license text.
+
+#let default-accent = black
+#let muted = gray
+
+#let grid-color = rgb("#a4b9c9")
+#let fine-grid-color = rgb("#d1dce4")
+#let margin-color = rgb("#cf8282")
+#let grid-stroke = 0.4pt + grid-color
+
+#let writing-step = 8mm
+#let writing-stroke = 0.4pt + muted
+
+// Return multiples of the step that fall strictly inside the board.
+#let positions(length, step) = range(
+  1, calc.ceil(length / step)
+).map(i => i * step)
+
+// Draw a segment relative to the board's top-left corner.
+#let draw-line(start, end, stroke: grid-stroke) = place(
+  top + left,
+  line(start: start, end: end, stroke: stroke),
+)
+
+// Draw a full-width line at the given distance from the top.
+#let horizontal(y, width, stroke: grid-stroke) = draw-line(
+  (0pt, y), (width, y), stroke: stroke
+)
+
+// Draw a full-height line at the given distance from the left.
+#let vertical(x, height, stroke: grid-stroke) = draw-line(
+  (x, 0pt), (x, height), stroke: stroke
+)
+
+// Leave the interior empty so only the board's border is visible.
+#let draw-blank(width, height) = []
+
+// Draw a square grid with the same spacing in both directions.
+#let draw-grid(width, height, step: 5mm, stroke: grid-stroke) = {
+  for x in positions(width, step) {
+    vertical(x, height, stroke: stroke)
+  }
+
+  for y in positions(height, step) {
+    horizontal(y, width, stroke: stroke)
+  }
+}
+
+// Overlay a heavier 5 mm grid on a fine 1 mm grid.
+#let draw-millimeter(width, height) = {
+  draw-grid(width, height, step: 1mm, stroke: 0.25pt + fine-grid-color)
+  draw-grid(width, height)
+}
+
+// Center a dot at each intersection of a 5 mm grid.
+#let draw-dotted(width, height) = {
+  let radius = 0.2mm
+
+  for x in positions(width, 5mm) {
+    for y in positions(height, 5mm) {
+      place(
+        top + left,
+        dx: x - radius,
+        dy: y - radius,
+        circle(radius: radius, fill: muted)
+      )
+    }
+  }
+}
+
+// Rule the board at the configured writing-line spacing.
+#let draw-lines(width, height) = {
+  for y in positions(height, writing-step) {
+    horizontal(y, width, stroke: writing-stroke)
+  }
+}
+
+// Add a left margin to the ruled board.
+#let draw-lines-with-margin(width, height) = {
+  draw-lines(width, height)
+  vertical(width * 0.08, height, stroke: 0.6pt + margin-color)
+}
+
+// Center the coordinate axes and extend a 5 mm grid from the origin.
+#let draw-coordinates(width, height) = {
+  let cx = width / 2
+  let cy = height / 2
+  let axis = 0.9pt + muted
+
+  for sign in (-1, 1) {
+    for x in positions(cx, 5mm) {
+      vertical(cx + sign * x, height)
+    }
+
+    for y in positions(cy, 5mm) {
+      horizontal(cy + sign * y, width)
+    }
+  }
+
+  horizontal(cy, width, stroke: axis)
+  vertical(cx, height, stroke: axis)
+}
+
+// Plot a continuous function on the same 5 mm grid as the coordinate board.
+#let function-plot(f, height: 5cm, accent: default-accent) = block(
+  width: 100%, height: height, clip: true,
+  layout(size => {
+    let cx = size.width / 2
+    let cy = height / 2
+    let point(x) = (cx + x * 5mm, cy - f(x) * 5mm)
+    let steps = calc.ceil(cx / 0.5mm)
+
+    draw-coordinates(size.width, height)
+
+    for i in range(-steps, steps) {
+      draw-line(
+        point(i / 10),
+        point((i + 1) / 10),
+        stroke: 1.2pt + accent
+      )
+    }
+  }),
+)
+
+// Form equilateral triangles with three sets of lines 60 degrees apart.
+#let draw-isometric(width, height) = {
+  for x in positions(width, 5mm) {
+    vertical(x, height)
+  }
+
+  let rise = width / calc.sqrt(3)
+
+  for y in positions(height + 2 * rise, 10mm / calc.sqrt(3)) {
+    draw-line((0pt, y - rise), (width, y))
+    draw-line((0pt, y - rise), (width, y - 2 * rise))
+  }
+}
+
+// Draw concentric circles every 5 mm and radial lines every 15 degrees.
+#let draw-polar(width, height) = {
+  let cx = width / 2
+  let cy = height / 2
+
+  // Reach the corners of the board.
+  let radius = calc.sqrt(
+    calc.pow(cx / 1mm, 2) + calc.pow(cy / 1mm, 2)
+  ) * 1mm
+
+  for r in positions(radius, 5mm) {
+    place(
+      top + left,
+      dx: cx - r,
+      dy: cy - r,
+      circle(radius: r, stroke: grid-stroke)
+    )
+  }
+
+  for angle in range(0, 180, step: 15) {
+    let x = radius * calc.cos(angle * 1deg)
+    let y = radius * calc.sin(angle * 1deg)
+
+    draw-line(
+      (cx - x, cy - y),
+      (cx + x, cy + y),
+      stroke: writing-stroke
+    )
+  }
+}
+
+// Distribute five-line music staves evenly over the available height.
+#let draw-staff(width, height) = {
+  assert(height >= 10mm, message: "A music staff needs at least 10mm")
+
+  let count = calc.max(1, calc.floor(height / 20mm))
+
+  for i in range(count) {
+    let middle = height * (i + 0.5) / count
+
+    for j in range(-2, 3) {
+      horizontal(middle + j * 2mm, width, stroke: 0.5pt + muted)
+    }
+  }
+}
+
+#let board-surfaces = (
+  blank: draw-blank,
+  grid: draw-grid,
+  millimeter: draw-millimeter,
+  dotted: draw-dotted,
+  lined: draw-lines,
+  lined-margin: draw-lines-with-margin,
+  coordinates: draw-coordinates,
+  isometric: draw-isometric,
+  polar: draw-polar,
+  staff: draw-staff,
+)
+
+// Validate the surface and draw the board at the available width.
+#let board(surface, height) = {
+  let board-height = if height == auto {
+    4cm
+  } else {
+    height
+  }
+
+  assert(board-height > 0pt, message: "Board height must be positive")
+  assert(surface in board-surfaces, message: "Unknown board surface: " + surface)
+
+  let draw = board-surfaces.at(surface)
+
+  block(
+    width: 100%,
+    height: board-height,
+    above: 2mm,
+    breakable: false,
+    clip: true,
+    stroke: grid-stroke,
+    layout(size => draw(size.width, board-height)),
+  )
+}

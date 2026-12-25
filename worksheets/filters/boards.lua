@@ -3,7 +3,7 @@ local utils = require("utils")
 
 local M = {}
 
-function M.render(element)
+function M.board(element)
   local surface = utils.modifier(element, "board") or "blank"
   local height = element.attributes.height
 
@@ -28,17 +28,13 @@ function M.Div(div)
   if not div.classes:includes("board") then
     return
   end
-
-  assert(#div.content == 0,
-    "Board divs must be empty")
-
-  return M.render(div)
+  return M.board(div)
 end
 
 function M.Span(span)
   if span.classes:includes("board")
       and #span.content == 0 then
-    return M.render(span)
+    return M.board(span)
   end
 end
 

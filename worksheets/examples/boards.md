@@ -36,10 +36,6 @@ lang: en
 
 []{.board .isometric}
 
-# Cartesian coordinates
-
-[]{.board .coordinates height=5cm}
-
 # Polar grid
 
 []{.board .polar height=6cm}
