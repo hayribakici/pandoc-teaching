@@ -4,5 +4,29 @@ $else$
 #import "$default-template$": *
 $endif$
 
+#let worksheet-accent = resolve-accent("$accent$")
+#let accent = worksheet-accent
+
+#show: worksheet.with(
+  accent: worksheet-accent,
+  title: [$title$],
+  worksheet-number: [$worksheet$],
+$if(lang)$
+  lang: "$lang$",
+$endif$
+$if(region)$
+  region: "$region$",
+$endif$
+$if(margin)$
+  margin: "$margin$",
+$elseif(default-margin)$
+  margin: "$default-margin$",
+$endif$
+$if(orientation)$
+  orientation: "$orientation$",
+$elseif(default-orientation)$
+  orientation: "$default-orientation$",
+$endif$
+)
 
 $body$

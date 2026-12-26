@@ -1,10 +1,238 @@
-#import "../worksheet.typ": worksheet
+// Maintained by hayribakici
+// See LICENSE in the project root for the full license text.
+
 #import "@preview/ditto:0.1.0": appbox, workspace
 #import "@preview/meshpad:0.1.1": grid-paper
 #import "worksheet-boards.typst" as native
 
-#let accent = black
-#let background = white
+// Color palette
+
+#let ink = rgb("#152e44")
+#let muted = rgb("#41606b")
+#let footer-rule = rgb("#a4b9bf")
+
+#let accents = (
+  blue:   rgb("#265e97"),
+  orange: rgb("#a7470e"),
+  purple: rgb("#7040a0"),
+  red:    rgb("#ac3042"),
+  green:  rgb("#257148"),
+  brown:  rgb("#834927"),
+  teal:   rgb("#006d69"),
+  yellow: rgb("#866200"),
+)
+
+#let default-accent = accents.teal
+
+#let resolve-accent(name) = {
+  if name == "" {
+    default-accent
+  } else if name.first() == "#" {
+    rgb(name)
+  } else {
+    accents.at(name)
+  }
+}
+
+// Page configuration
+
+#let default-page-margin = (
+  x: 17mm,
+  top: 34mm,
+  bottom: 25mm,
+)
+
+#let page-margin(size) = {
+  let presets = (
+    small:  (x: 12mm, top: 29mm, bottom: 20mm),
+    medium: default-page-margin,
+    large:  (x: 22mm, top: 39mm, bottom: 30mm),
+  )
+
+  assert(
+    size in presets.keys(),
+    message: "Expected margin: small, medium or large",
+  )
+
+  presets.at(size)
+}
+
+#let page-orientation(name) = {
+  assert(
+    name in ("portrait", "landscape"),
+    message: "Expected orientation: portrait or landscape",
+  )
+
+  (flipped: name == "landscape")
+}
+
+// Header
+
+#let worksheet-header(sheet, title, date, accent) = [
+  #set text(size: 10pt, weight: 600, fill: muted)
+
+  #grid(
+    columns: (46mm, 1fr, 46mm),
+    align: (
+      left + horizon,
+      center + horizon,
+      right + horizon,
+    ),
+    text(fill: accent, sheet),
+    text(
+      font: ("Charter", "Libertinus Serif"),
+      size: 11pt,
+      weight: 400,
+      fill: ink,
+      title,
+    ),
+    [
+      Date #h(2mm)
+      #if date == [] {
+        box(
+          width: 30mm,
+          stroke: (bottom: 0.5pt + muted),
+        )[]
+      } else {
+        date
+      }
+    ],
+  )
+
+  #v(2mm)
+
+  #grid(
+    columns: (19mm, 1fr),
+    line(length: 100%, stroke: 2.6pt + accent),
+    line(length: 100%, stroke: 0.6pt + ink),
+  )
+]
+
+// Footer
+
+#let worksheet-footer(sheet, title, accent) = [
+  #set text(size: 8.6pt, fill: muted)
+
+  #line(length: 100%, stroke: 0.5pt + footer-rule)
+
+  #grid(
+    columns: (1fr, auto),
+    gutter: 3mm,
+    if title == [] {
+      sheet
+    } else {
+      [#sheet #h(2mm) · #h(2mm) #title]
+    },
+    text(
+      fill: accent,
+      weight: 600,
+      context counter(page).display("1 / 1", both: true),
+    ),
+  )
+]
+
+// Exercise headings
+
+#let exercise-heading(title, accent) = context block(
+  width: 100%,
+  above: 17mm,
+  below: 4.5mm,
+  sticky: true,
+  inset: (bottom: 3mm),
+  stroke: (bottom: 0.5pt + accent.lighten(40%)),
+)[
+  #grid(
+    columns: (auto, 1fr),
+    gutter: 2mm,
+    align: (left + horizon, left + horizon),
+    text(
+      size: 8.8pt,
+      weight: 600,
+      tracking: 0.065em,
+      fill: accent,
+    )[EXERCISE #counter(heading).display("1")],
+    text(size: 10.3pt, weight: 500)[— #title],
+  )
+]
+
+// Worksheet layout
+
+#let worksheet(
+  title: [],
+  worksheet-number: [],
+  date: [],
+  lang: "en",
+  region: none,
+  margin: "medium",
+  orientation: "portrait",
+  accent: "",
+  doc,
+) = {
+  let sheet = [Worksheet #worksheet-number]
+
+  set document(title: title)
+
+  // Typography
+
+  set text(
+    lang: lang,
+    region: region,
+    font: ("Avenir Next", "Libertinus Serif"),
+    size: 10.6pt,
+    weight: 450,
+    fill: ink,
+  )
+
+  set par(leading: 0.48em)
+
+  // Page layout
+
+  set page(
+    paper: "a4",
+    margin: page-margin(margin),
+    ..page-orientation(orientation),
+    header: worksheet-header(sheet, title, date, accent),
+    header-ascent: 8mm,
+    footer: worksheet-footer(sheet, title, accent),
+    footer-descent: 6mm,
+  )
+
+  // Headings
+
+  show heading.where(level: 1): set heading(numbering: "1")
+
+  show heading.where(level: 1): it => exercise-heading(it.body, accent)
+
+  // Figures
+
+  show figure.caption: set text(size: 9pt, fill: muted)
+  show figure.where(kind: table): set figure.caption(position: top)
+
+  // Tables
+
+  set table(
+    inset: (x: 4mm, y: 2mm),
+    stroke: (x: none, y: 0.4pt + accent.lighten(70%)),
+    fill: (_, row) => if calc.even(row) {
+      accent.lighten(93%)
+    },
+  )
+
+  show table: it => {
+    if not it.children.any(child => child.func() == table.header) {
+      return it
+    }
+
+    show table.cell.where(y: 0): set text(
+      weight: 600,
+      fill: accent,
+    )
+
+    it
+  }
+
+  doc
+}
 
 #let keep-together(body) = block(
   width: 100%,
@@ -70,9 +298,3 @@
 )
 
 #let centered-column(body) = align(center, body)
-
-#let implementation = worksheet((
-  callout: callout,
-  board: board,
-  answer-lines: answer-lines
-))

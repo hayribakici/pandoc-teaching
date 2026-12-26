@@ -2,6 +2,8 @@
 title: Lokale Änderung
 worksheet: 6
 lang: de
+accent: blue
+margin: small
 ---
 
 # Herr Müller · Teil II
