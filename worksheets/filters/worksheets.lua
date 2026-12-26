@@ -12,7 +12,27 @@ local utils = require("utils")
 local callouts = require("callouts")
 local boards = require("boards")
 local columns = require("columns")
-local metadata = require("metadata")
+
+local function Meta(meta)
+  if not meta.accent then
+    return
+  end
+
+  local name = pandoc.utils.stringify(meta.accent):lower()
+
+  assert(
+    name:match("^%a+$")
+      or name:match("^#%x%x%x$")
+      or name:match("^#%x%x%x%x%x%x$"),
+    "Expected an accent name, #RGB or #RRGGBB."
+  )
+
+  meta.accent = pandoc.MetaInlines{
+    pandoc.RawInline("typst", name)
+  }
+
+  return meta
+end
 
 local function pagebreak(span)
   local orientation = utils.modifier(span, "pagebreak")
@@ -82,7 +102,7 @@ end
 
 return {
   {
-    Meta = metadata.Meta,
+    Meta = Meta,
     Div = Div,
     BlockQuote = callouts.BlockQuote,
     Para = Para

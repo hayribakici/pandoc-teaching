@@ -11,5 +11,4 @@ filters:
   - '${USERDATA}/filters/worksheets.lua'
 
 variables:
-  default-margin: medium
   default-orientation: portrait

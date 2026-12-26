@@ -1,0 +1,49 @@
+#let style = (
+  name: "modern",
+  colors: (
+    ink: rgb("#1f2933"),
+    muted: rgb("#52606d"),
+    accent: rgb("#2b6cb0"),
+    rule: rgb("#b8c5d1"),
+    surface: rgb("#edf4fb"),
+  ),
+  fonts: (
+    body: ("Avenir Next", "Libertinus Serif"),
+    heading: ("Avenir Next", "Charter", "Libertinus Serif"),
+  ),
+  body: (
+    size: 10.6pt,
+    leading: 0.52em,
+  ),
+  page: (
+    margin: (x: 18mm, top: 32mm, bottom: 24mm),
+    header: true,
+    footer: true,
+  ),
+  header: (
+    label-size: 9.5pt,
+    title-size: 11pt,
+    rule-size: 2pt,
+    secondary-rule-size: 0.5pt,
+  ),
+  footer: (
+    size: 8.5pt,
+    rule-size: 0.5pt,
+  ),
+  exercise: (
+    label-size: 8.5pt,
+    title-size: 10.5pt,
+    tracking: 0.045em,
+    above: 15mm,
+    below: 5mm,
+  ),
+  table: (
+    inset: (x: 3.5mm, y: 2mm),
+    rule-size: 0.35pt,
+    striped: true,
+  ),
+  answers: (
+    step: 10mm,
+    rule-size: 0.45pt,
+  ),
+)

@@ -1,0 +1,49 @@
+#let style = (
+  name: "minimal",
+  colors: (
+    ink: black,
+    muted: rgb("#555555"),
+    accent: black,
+    rule: rgb("#888888"),
+    surface: white,
+  ),
+  fonts: (
+    body: ("Libertinus Serif",),
+    heading: ("Libertinus Serif",),
+  ),
+  body: (
+    size: 10.5pt,
+    leading: 0.5em,
+  ),
+  page: (
+    margin: (x: 20mm, top: 20mm, bottom: 20mm),
+    header: false,
+    footer: true,
+  ),
+  header: (
+    label-size: 10pt,
+    title-size: 11pt,
+    rule-size: 0pt,
+    secondary-rule-size: 0pt,
+  ),
+  footer: (
+    size: 8.5pt,
+    rule-size: 0.4pt,
+  ),
+  exercise: (
+    label-size: 9pt,
+    title-size: 11pt,
+    tracking: 0em,
+    above: 12mm,
+    below: 4mm,
+  ),
+  table: (
+    inset: (x: 3mm, y: 1.5mm),
+    rule-size: 0.35pt,
+    striped: false,
+  ),
+  answers: (
+    step: 10mm,
+    rule-size: 0.4pt,
+  ),
+)

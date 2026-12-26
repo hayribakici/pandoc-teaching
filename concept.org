@@ -1,0 +1,33 @@
+#+TITLE=pandoc-teaching concept
+
+* =pandoc-teaching=
+
+- [ ] write =AGENTS.md= file
+
+** pandoc-slides[0/5]
+
+- see [[https://github.com/hayribakici/pandoc-teaching/tree/main/slides]]
+- html implementation of slides
+- [ ] Define shared Markdown syntax[0/5]
+  - [ ] Reconsider board spans vs. divs
+  - [ ] Retain existing column syntax
+  - [ ] Evaluate writing-line syntax
+  - [ ] Evaluate hint, rule and note against exm
+  - [ ] Identify format-specific components
+- [ ] Define document metadata
+- [ ] Separate functional components from visual design
+- [X] Define theme interface[1/2]
+  - [X] Provide default theme
+  - [ ] Support custom Typst themes
+- [ ] Investigate Markdown component completion in Helix
+
+** pandoc-worksheets[1/4]
+
+- use existing typst packages, such as =exm=, =meshpad= for boards, =codepoint= for code, =ditto= for math-stuff
+- [x] evaluate, which package should be used
+- [ ] consider combining with =pandoc-exam=
+- [x] Decide how the default Typst implementation should handle overrides and how components should be modularized into separate modules
+- [X] Consolidate =metadata.lua= into the main filter or template path so the standalone metadata file becomes redundant
+
+** pandoc-flashcard
+** pandoc-exam

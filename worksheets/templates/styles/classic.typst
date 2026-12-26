@@ -1,0 +1,49 @@
+#let style = (
+  name: "classic",
+  colors: (
+    ink: rgb("#152e44"),
+    muted: rgb("#41606b"),
+    accent: rgb("#006d69"),
+    rule: rgb("#a4b9bf"),
+    surface: white,
+  ),
+  fonts: (
+    body: ("Charter", "Libertinus Serif"),
+    heading: ("Charter", "Libertinus Serif"),
+  ),
+  body: (
+    size: 10.6pt,
+    leading: 0.48em,
+  ),
+  page: (
+    margin: (x: 17mm, top: 34mm, bottom: 25mm),
+    header: true,
+    footer: true,
+  ),
+  header: (
+    label-size: 10pt,
+    title-size: 11pt,
+    rule-size: 2.6pt,
+    secondary-rule-size: 0.6pt,
+  ),
+  footer: (
+    size: 8.6pt,
+    rule-size: 0.5pt,
+  ),
+  exercise: (
+    label-size: 8.8pt,
+    title-size: 10.3pt,
+    tracking: 0.065em,
+    above: 17mm,
+    below: 4.5mm,
+  ),
+  table: (
+    inset: (x: 4mm, y: 2mm),
+    rule-size: 0.4pt,
+    striped: true,
+  ),
+  answers: (
+    step: 10mm,
+    rule-size: 0.5pt,
+  ),
+)
