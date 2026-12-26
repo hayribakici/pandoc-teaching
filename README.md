@@ -14,7 +14,7 @@ Teaching materials have recurring, format-specific requirements. While LibreOffi
 |--------|-------------|--|
 | [Flashcards](flashcards/README.md) | Create printable flashcards for studying and classroom support. | **[Example](flashcards/examples/example.pdf)**|
 | [Worksheets](worksheets/README.md) | Create printable A4 worksheets with Typst. |**[Example](worksheets/examples/ab6.pdf)** |
-| [Slides](/slides/README.md) | Create classroom presentations using Reveal.js with custom styling. | **[▶ Live Demo](https://hayribakici.github.io/pandoc-teaching/)** |
+| [Slides](/slides/README.md) | Create HTML Slides with pandoc and reveal.js with predefined components. | **[▶ Live Demo](https://hayribakici.github.io/pandoc-teaching/)** |
 | Exams | Create printable exams and assessments. (Planned) | | 
 
 
