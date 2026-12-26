@@ -11,6 +11,7 @@
 #import "styles/learning.typst": style as learning-style
 
 #let default-style = classic-style
+#let worksheet-style = state("worksheet-style", default-style)
 
 // Color palette
 
@@ -148,6 +149,8 @@
   let accent = resolve-accent(accent, fallback: style.colors.accent)
   let sheet = [Worksheet #worksheet-number]
 
+  worksheet-style.update(style)
+
   set document(title: title)
 
   // Typography
@@ -269,8 +272,9 @@
 })
 
 #let answer-lines(count, body: []) = context {
-  let spacing = text.size + par.leading
-  let stroke = 0.4pt + gray
+  let style = worksheet-style.get()
+  let spacing = style.answers.step
+  let stroke = style.answers.rule-size + gray
 
   block(width: 100%)[
     #body #box(width: 1fr, stroke: (bottom: stroke))
