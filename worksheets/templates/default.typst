@@ -277,9 +277,9 @@
   let stroke = style.answers.rule-size + gray
 
   block(width: 100%)[
-    #body #box(width: 1fr, stroke: (bottom: stroke))
+    #body
 
-    #for i in range(count - 1) {
+    #for i in range(count) {
       block(
         width: 100%,
         height: spacing,
