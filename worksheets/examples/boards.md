@@ -39,3 +39,9 @@ lang: en
 # Polar grid
 
 []{.board .polar height=6cm}
+
+# Answer
+
+```{=typst}
+#answer-lines(4, body: [Answer])
+```

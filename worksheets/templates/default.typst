@@ -1,10 +1,16 @@
 #import "../worksheet.typ": worksheet
-#import "@preview/ditto:0.1.0": appbox
+#import "@preview/ditto:0.1.0": appbox, workspace
 #import "@preview/meshpad:0.1.1": grid-paper
 #import "worksheet-boards.typst" as native
 
 #let accent = black
 #let background = white
+
+#let keep-together(body) = block(
+  width: 100%,
+  breakable: false,
+  body,
+)
 
 #let callout(kind, title: auto, body) = {
   
@@ -27,10 +33,8 @@
     dotted: (kind: "dot", step: 5mm),
     lined: (lines: "horizontal", step: 8mm),
   )
-
-  if surface == "blank" {
-    rect(width: size.width, height: h)
-  } else if surface in options {
+  
+  if surface in options {
     grid-paper(
       size: (size.width, h),
       ..options.at(surface),
@@ -40,7 +44,35 @@
   }
 })
 
+#let answer-lines(count, body: []) = context {
+  let spacing = text.size + par.leading
+  let stroke = 0.4pt + gray
+
+  block(width: 100%)[
+    #body #box(width: 1fr, stroke: (bottom: stroke))
+
+    #for i in range(count - 1) {
+      block(
+        width: 100%,
+        height: spacing,
+        above: 0pt,
+        below: 0pt,
+        stroke: (bottom: stroke),
+      )
+    }
+  ]
+}
+
+#let worksheet-columns(weights, ..cells) = grid(
+  columns: weights.map(weight => weight * 1fr),
+  gutter: 5mm,
+  ..cells.pos(),
+)
+
+#let centered-column(body) = align(center, body)
+
 #let implementation = worksheet((
   callout: callout,
-  board: board
+  board: board,
+  answer-lines: answer-lines
 ))

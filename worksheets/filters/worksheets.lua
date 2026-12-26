@@ -45,7 +45,7 @@ end
 local function Div(div)
   return columns.Div(div)
     or boards.Div(div)
-    or callouts.Div(div)
+    or callouts.BlockQuote(div)
 end
 
 local function Para(para)
