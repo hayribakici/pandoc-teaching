@@ -1,5 +1,30 @@
+#let spacing = (
+  paragraph: 1.2em,
+  header-side: 46mm,
+  header-date-line: 30mm,
+  header-title-gap: 2mm,
+  header-rule-label: 19mm,
+  footer-gutter: 3mm,
+  footer-title-gap: 2mm,
+  header-ascent: 8mm,
+  footer-descent: 6mm,
+  exercise-above: 18mm,
+  exercise-below: 6mm,
+  exercise-inset-bottom: 3mm,
+  exercise-label-gap: 2mm,
+  section-above: 11mm,
+  section-below: 6mm,
+  sub-exercise-above: 5mm,
+  sub-exercise-below: 3mm,
+  columns-gutter: 10mm,
+  table-x: 4mm,
+  table-y: 2.2mm,
+  answer-step: 11mm,
+)
+
 #let style = (
   name: "learning",
+  spacing: spacing,
   colors: (
     ink: rgb("#263640"),
     muted: rgb("#53636c"),
@@ -21,8 +46,6 @@
     footer: true,
     paper: "a4",
     orientation: "portrait",
-    header-ascent: 8mm,
-    footer-descent: 6mm,
   ),
   header: (
     label-size: 12pt,
@@ -39,16 +62,12 @@
     label-size: 10pt,
     title-size: 12pt,
     tracking: 0em,
-    above: 18mm,
-    below: 6mm,
   ),
   table: (
-    inset: (x: 4mm, y: 2.2mm),
     rule-size: 0.4pt,
     striped: true,
   ),
   answers: (
-    step: 11mm,
     rule-size: 0.5pt,
   ),
 )

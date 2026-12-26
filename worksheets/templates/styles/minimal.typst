@@ -1,5 +1,30 @@
+#let spacing = (
+  paragraph: 5pt,
+  header-side: 46mm,
+  header-date-line: 30mm,
+  header-title-gap: 2mm,
+  header-rule-label: 19mm,
+  footer-gutter: 3mm,
+  footer-title-gap: 2mm,
+  header-ascent: 8mm,
+  footer-descent: 6mm,
+  exercise-above: 5mm,
+  exercise-below: 2.5mm,
+  exercise-inset-bottom: 3mm,
+  exercise-label-gap: 2mm,
+  section-above: 11mm,
+  section-below: 6mm,
+  sub-exercise-above: 5mm,
+  sub-exercise-below: 3mm,
+  columns-gutter: 10mm,
+  table-x: 3mm,
+  table-y: 1.5mm,
+  answer-step: 10mm,
+)
+
 #let style = (
   name: "minimal",
+  spacing: spacing,
   colors: (
     ink: black,
     muted: rgb("#555555"),
@@ -14,7 +39,6 @@
   body: (
     size: 11pt,
     leading: 0.65em,
-    spacing: 5pt,
   ),
   page: (
     margin: (x: 20mm, top: 20mm, bottom: 20mm),
@@ -22,8 +46,6 @@
     footer: true,
     paper: "a4",
     orientation: "portrait",
-    header-ascent: 8mm,
-    footer-descent: 6mm,
   ),
   header: (
     label-size: 10pt,
@@ -40,16 +62,12 @@
     label-size: 10pt,
     title-size: 11.5pt,
     tracking: 0em,
-    above: 5mm,
-    below: 2.5mm,
   ),
   table: (
-    inset: (x: 3mm, y: 1.5mm),
     rule-size: 0.35pt,
     striped: true,
   ),
   answers: (
-    step: 10mm,
     rule-size: 0.4pt,
   ),
 )

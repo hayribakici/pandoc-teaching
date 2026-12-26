@@ -51,7 +51,7 @@
   #set text(size: style.header.label-size, weight: 600, fill: style.colors.muted)
 
   #grid(
-    columns: (46mm, 1fr, 46mm),
+    columns: (style.spacing.header-side, 1fr, style.spacing.header-side),
     align: (
       left + horizon,
       center + horizon,
@@ -66,10 +66,10 @@
       title,
     ),
     [
-      Date #h(2mm)
+      Date #h(style.spacing.header-title-gap)
       #if date == [] {
         box(
-          width: 30mm,
+          width: style.spacing.header-date-line,
           stroke: (bottom: 0.5pt + style.colors.muted),
         )[]
       } else {
@@ -78,10 +78,10 @@
     ],
   )
 
-  #v(2mm)
+  #v(style.spacing.header-title-gap)
 
   #grid(
-    columns: (19mm, 1fr),
+    columns: (style.spacing.header-rule-label, 1fr),
     line(length: 100%, stroke: style.header.rule-size + accent),
     line(length: 100%, stroke: style.header.secondary-rule-size + style.colors.ink),
   )
@@ -96,11 +96,11 @@
 
   #grid(
     columns: (1fr, auto),
-    gutter: 3mm,
+    gutter: style.spacing.footer-gutter,
     if title == [] {
       sheet
     } else {
-      [#sheet #h(2mm) · #h(2mm) #title]
+      [#sheet #h(style.spacing.footer-title-gap) · #h(style.spacing.footer-title-gap) #title]
     },
     text(
       fill: accent,
@@ -114,15 +114,15 @@
 
 #let exercise-heading(title, accent, style) = context block(
   width: 100%,
-  above: style.exercise.above,
-  below: style.exercise.below,
+  above: style.spacing.exercise-above,
+  below: style.spacing.exercise-below,
   sticky: true,
-  inset: (bottom: 3mm),
+  inset: (bottom: style.spacing.exercise-inset-bottom),
   stroke: (bottom: 0.5pt + style.colors.rule),
 )[
   #grid(
     columns: (auto, 1fr),
-    gutter: 2mm,
+    gutter: style.spacing.exercise-label-gap,
     align: (left + horizon, left + horizon),
     text(
       size: style.exercise.label-size,
@@ -165,7 +165,7 @@
 
   set par(
     leading: style.body.leading,
-    spacing: style.body.at("spacing", default: 1.2em),
+    spacing: style.spacing.paragraph,
   )
 
   show math.equation: equation => {
@@ -174,7 +174,10 @@
   }
 
   set table.cell(align: center + horizon)
-  show heading.where(level: 2): set block(above: 11mm, below: 6mm)
+  show heading.where(level: 2): set block(
+    above: style.spacing.section-above,
+    below: style.spacing.section-below,
+  )
 
   // Page layout
 
@@ -187,18 +190,23 @@
     } else {
       none
     },
-    header-ascent: style.page.header-ascent,
+    header-ascent: style.spacing.header-ascent,
     footer: if style.page.footer {
       worksheet-footer(sheet, title, accent, style)
     } else {
       none
     },
-    footer-descent: style.page.footer-descent,
+    footer-descent: style.spacing.footer-descent,
   )
 
   // Headings
 
   show heading.where(level: 1): set heading(numbering: "1")
+
+  show heading.where(level: 3): set block(
+    above: style.spacing.sub-exercise-above,
+    below: style.spacing.sub-exercise-below,
+  )
 
   show heading.where(level: 1): it => exercise-heading(it.body, accent, style)
 
@@ -210,7 +218,7 @@
   // Tables
 
   set table(
-    inset: style.table.inset,
+    inset: (x: style.spacing.table-x, y: style.spacing.table-y),
     stroke: (x: none, y: style.table.rule-size + accent.lighten(70%)),
     fill: (_, row) => if style.table.striped and calc.even(row) {
       accent.lighten(93%)
@@ -273,7 +281,7 @@
 
 #let answer-lines(count, body: []) = context {
   let style = worksheet-style.get()
-  let spacing = style.answers.step
+  let spacing = style.spacing.answer-step
   let stroke = style.answers.rule-size + gray
 
   block(width: 100%)[
@@ -291,10 +299,14 @@
   ]
 }
 
-#let worksheet-columns(weights, ..cells) = grid(
-  columns: weights.map(weight => weight * 1fr),
-  gutter: 5mm,
-  ..cells.pos(),
-)
+#let worksheet-columns(weights, ..cells) = context {
+  let style = worksheet-style.get()
+
+  grid(
+    columns: weights.map(weight => weight * 1fr),
+    gutter: style.spacing.columns-gutter,
+    ..cells.pos(),
+  )
+}
 
 #let centered-column(body) = align(center, body)
