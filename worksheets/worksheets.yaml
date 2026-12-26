@@ -9,6 +9,3 @@ template: '${USERDATA}/templates/template.typst'
 
 filters:
   - '${USERDATA}/filters/worksheets.lua'
-
-variables:
-  default-orientation: portrait

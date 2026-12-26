@@ -4,13 +4,15 @@
 #import "@preview/ditto:0.1.0": appbox, workspace
 #import "@preview/meshpad:0.1.1": grid-paper
 #import "worksheet-boards.typst" as native
-#import "styles/classic.typst": style as default-style
+#import "styles/classic.typst": style as classic-style
+#import "styles/modern.typst": style as modern-style
+#import "styles/playful.typst": style as playful-style
+#import "styles/minimal.typst": style as minimal-style
+#import "styles/learning.typst": style as learning-style
+
+#let default-style = classic-style
 
 // Color palette
-
-#let ink = default-style.colors.ink
-#let muted = default-style.colors.muted
-#let footer-rule = default-style.colors.rule
 
 #let accents = (
   blue:   rgb("#265e97"),
@@ -23,11 +25,9 @@
   yellow: rgb("#866200"),
 )
 
-#let default-accent = default-style.colors.accent
-
-#let resolve-accent(name) = {
+#let resolve-accent(name, fallback: default-style.colors.accent) = {
   if name == "" {
-    default-accent
+    fallback
   } else if name.first() == "#" {
     rgb(name)
   } else {
@@ -61,7 +61,7 @@
       font: style.fonts.heading,
       size: style.header.title-size,
       weight: 400,
-      fill: ink,
+      fill: style.colors.ink,
       title,
     ),
     [
@@ -69,7 +69,7 @@
       #if date == [] {
         box(
           width: 30mm,
-          stroke: (bottom: 0.5pt + muted),
+          stroke: (bottom: 0.5pt + style.colors.muted),
         )[]
       } else {
         date
@@ -117,7 +117,7 @@
   below: style.exercise.below,
   sticky: true,
   inset: (bottom: 3mm),
-  stroke: (bottom: 0.5pt + accent.lighten(40%)),
+  stroke: (bottom: 0.5pt + style.colors.rule),
 )[
   #grid(
     columns: (auto, 1fr),
@@ -125,11 +125,11 @@
     align: (left + horizon, left + horizon),
     text(
       size: style.exercise.label-size,
-      weight: 600,
+      weight: 700,
       tracking: style.exercise.tracking,
       fill: style.colors.accent,
-    )[EXERCISE #counter(heading).display("1")],
-    text(size: style.exercise.title-size, weight: 500)[— #title],
+    )[#style.exercise.label #counter(heading).display("1")],
+    text(size: style.exercise.title-size, weight: 700)[— #title],
   )
 ]
 
@@ -140,12 +140,12 @@
   worksheet-number: [],
   date: [],
   lang: "en",
-  orientation: "portrait",
   style: default-style,
   accent: "",
   doc,
 ) = {
-  let accent = resolve-accent(accent)
+  let style = if style == none { default-style } else { style }
+  let accent = resolve-accent(accent, fallback: style.colors.accent)
   let sheet = [Worksheet #worksheet-number]
 
   set document(title: title)
@@ -157,10 +157,13 @@
     font: style.fonts.body,
     size: style.body.size,
     weight: 450,
-    fill: ink,
+    fill: style.colors.ink,
   )
 
-  set par(leading: style.body.leading)
+  set par(
+    leading: style.body.leading,
+    spacing: style.body.at("spacing", default: 1.2em),
+  )
 
   show math.equation: equation => {
     show ",": comma => math.class("normal", comma)
@@ -173,13 +176,21 @@
   // Page layout
 
   set page(
-    paper: "a4",
+    paper: style.page.paper,
     margin: style.page.margin,
-    ..page-orientation(orientation),
-    header: worksheet-header(sheet, title, date, accent, style),
-    header-ascent: 8mm,
-    footer: worksheet-footer(sheet, title, accent, style),
-    footer-descent: 6mm,
+    ..page-orientation(style.page.orientation),
+    header: if style.page.header {
+      worksheet-header(sheet, title, date, accent, style)
+    } else {
+      none
+    },
+    header-ascent: style.page.header-ascent,
+    footer: if style.page.footer {
+      worksheet-footer(sheet, title, accent, style)
+    } else {
+      none
+    },
+    footer-descent: style.page.footer-descent,
   )
 
   // Headings
@@ -190,7 +201,7 @@
 
   // Figures
 
-  show figure.caption: set text(size: 9pt, fill: muted)
+  show figure.caption: set text(size: 9pt, fill: style.colors.muted)
   show figure.where(kind: table): set figure.caption(position: top)
 
   // Tables
@@ -209,7 +220,7 @@
     }
 
     show table.cell.where(y: 0): set text(
-      weight: 600,
+      weight: 700,
       fill: accent,
     )
 

@@ -1,0 +1,54 @@
+#let style = (
+  name: "learning",
+  colors: (
+    ink: rgb("#263640"),
+    muted: rgb("#53636c"),
+    accent: rgb("#356b7d"),
+    rule: rgb("#b9c9cf"),
+    surface: white,
+  ),
+  fonts: (
+    body: ("Arial", "Helvetica"),
+    heading: ("Arial", "Helvetica"),
+  ),
+  body: (
+    size: 14pt,
+    leading: 0.64em,
+  ),
+  page: (
+    margin: (x: 18mm, top: 34mm, bottom: 25mm),
+    header: true,
+    footer: true,
+    paper: "a4",
+    orientation: "portrait",
+    header-ascent: 8mm,
+    footer-descent: 6mm,
+  ),
+  header: (
+    label-size: 12pt,
+    title-size: 12pt,
+    rule-size: 2.6pt,
+    secondary-rule-size: 0.6pt,
+  ),
+  footer: (
+    size: 8.6pt,
+    rule-size: 0.5pt,
+  ),
+  exercise: (
+    label: "EXERCISE",
+    label-size: 10pt,
+    title-size: 12pt,
+    tracking: 0em,
+    above: 18mm,
+    below: 6mm,
+  ),
+  table: (
+    inset: (x: 4mm, y: 2.2mm),
+    rule-size: 0.4pt,
+    striped: true,
+  ),
+  answers: (
+    step: 11mm,
+    rule-size: 0.5pt,
+  ),
+)

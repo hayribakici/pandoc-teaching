@@ -21,13 +21,24 @@
   - [ ] Support custom Typst themes
 - [ ] Investigate Markdown component completion in Helix
 
-** pandoc-worksheets[1/4]
+** pandoc-worksheets[3/8]
 
 - use existing typst packages, such as =exm=, =meshpad= for boards, =codepoint= for code, =ditto= for math-stuff
 - [x] evaluate, which package should be used
 - [ ] consider combining with =pandoc-exam=
 - [x] Decide how the default Typst implementation should handle overrides and how components should be modularized into separate modules
 - [X] Consolidate =metadata.lua= into the main filter or template path so the standalone metadata file becomes redundant
+- [ ] Define distinct visual languages for the built-in worksheet styles
+  - [X] Finish =minimal= as the regular LaTeX-like baseline
+  - [ ] Rework =classic=, =modern= and =playful= through typography and spacing, while keeping the component structure stable
+- [ ] Support style inheritance for custom Typst styles
+  - [ ] Allow users to import a built-in style and override only selected properties
+  - [ ] Document inheritance and nested property overrides
+- [ ] Define optional table emphasis semantics
+  - [ ] Decide how Markdown or Lua marks the first row as an important table header
+  - [ ] Decide how Markdown or Lua marks the first column as important
+  - [ ] Make only explicitly important rows or columns bold
+- [ ] Decide precedence between YAML =accent= values and the selected style palette
 
 ** pandoc-flashcard
 ** pandoc-exam

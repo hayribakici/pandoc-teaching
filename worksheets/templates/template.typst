@@ -2,18 +2,35 @@ $if(worksheet-template)$
 #import "$worksheet-template$": *
 $else$
 #import "$default-template$": *
+#let styles = (
+  classic: classic-style,
+  modern: modern-style,
+  playful: playful-style,
+  minimal: minimal-style,
+  learning: learning-style,
+)
+
+#let resolve-style(name) = {
+  let selected = if name == "" { "classic" } else { name }
+
+  assert(
+    selected in styles.keys(),
+    message: "Expected style: classic, modern, playful, minimal or learning",
+  )
+
+  styles.at(selected)
+}
 $endif$
 
 #show: worksheet.with(
+$if(worksheet-template)$
+$else$
+  style: resolve-style("$style$"),
+$endif$
   title: [$title$],
   worksheet-number: [$worksheet$],
 $if(lang)$
   lang: "$lang$",
-$endif$
-$if(orientation)$
-  orientation: "$orientation$",
-$elseif(default-orientation)$
-  orientation: "$default-orientation$",
 $endif$
 )
 

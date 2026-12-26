@@ -19,6 +19,10 @@
     margin: (x: 17mm, top: 33mm, bottom: 25mm),
     header: true,
     footer: true,
+    paper: "a4",
+    orientation: "portrait",
+    header-ascent: 8mm,
+    footer-descent: 6mm,
   ),
   header: (
     label-size: 10pt,
@@ -31,6 +35,7 @@
     rule-size: 0.5pt,
   ),
   exercise: (
+    label: "EXERCISE",
     label-size: 8.8pt,
     title-size: 10.6pt,
     tracking: 0.04em,
