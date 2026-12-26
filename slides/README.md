@@ -2,6 +2,8 @@
 
 **[▶ Live demo](https://hayribakici.github.io/pandoc-teaching/)**
 
+Create HTML Slides with pandoc and reveal.js with predefined components:
+
 <table>
 <tr>
 <th width="50%"><a href="boards/README.md">Boards</a></th>
