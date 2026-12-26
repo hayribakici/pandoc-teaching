@@ -29,7 +29,7 @@ lang: en
 []{lines=4}
 ```
 
-Each `#` heading starts a numbered exercise. Put `[]{lines=4}` on its own to leave four writing lines.
+Each `#` heading starts a numbered exercise. Put `[]{lines=4}` on its own to leave four writing lines, or write `[Answer]{lines=4}` to label the lines.
 
 | Language | Sheet | Date | Exercise |
 | --- | --- | --- | --- |
@@ -93,20 +93,6 @@ In $f(x) = mx + b$, **m** is the slope.
 Use paths relative to the Markdown file. A standalone image with a description gets a caption.
 
 ![A captioned image, value table, hint and rule](screenshots/functions.png)
-
-## Function plots and diagrams
-
-Use a raw Typst block for a continuous function. Each square is one unit (5 mm).
-
-````markdown
-```{=typst}
-#function-plot(x => -x + 2)
-```
-````
-
-The [example](examples/functions.md) also draws a flow diagram with Typst boxes and arrows.
-
-![A flow diagram, coordinate plot and note](screenshots/plot.png)
 
 ## Accent color
 

@@ -12,16 +12,6 @@ Wie schnell fährt Herr Müller nach **0,5 Stunden (30 Minuten)**? Die folgende 
 
 $$s(t) = -100t^3 + 150t^2 + 46t$$
 
-```{=typst}
-#show math.equation: equation => {
-  show ",": comma => math.class("normal", comma)
-  equation
-}
-#set table.cell(align: center + horizon)
-#set table(rows: 17mm, stroke: 0.4pt + accent.lighten(70%))
-#show heading.where(level: 2): set block(above: 11mm, below: 6mm)
-```
-
 a)  **Berechne** die mittlere Änderungsrate für jedes Intervall.
 
     | $[0,5; x_2]$              | $$\frac{s(x_2)-s(0,5)}{x_2-0,5}$$                   |
@@ -89,10 +79,6 @@ $$f'(4) \approx 8$$
 ::::
 
 []{.pagebreak}
-
-```{=typst}
-#set table(rows: (12mm, 9mm), inset: (x: 2mm, y: 1mm))
-```
 
 :::: {.columns-50}
 ::: {.column}

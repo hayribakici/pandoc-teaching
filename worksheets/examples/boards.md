@@ -42,6 +42,4 @@ lang: en
 
 # Answer
 
-```{=typst}
-#answer-lines(4, body: [Answer])
-```
+[Answer]{lines=4}

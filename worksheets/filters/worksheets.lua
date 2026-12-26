@@ -39,6 +39,19 @@ local function answer_lines(span)
     "Expected a positive number of lines, e.g. []{lines=4}"
   )
 
+  local label = span.attributes.label
+  if not label and #span.content > 0 then
+    label = pandoc.utils.stringify(span.content)
+  end
+
+  if label then
+    return utils.typst(
+      "#answer-lines(%s, body: [%s])",
+      count,
+      utils.typst_string(label)
+    )
+  end
+
   return utils.typst("#answer-lines(%s)", count)
 end
 
@@ -52,8 +65,7 @@ local function Para(para)
   local span = para.content[1]
 
   if #para.content ~= 1
-      or span.t ~= "Span"
-      or #span.content > 0 then
+      or span.t ~= "Span" then
     return
   end
 
@@ -76,4 +88,3 @@ return {
     Para = Para
   }
 }
-

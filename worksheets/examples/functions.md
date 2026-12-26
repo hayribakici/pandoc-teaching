@@ -33,24 +33,21 @@ In $f(x) = mx + b$ ist $m$ die **Steigung** und $b$ der **Achsenabschnitt** auf 
 
 **Vergleiche** die Rechenvorschrift mit dem Graphen. **Begründe**, ob sie zusammenpassen.
 
-```{=typst}
-#let step(body) = box(inset: 2mm, radius: 2mm, stroke: 0.6pt + accent, body)
-#align(center)[
-  $x arrow.r$ #step[mit $-1$ multiplizieren] $arrow.r$ #step[$2$ addieren] $arrow.r g(x)$
-]
-```
-
-:::: {.columns-50}
-::: {.column}
-```{=typst}
-#function-plot(x => -x + 2)
-```
+::: {.transformation}
+$x$ → **mit $-1$ multiplizieren** → **$2$ addieren** → $g(x)$
 :::
 
+:::: {.columns-50}
 ::: {.column}
 ::: {.note}
 Ein Kästchen entspricht auf beiden Achsen einer Einheit.
 :::
+
+[]{lines=3}
+:::
+
+::: {.column}
+**Zeichne** den Graphen von $g(x) = -x + 2$.
 
 []{lines=3}
 :::

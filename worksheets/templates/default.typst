@@ -185,6 +185,14 @@
 
   set par(leading: 0.48em)
 
+  show math.equation: equation => {
+    show ",": comma => math.class("normal", comma)
+    equation
+  }
+
+  set table.cell(align: center + horizon)
+  show heading.where(level: 2): set block(above: 11mm, below: 6mm)
+
   // Page layout
 
   set page(

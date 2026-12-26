@@ -6,7 +6,6 @@ $endif$
 
 #let worksheet-accent = resolve-accent("$accent$")
 #let accent = worksheet-accent
-
 #show: worksheet.with(
   accent: worksheet-accent,
   title: [$title$],
