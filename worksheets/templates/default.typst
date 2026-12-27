@@ -249,9 +249,8 @@
 )
 
 #let callout(kind, title: auto, body) = {
-  
   let label = if title == auto {
-    title = upper(kind.first()) + kind.slice(1)
+    upper(kind.first()) + kind.slice(1)
   } else {
     title
   }

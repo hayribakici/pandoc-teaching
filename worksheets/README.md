@@ -1,1 +1,83 @@
-# Worksheet documentation
+---
+lang: en-US
+---
+
+# pandoc-worksheets
+
+Create modular, stylized Typst worksheets with Pandoc and Markdown.
+
+## One worksheet, multiple styles
+
+The same Markdown source can be rendered with any built-in style. This table
+will become the style gallery once the designs are polished. For each row,
+change only the `style` value in the specimen.
+
+<table>
+  <thead>
+    <tr>
+      <th>Markdown</th>
+      <th>Style</th>
+      <th>Preview</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td rowspan="5">
+        <pre><code>---
+title: Linear Functions
+worksheet: 1
+style: minimal
+---
+
+# From the Graph to the Equation
+
+Determine the missing values.
+
+| $x$ | $f(x)$ | Explanation |
+|-----|--------|-------------|
+| $-1$ |        |             |
+| $0$  |        |             |
+| $1$  |        |             |
+
+[]{lines=3}</code></pre>
+      </td>
+      <td>Minimal</td>
+      <td>Preview pending</td>
+    </tr>
+    <tr>
+      <td>Classic</td>
+      <td>Preview pending</td>
+    </tr>
+    <tr>
+      <td>Modern</td>
+      <td>Preview pending</td>
+    </tr>
+    <tr>
+      <td>Learning</td>
+      <td>Preview pending</td>
+    </tr>
+    <tr>
+      <td>Playful</td>
+      <td>Preview pending</td>
+    </tr>
+  </tbody>
+</table>
+
+## Install
+
+Install with
+
+```sh
+sh install.sh
+```
+
+and call `pandoc-worksheets example.md` to output `example.pdf`.
+
+## Available components
+
+|Name | Markdown | Preview |
+|-----|----------|---------|
+| Answer lines | `[]{lines=4}` | <img src="screenshots/answer-lines.png" alt="Answer lines" width="420"> |
+| Columns | `.columns-50` with `.column` blocks | <img src="screenshots/columns-50.png" alt="Two worksheet columns" width="420"> |
+| Boards (`blank`, `grid`, `millimeter`, `dotted`, `lined`, `coordinates`, `isometric`, `polar` and `staff`) | `[]{.board .grid}` | <img src="../slides/examples/boards.png" alt="Available board surfaces" width="560"> |
+| Callouts (`hint`, `note`, `definition`, `example`) | `> [!hint]` | <img src="screenshots/callouts.png" alt="Worksheet callouts" width="420"> |
