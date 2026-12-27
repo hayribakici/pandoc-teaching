@@ -1,7 +1,3 @@
----
-lang: en-US
----
-
 # pandoc-worksheets
 
 Create modular, stylized Typst worksheets with Pandoc and Markdown.
