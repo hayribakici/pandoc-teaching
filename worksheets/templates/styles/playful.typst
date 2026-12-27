@@ -26,20 +26,21 @@
   name: "playful",
   spacing: spacing,
   colors: (
-    ink: rgb("#28323c"),
-    muted: rgb("#596873"),
-    accent: rgb("#7040a0"),
-    rule: rgb("#c8b7d8"),
-    surface: rgb("#f6effa"),
-  ),
-  fonts: (
-    body: ("Avenir Next", "Libertinus Serif"),
-    heading: ("Avenir Next", "Charter", "Libertinus Serif"),
-  ),
-  body: (
-    size: 10.8pt,
-    leading: 0.54em,
-  ),
+  ink: luma(36),
+  muted: luma(112),
+  accent: luma(70),
+  rule: luma(175),
+  surface: white,
+),
+fonts: (
+  body: ("DM Sans 9pt", "Avenir Next", "Libertinus Serif"),
+  heading: ("Plus Jakarta Sans", "Avenir Next", "Libertinus Serif"),
+),
+body: (size: 10.8pt, leading: 0.62em),
+header: (label-size: 9.5pt, title-size: 11.5pt, rule-size: 1.8pt, secondary-rule-size: 0.4pt),
+exercise: (label: "Aufgabe", separator: [·], label-size: 9.5pt, title-size: 11pt, tracking: 0.02em),
+table: (rule-size: 0.35pt, striped: false),
+
   page: (
     margin: (x: 17mm, top: 33mm, bottom: 25mm),
     header: true,
@@ -47,26 +48,12 @@
     paper: "a4",
     orientation: "portrait",
   ),
-  header: (
-    label-size: 10pt,
-    title-size: 11pt,
-    rule-size: 3pt,
-    secondary-rule-size: 0.5pt,
-  ),
+
   footer: (
     size: 8.6pt,
     rule-size: 0.5pt,
   ),
-  exercise: (
-    label: "EXERCISE",
-    label-size: 8.8pt,
-    title-size: 10.6pt,
-    tracking: 0.04em,
-  ),
-  table: (
-    rule-size: 0.4pt,
-    striped: true,
-  ),
+
   answers: (
     rule-size: 0.5pt,
   ),

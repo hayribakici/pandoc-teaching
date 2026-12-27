@@ -121,16 +121,17 @@
   stroke: (bottom: 0.5pt + style.colors.rule),
 )[
   #grid(
-    columns: (auto, 1fr),
+    columns: (auto, auto, 1fr),
     gutter: style.spacing.exercise-label-gap,
-    align: (left + horizon, left + horizon),
+    align: (left + horizon, center + horizon, left + horizon),
     text(
       size: style.exercise.label-size,
       weight: 700,
       tracking: style.exercise.tracking,
       fill: style.colors.accent,
     )[#style.exercise.label #counter(heading).display("1")],
-    text(size: style.exercise.title-size, weight: 700)[— #title],
+    style.exercise.separator,
+    text(size: style.exercise.title-size, weight: 700)[#title],
   )
 ]
 

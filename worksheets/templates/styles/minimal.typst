@@ -59,6 +59,7 @@
   ),
   exercise: (
     label: "Exercise",
+    separator: [—],
     label-size: 10pt,
     title-size: 11.5pt,
     tracking: 0em,
