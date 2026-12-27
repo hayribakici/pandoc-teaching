@@ -2,7 +2,7 @@
 title: Lineare Funktionen
 worksheet: 4
 lang: de
-accent: purple
+style: classic
 ---
 
 # Vom Graphen zur Gleichung
