@@ -23,7 +23,7 @@
 )
 
 #let style = (
-  name: "classic",
+  name: "office",
   spacing: spacing,
   colors: (
     ink: luma(28),

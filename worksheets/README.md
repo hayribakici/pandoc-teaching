@@ -52,7 +52,7 @@ Determine the missing values.
       <td>Preview pending</td>
     </tr>
     <tr>
-      <td>Classic</td>
+      <td>Office</td>
       <td>Preview pending</td>
     </tr>
     <tr>

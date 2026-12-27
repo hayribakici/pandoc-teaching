@@ -4,7 +4,7 @@
 #import "@preview/ditto:0.1.0": appbox, workspace
 #import "@preview/meshpad:0.1.1": grid-paper
 #import "worksheet-boards.typst" as native
-#import "styles/classic.typst": style as classic-style
+#import "styles/office.typst": style as office-style
 #import "styles/modern.typst": style as modern-style
 #import "styles/playful.typst": style as playful-style
 #import "styles/minimal.typst": style as minimal-style
