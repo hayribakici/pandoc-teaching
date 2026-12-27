@@ -42,7 +42,7 @@
     - [ ] Render one comparison PDF and select the
 
 *** TODO Rewrite the README documentation [0/14]
-  - [ ] Explain the project purpose in teacher-facing, non-technical language
+  - [x] Explain the project purpose in teacher-facing, non-technical language
   - [ ] Give a short overview of the repository modules and their status
   - [ ] Show the smallest complete worksheet Markdown example
   - [ ] Document installation and the =pandoc-worksheets= command

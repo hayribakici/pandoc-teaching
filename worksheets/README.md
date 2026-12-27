@@ -2,11 +2,9 @@
 
 Create modular, stylized Typst worksheets with Pandoc and Markdown.
 
-## One worksheet, multiple styles
+## Multiple styles
 
-The same Markdown source can be rendered with any built-in style. This table
-will become the style gallery once the designs are polished. For each row,
-change only the `style` value in the specimen.
+Write one Markdown and convert it in multiple built-in styles:
 
 <table>
   <thead>
@@ -19,7 +17,10 @@ change only the `style` value in the specimen.
   <tbody>
     <tr>
       <td rowspan="5">
-        <pre><code>---
+        <pre>
+
+```markdown
+---
 title: Linear Functions
 worksheet: 1
 style: minimal
@@ -35,7 +36,10 @@ Determine the missing values.
 | $0$  |        |             |
 | $1$  |        |             |
 
-[]{lines=3}</code></pre>
+[]{lines=3}
+```
+
+</pre>
       </td>
       <td>Minimal</td>
       <td>Preview pending</td>
@@ -61,13 +65,7 @@ Determine the missing values.
 
 ## Install
 
-Install with
-
-```sh
-sh install.sh
-```
-
-and call `pandoc-worksheets example.md` to output `example.pdf`.
+Install with `sh install.sh` and call `pandoc-worksheets example.md` to output `example.pdf`.
 
 ## Available components
 
