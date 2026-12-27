@@ -55,7 +55,7 @@ $x$ → **mit $-1$ multiplizieren** → **$2$ addieren** → $g(x)$
 :::
 ::::
 
-## Von zwei Punkten zur Funktionsgleichung
+### Von zwei Punkten zur Funktionsgleichung
 
 Eine Gerade ist durch zwei verschiedene Punkte eindeutig bestimmt. Wähle die Punkte $A(x_1|y_1)$ und $B(x_2|y_2)$ aus der Tabelle und berechne zunächst die Steigung. Setze anschließend einen der beiden Punkte in $y = mx + b$ ein, um den Achsenabschnitt zu bestimmen. Notiere jeden Rechenschritt und prüfe dein Ergebnis danach mit dem zweiten Punkt.
 
@@ -70,6 +70,31 @@ Eine Gerade ist durch zwei verschiedene Punkte eindeutig bestimmt. Wähle die Pu
 **Berechne** die Funktionsgleichung der Geraden durch $A$ und $B$.
 
 []{lines=5}
+
+#### Die Steigung aus zwei Punkten bestimmen
+
+Berechne die Steigung mit den Koordinaten von $A$ und $B$. Setze die Werte
+geordnet in die Formel ein und vereinfache den Bruch vollständig:
+
+$$m = \frac{y_2-y_1}{x_2-x_1}$$
+
+##### Prüfe das Vorzeichen der Steigung
+
+Die Gerade verläuft von links nach rechts nach unten. Entscheide deshalb, ob
+die berechnete Steigung positiv oder negativ sein muss, und begründe deine
+Entscheidung mit den beiden Punkten aus der Tabelle.
+
+#### Den Achsenabschnitt bestimmen
+
+Setze die berechnete Steigung und die Koordinaten von $A$ in
+$y = mx + b$ ein. Löse die Gleichung nach $b$ auf und schreibe anschließend
+die vollständige Funktionsgleichung in der Form $f(x) = mx + b$ auf.
+
+##### Führe eine Punktprobe durch
+
+Setze die Koordinaten von $B$ in deine Funktionsgleichung ein. Wenn auf beiden
+Seiten derselbe Wert steht, liegt der Punkt $B$ auf der Geraden. Falls nicht,
+prüfe zuerst das Vorzeichen der Steigung und danach deinen Wert für $b$.
 
 ## Überprüfe dein Ergebnis
 

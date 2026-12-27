@@ -30,13 +30,33 @@
     spacing: style.text.body.paragraph-after,
   )
 
+  {
+    show heading: it => {
+      let heading-style = style.text.headings.at(
+        "h" + str(it.level),
+        default: style.text.headings.h5,
+      )
+
+      set text(
+        size: heading-style.size,
+        weight: heading-style.weight,
+      )
+
+      block(
+        sticky: true,
+        above: heading-style.above,
+        below: heading-style.below,
+        it,
+      )
+    }
+    doc
+  }
+
   set page(
     paper: style.page.paper,
     margin: style.page.margin,
     flipped: style.page.orientation == "landscape",
   )
-
-  doc
 }
 
 #let callout(kind, title: auto, body) = body
