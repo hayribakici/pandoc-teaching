@@ -2,7 +2,7 @@
 title: Lineare Funktionen
 worksheet: 4
 lang: de
-style: classic
+style: office
 ---
 
 # Vom Graphen zur Gleichung
@@ -19,29 +19,23 @@ style: classic
 |:----|:----:|:---:|:---:|:---:|
 | $f(x)$ |   | $1$ |     |     |
 
-::: {.hint}
-Gehe vom Punkt $(0|1)$ eine Einheit nach rechts. Wie weit geht es nach oben?
-:::
+> [!hint] Hinweis
+> Gehe vom Punkt $(0|1)$ eine Einheit nach rechts. Wie weit geht es nach oben?
 :::
 ::::
+> [!rule] Regel
+> In $f(x) = mx + b$ ist $m$ die **Steigung** und $b$ der **Achsenabschnitt** auf der $y$-Achse.
 
-::: {.rule}
-In $f(x) = mx + b$ ist $m$ die **Steigung** und $b$ der **Achsenabschnitt** auf der $y$-Achse.
-:::
-
-# Von der Rechenvorschrift zum Graphen
+## Von der Rechenvorschrift zum Graphen
 
 **Vergleiche** die Rechenvorschrift mit dem Graphen. **Begründe**, ob sie zusammenpassen.
 
-::: {.transformation}
 $x$ → **mit $-1$ multiplizieren** → **$2$ addieren** → $g(x)$
-:::
 
 :::: {.columns-50}
 ::: {.column}
-::: {.note}
-Ein Kästchen entspricht auf beiden Achsen einer Einheit.
-:::
+> [!note]
+> Ein Kästchen entspricht auf beiden Achsen einer Einheit.
 
 []{lines=3}
 :::
@@ -49,11 +43,13 @@ Ein Kästchen entspricht auf beiden Achsen einer Einheit.
 ::: {.column}
 **Zeichne** den Graphen von $g(x) = -x + 2$.
 
-[]{lines=3}
+[]{.board .coordinates height=4cm}
 :::
 ::::
 
-**Zeichne** den Graphen von $h(x) = -x - 1$ in dasselbe Koordinatensystem.
-**Beschreibe**, wie sich die beiden Geraden unterscheiden.
-
-[]{lines=2}
+> [!definition] Linear Functions
+> A linear function is a function
+> that represents a straight line
+> on the coordinate plane.
+> It has the form $f(x) = mx + b$
+> where $m$ and $b$ are real numbers.

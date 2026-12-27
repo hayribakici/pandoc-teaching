@@ -10,7 +10,7 @@
 #import "styles/minimal.typst": style as minimal-style
 #import "styles/learning.typst": style as learning-style
 
-#let default-style = classic-style
+#let default-style = office-style
 #let worksheet-style = state("worksheet-style", default-style)
 
 // Color palette

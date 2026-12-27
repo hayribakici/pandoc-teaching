@@ -3,7 +3,7 @@ $if(worksheet-template)$
 $else$
 #import "$default-template$": *
 #let styles = (
-  classic: classic-style,
+  office: office-style,
   modern: modern-style,
   playful: playful-style,
   minimal: minimal-style,
@@ -11,11 +11,11 @@ $else$
 )
 
 #let resolve-style(name) = {
-  let selected = if name == "" { "classic" } else { name }
+  let selected = if name == "" { "office" } else { name }
 
   assert(
     selected in styles.keys(),
-    message: "Expected style: classic, modern, playful, minimal or learning",
+    message: "Expected style: office, modern, playful, minimal or learning",
   )
 
   styles.at(selected)
