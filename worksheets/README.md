@@ -30,13 +30,16 @@ style: minimal
 
 Determine the missing values.
 
-| $x$ | $f(x)$ | Explanation |
-|-----|--------|-------------|
-| $-1$ |        |             |
-| $0$  |        |             |
-| $1$  |        |             |
+| $x$  | $f(x)=x+1$ | Explanation |
+|------|------------|-------------|
+| $-1$ |           |             |
+| $0$  |           |             |
+| $1$  |           |             |
 
 []{lines=3}
+
+> [!definition] Linear Functions
+> A linear function is a function that represents a straight line on the coordinate plane. It has the form $f(x) = mx + b$ where $m$ and $b$ are real numbers. 
 ```
 
 </pre>
@@ -73,5 +76,5 @@ Install with `sh install.sh` and call `pandoc-worksheets example.md` to output `
 |-----|----------|---------|
 | Answer lines | `[]{lines=4}` | <img src="screenshots/answer-lines.png" alt="Answer lines" width="420"> |
 | Columns | `.columns-50` with `.column` blocks | <img src="screenshots/columns-50.png" alt="Two worksheet columns" width="420"> |
-| Boards (`blank`, `grid`, `millimeter`, `dotted`, `lined`, `coordinates`, `isometric`, `polar` and `staff`) | `[]{.board .grid}` | <img src="../slides/examples/boards.png" alt="Available board surfaces" width="560"> |
+| Boards </br>(`blank`, `grid`, `millimeter`, `dotted`, `lined`, `coordinates`, `isometric`, `polar` and `staff`) | `[]{.board .grid}` | <img src="../slides/examples/boards.png" alt="Available board surfaces" width="560"> |
 | Callouts (`hint`, `note`, `definition`, `example`) | `> [!hint]` | <img src="screenshots/callouts.png" alt="Worksheet callouts" width="420"> |
