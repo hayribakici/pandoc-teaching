@@ -4,27 +4,62 @@
 
 set -euo pipefail
 
+usage() {
+    cat >&2 <<'EOF'
+Usage:
+  pandoc-worksheets INPUT.md [OUTPUT.pdf]
+  pandoc-worksheets --typst INPUT.md [OUTPUT.typ]
+EOF
+}
+
+if [[ ${1:-} == '-h' || ${1:-} == '--help' ]]; then
+    usage
+    exit 0
+fi
+
+output_format='pdf'
+if [[ ${1:-} == '--typst' ]]; then
+    output_format='typ'
+    shift
+fi
+
 if [[ $# -lt 1 || $# -gt 2 ]]; then
-    echo 'Usage: pandoc-worksheets INPUT.md [OUTPUT.pdf]' >&2
+    usage
     exit 1
 fi
 
 input="$1"
 filename="${input##*/}"
-output="${2:-${input%"$filename"}${filename%.*}.pdf}"
-worksheet_dir="$(dirname -- "$input")"
+output="${2:-${input%"$filename"}${filename%.*}.${output_format}}"
+worksheet_dir="$(cd -- "$(dirname -- "$input")" && pwd)"
 
 # A local worksheets.yaml would otherwise shadow the installed defaults.
 data_dir="$(pandoc --version | sed -n 's/^User data directory: //p')"
 if [[ -z "$data_dir" || ! -f "$data_dir/defaults/worksheets.yaml" ]]; then
     echo 'Could not find the installed worksheet defaults. Run ./worksheets/install.sh.' >&2
     exit 1
-fi    
+fi
 
-pandoc -d "$data_dir/defaults/worksheets.yaml" \
-    --resource-path="$worksheet_dir:." \
-    --variable="default-template:$data_dir/templates/default.typst" \
-    --pdf-engine-opt="--root=/" \
-    --output="$output" -- "$input"
-  
+template="$data_dir/templates/default.typst"
+for candidate in "$worksheet_dir" "$(dirname -- "$worksheet_dir")" "$(dirname -- "$(dirname -- "$worksheet_dir")")"; do
+    if [[ -f "$candidate/templates/default.typst" ]]; then
+        template="$candidate/templates/default.typst"
+        break
+    fi
+done
+
+options=(
+    -d "$data_dir/defaults/worksheets.yaml"
+    --resource-path="$worksheet_dir:."
+    --variable="default-template:$template"
+)
+
+if [[ "$output_format" == 'typ' ]]; then
+    options+=(--to=typst)
+else
+    options+=(--pdf-engine-opt="--root=/")
+fi
+
+pandoc "${options[@]}" --output="$output" -- "$input"
+
 printf 'Created: %s\n' "$output"

@@ -1,9 +1,3 @@
-// Maintained by hayribakici
-// See LICENSE in the project root for the full license text.
-
-#import "@preview/ditto:0.1.0": appbox, workspace
-#import "@preview/meshpad:0.1.1": grid-paper
-#import "worksheet-boards.typst" as native
 #import "styles/office.typst": style as office-style
 #import "styles/modern.typst": style as modern-style
 #import "styles/playful.typst": style as playful-style
@@ -11,131 +5,6 @@
 #import "styles/learning.typst": style as learning-style
 
 #let default-style = office-style
-#let worksheet-style = state("worksheet-style", default-style)
-
-// Color palette
-
-#let accents = (
-  blue:   rgb("#265e97"),
-  orange: rgb("#a7470e"),
-  purple: rgb("#7040a0"),
-  red:    rgb("#ac3042"),
-  green:  rgb("#257148"),
-  brown:  rgb("#834927"),
-  teal:   rgb("#006d69"),
-  yellow: rgb("#866200"),
-)
-
-#let resolve-accent(name, fallback: default-style.colors.accent) = {
-  if name == "" {
-    fallback
-  } else if name.first() == "#" {
-    rgb(name)
-  } else {
-    accents.at(name)
-  }
-}
-
-#let page-orientation(name) = {
-  assert(
-    name in ("portrait", "landscape"),
-    message: "Expected orientation: portrait or landscape",
-  )
-
-  (flipped: name == "landscape")
-}
-
-// Header
-
-#let worksheet-header(sheet, title, date, accent, style) = [
-  #set text(size: style.header.label-size, weight: 600, fill: style.colors.muted)
-
-  #grid(
-    columns: (style.spacing.header-side, 1fr, style.spacing.header-side),
-    align: (
-      left + horizon,
-      center + horizon,
-      right + horizon,
-    ),
-    text(fill: accent, sheet),
-    text(
-      font: style.fonts.heading,
-      size: style.header.title-size,
-      weight: 400,
-      fill: style.colors.ink,
-      title,
-    ),
-    [
-      Date #h(style.spacing.header-title-gap)
-      #if date == [] {
-        box(
-          width: style.spacing.header-date-line,
-          stroke: (bottom: 0.5pt + style.colors.muted),
-        )[]
-      } else {
-        date
-      }
-    ],
-  )
-
-  #v(style.spacing.header-title-gap)
-
-  #grid(
-    columns: (style.spacing.header-rule-label, 1fr),
-    line(length: 100%, stroke: style.header.rule-size + accent),
-    line(length: 100%, stroke: style.header.secondary-rule-size + style.colors.ink),
-  )
-]
-
-// Footer
-
-#let worksheet-footer(sheet, title, accent, style) = [
-  #set text(size: style.footer.size, fill: style.colors.muted)
-
-  #line(length: 100%, stroke: style.footer.rule-size + style.colors.rule)
-
-  #grid(
-    columns: (1fr, auto),
-    gutter: style.spacing.footer-gutter,
-    if title == [] {
-      sheet
-    } else {
-      [#sheet #h(style.spacing.footer-title-gap) · #h(style.spacing.footer-title-gap) #title]
-    },
-    text(
-      fill: accent,
-      weight: 600,
-      context counter(page).display("1 / 1", both: true),
-    ),
-  )
-]
-
-// Exercise headings
-
-#let exercise-heading(title, accent, style) = context block(
-  width: 100%,
-  above: style.spacing.exercise-above,
-  below: style.spacing.exercise-below,
-  sticky: true,
-  inset: (bottom: style.spacing.exercise-inset-bottom),
-  stroke: (bottom: 0.5pt + style.colors.rule),
-)[
-  #grid(
-    columns: (auto, auto, 1fr),
-    gutter: style.spacing.exercise-label-gap,
-    align: (left + horizon, center + horizon, left + horizon),
-    text(
-      size: style.exercise.label-size,
-      weight: 700,
-      tracking: style.exercise.tracking,
-      fill: style.colors.accent,
-    )[#style.exercise.label #counter(heading).display("1")],
-    style.exercise.separator,
-    text(size: style.exercise.title-size, weight: 700)[#title],
-  )
-]
-
-// Worksheet layout
 
 #let worksheet(
   title: [],
@@ -146,167 +15,36 @@
   accent: "",
   doc,
 ) = {
-  let style = if style == none { default-style } else { style }
-  let accent = resolve-accent(accent, fallback: style.colors.accent)
-  let sheet = [Worksheet #worksheet-number]
-
-  worksheet-style.update(style)
-
   set document(title: title)
-
-  // Typography
 
   set text(
     lang: lang,
-    font: style.fonts.body,
-    size: style.body.size,
-    weight: 450,
+    font: style.text.body.font,
+    size: style.text.body.size,
+    weight: style.text.body.weight,
     fill: style.colors.ink,
   )
 
   set par(
-    leading: style.body.leading,
-    spacing: style.spacing.paragraph,
+    leading: style.text.body.leading,
+    spacing: style.text.body.paragraph-after,
   )
-
-  show math.equation: equation => {
-    show ",": comma => math.class("normal", comma)
-    equation
-  }
-
-  set table.cell(align: center + horizon)
-  show heading.where(level: 2): set block(
-    above: style.spacing.section-above,
-    below: style.spacing.section-below,
-  )
-
-  // Page layout
 
   set page(
     paper: style.page.paper,
     margin: style.page.margin,
-    ..page-orientation(style.page.orientation),
-    header: if style.page.header {
-      worksheet-header(sheet, title, date, accent, style)
-    } else {
-      none
-    },
-    header-ascent: style.spacing.header-ascent,
-    footer: if style.page.footer {
-      worksheet-footer(sheet, title, accent, style)
-    } else {
-      none
-    },
-    footer-descent: style.spacing.footer-descent,
+    flipped: style.page.orientation == "landscape",
   )
-
-  // Headings
-
-  show heading.where(level: 1): set heading(numbering: "1")
-
-  show heading.where(level: 3): set block(
-    above: style.spacing.sub-exercise-above,
-    below: style.spacing.sub-exercise-below,
-  )
-
-  show heading.where(level: 1): it => exercise-heading(it.body, accent, style)
-
-  // Figures
-
-  show figure.caption: set text(size: 9pt, fill: style.colors.muted)
-  show figure.where(kind: table): set figure.caption(position: top)
-
-  // Tables
-
-  set table(
-    inset: (x: style.spacing.table-x, y: style.spacing.table-y),
-    stroke: (x: none, y: style.table.rule-size + accent.lighten(70%)),
-    fill: (_, row) => if style.table.striped and calc.even(row) {
-      accent.lighten(93%)
-    },
-  )
-
-  show table: it => {
-    if not it.children.any(child => child.func() == table.header) {
-      return it
-    }
-
-    show table.cell.where(y: 0): set text(
-      weight: 700,
-      fill: accent,
-    )
-
-    it
-  }
 
   doc
 }
 
-#let keep-together(body) = block(
-  width: 100%,
-  breakable: false,
-  body,
-)
+#let callout(kind, title: auto, body) = body
 
-#let callout(kind, title: auto, body) = {
-  let label = if title == auto {
-    upper(kind.first()) + kind.slice(1)
-  } else {
-    title
-  }
+#let board(surface, height) = []
 
-  appbox(label, body)
-}
+#let answer-lines(count, body: []) = body
 
-#let board(surface, height) = layout(size => {
+#let worksheet-columns(weights, ..cells) = []
 
-  let h = if height == auto { 3cm } else { height }
-
-  let options = (
-    grid: (step: 5mm),
-    millimeter: (step: 1mm, major-every: 10),
-    dotted: (kind: "dot", step: 5mm),
-    lined: (lines: "horizontal", step: 8mm),
-  )
-  
-  if surface in options {
-    grid-paper(
-      size: (size.width, h),
-      ..options.at(surface),
-    )
-  } else {
-    native.board(surface, h)
-  }
-})
-
-#let answer-lines(count, body: []) = context {
-  let style = worksheet-style.get()
-  let spacing = style.spacing.answer-step
-  let stroke = style.answers.rule-size + gray
-
-  block(width: 100%)[
-    #body
-
-    #for i in range(count) {
-      block(
-        width: 100%,
-        height: spacing,
-        above: 0pt,
-        below: 0pt,
-        stroke: (bottom: stroke),
-      )
-    }
-  ]
-}
-
-#let worksheet-columns(weights, ..cells) = context {
-  let style = worksheet-style.get()
-
-  grid(
-    columns: weights.map(weight => weight * 1fr),
-    gutter: style.spacing.columns-gutter,
-    ..cells.pos(),
-  )
-}
-
-#let centered-column(body) = align(center, body)
+#let centered-column(body) = body
