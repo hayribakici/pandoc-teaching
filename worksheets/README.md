@@ -39,7 +39,11 @@ Determine the missing values.
 []{lines=3}
 
 > [!definition] Linear Functions
-> A linear function is a function that represents a straight line on the coordinate plane. It has the form $f(x) = mx + b$ where $m$ and $b$ are real numbers. 
+> A linear function is a function 
+> that represents a straight line 
+> on the coordinate plane. 
+> It has the form $f(x) = mx + b$ 
+> where $m$ and $b$ are real numbers. 
 ```
 
 </pre>
