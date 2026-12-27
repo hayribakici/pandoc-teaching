@@ -44,33 +44,35 @@
       ),
       h1: (
         size: 16pt,
-        weight: 700,
+        weight: 400,
         above: 24pt,
         below: 14pt,
       ),
       h2: (
         size: 14pt,
-        weight: 700,
+        weight: 400,
         above: 20pt,
         below: 12pt,
+        style: "italic",
       ),
       h3: (
         size: 14pt,
-        weight: 700,
+        weight: 400,
         above: 20pt,
         below: 8pt,
       ),
       h4: (
         size: 12pt,
-        weight: 700,
+        weight: 400,
         above: 16pt,
         below: 6pt,
       ),
       h5: (
         size: 11pt,
-        weight: 700,
+        weight: 400,
         above: 12pt,
         below: 6pt,
+        style: "italic"
       ),
     ),
     captions: (

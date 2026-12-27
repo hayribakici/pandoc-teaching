@@ -32,14 +32,15 @@
 
   {
     show heading: it => {
-      let heading-style = style.text.headings.at(
-        "h" + str(it.level),
+      // maximum of level 5 heading allowed
+      let heading-style = style.text.headings.at("h" + str(it.level),
         default: style.text.headings.h5,
       )
 
       set text(
         size: heading-style.size,
         weight: heading-style.weight,
+        style: heading-style.at("style", default: "normal"),
       )
 
       block(
