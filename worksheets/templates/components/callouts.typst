@@ -6,6 +6,8 @@
   bottom-edge: "bounds",
 )
 
+#let callout-ink = luma(20, 85%)
+
 #let make-callout-type(kind, color, icon) = (
   type: kind,
   paint: rgb(color),
@@ -15,11 +17,11 @@
 #let callout-types = (
   info: make-callout-type("info", "#E6F0FC", "info-circle"),
   todo: make-callout-type("info", "#E6F0FC", "checklist"),
-  note: make-callout-type("info", "#E6F0FC", "note"),
+  note: make-callout-type("info", "#E6F0FC", "pencil"),
 
-  example: make-callout-type("example", "#F1EEFD", "flask"),
+  example: make-callout-type("example", "#F1EEFD", "checklist"),
   definition: make-callout-type("tip", "#F1EEFD", "book-2"),
-  rule: make-callout-type("important", "#5fa89a", "exclamation-mark"),
+  rule: make-callout-type("important", "#E6F0FC", "info-circle"),
 
   warning: make-callout-type("warning", "#FDF1E5", "alert-triangle"),
   caution: make-callout-type("caution", "#FDF1E5", "alert-circle"),
@@ -70,6 +72,7 @@
   let callout-title = if title == auto { kind } else { title }
   let shape = settings.at("shape", default: "rounded")
   let radius = callout-shapes.at(shape, default: callout-shapes.rounded)
+  let rule-size = settings.at("rule-size", default: none)
 
   alertoni.callout(
     type: callout-type.type,
@@ -80,22 +83,22 @@
         width: width,
         height: height,
         inset: settings.inset,
-        fill: paint.lighten(88%),
-        stroke: settings.rule-size + paint,
+        fill: paint,
+        stroke: if rule-size != none { rule-size + paint.darken(20%) },
         radius: radius,
         [
           #if icon != none [
-            #icon
+            #text(fill: callout-ink)[#icon]
             #h(0.4em)
           ]
           #text(
             size: settings.title-size,
-            fill: paint.darken(30%),
+            fill: callout-ink,
           )[#title]
           #v(0.2em)
           #text(
             size: settings.body-size,
-            fill: paint.darken(30%),
+            fill: callout-ink,
           )[#body]
         ],
       )

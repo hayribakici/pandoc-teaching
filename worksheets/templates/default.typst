@@ -3,7 +3,7 @@
 #import "styles/playful.typst": style as playful-style
 #import "styles/minimal.typst": style as minimal-style
 #import "styles/learning.typst": style as learning-style
-#import "callouts.typst": render-callout
+#import "components/callouts.typst": render-callout
 
 #let selected-style = state("selected-style", office-style)
 

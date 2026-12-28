@@ -22,9 +22,15 @@
 
 ** pandoc-worksheets
 
-- [x] use Ditto for callouts and Meshpad/native drawing for worksheet boards
-- [x] evaluate, which package should be used
+- [X] Use Alertoni for callouts and Meshpad/native drawing for worksheet boards
+- [X] Evaluate which package should be used
 - [x] Decide how the default Typst implementation should handle overrides and how components should be modularized into separate modules
+- [X] Extract callout rendering into a component module with injected worksheet settings, callout types and shapes
+- [X] Make callout borders optional when a style omits =rule-size=
+- [X] Create a =templates/components/= folder for the remaining worksheet components
+  - [X] Keep callout rendering isolated from the default worksheet glue
+  - [ ] Move board rendering into the components folder
+  - [ ] Move answer-line and column rendering into the components folder
 - [X] Keep responsibilities explicit: styles own visible appearance and spacing, the default Typst file owns component behavior, the template selects styles, and Lua translates Markdown
 - [X] Centralize worksheet spacing in named, style-local spacing tokens
 - [X] Keep worksheet metadata handling in the main filter/template path; no standalone =metadata.lua= is required
@@ -63,9 +69,5 @@
 - [ ] Support style inheritance for custom Typst styles
   - [ ] Allow users to import a built-in style and override only selected properties
   - [ ] Document inheritance and nested property overrides
-- [ ] Define optional table emphasis semantics
-  - [ ] Decide how Markdown or Lua marks the first row as an important table header
-  - [ ] Decide how Markdown or Lua marks the first column as important
-  - [ ] Make only explicitly important rows or columns bold
 ** pandoc-flashcards
 ** pandoc-exam
