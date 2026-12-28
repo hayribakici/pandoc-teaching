@@ -20,34 +20,41 @@
   - [X] Provide default theme
   - [ ] Support custom Typst themes
 
-** pandoc-worksheets[3/11]
+** pandoc-worksheets
 
 - [x] use Ditto for callouts and Meshpad/native drawing for worksheet boards
 - [x] evaluate, which package should be used
-- [ ] CANCELLED consider combining with =pandoc-exam=
 - [x] Decide how the default Typst implementation should handle overrides and how components should be modularized into separate modules
 - [X] Keep responsibilities explicit: styles own visible appearance and spacing, the default Typst file owns component behavior, the template selects styles, and Lua translates Markdown
 - [X] Centralize worksheet spacing in named, style-local spacing tokens
 - [X] Keep worksheet metadata handling in the main filter/template path; no standalone =metadata.lua= is required
+- [X] Apply one shared heading rule for levels one through five
+- [X] Keep heading font, size, weight, style and spacing in the selected style
 - [-] Define distinct visual languages for the built-in worksheet styles
   - [X] Finish =minimal= as the regular LaTeX-like baseline
   - [ ] Refine each built-in style against the same example worksheet
-    - [ ] Write a one-sentence design brief for =minimal=, =classic=, =modern=, =playful= and =learning=
+    - [ ] Write a one-sentence design brief for =minimal=, =office=, =modern=, =playful= and =learning=
     - [ ] Compare typography: font family, size, weight, tracking and hierarchy
     - [ ] Compare spacing: page margins, paragraph leading, exercise gaps, column gutters and answer-line step
     - [ ] Compare worksheet header and footer treatment
     - [ ] Compare exercise-heading and separator treatment
-    - [ ] Keep tables striped and confirm their visual emphasis
     - [ ] Check that each style is recognizably different without changing the Markdown or component structure
-    - [ ] Render one comparison PDF and select the
+    - [ ] Render one comparison PDF and select the final direction for each style
 
-*** TODO Rewrite the README documentation [0/14]
+- [ ] Finish table treatment
+  - [ ] Make striped tables consistent across the built-in styles
+  - [ ] Decide how Markdown or Lua marks the first row as an important table header
+  - [ ] Decide how Markdown or Lua marks the first column as important
+  - [ ] Make only explicitly important rows or columns bold
+  - [ ] Render and inspect tables in the functions example
+
+*** TODO Rewrite the README documentation
   - [x] Explain the project purpose in teacher-facing, non-technical language
   - [ ] Give a short overview of the repository modules and their status
-  - [ ] Show the smallest complete worksheet Markdown example
-  - [ ] Document installation and the =pandoc-worksheets= command
+  - [x] Show the smallest complete worksheet Markdown example
+  - [x] Document installation and the =pandoc-worksheets= command
   - [ ] Document the required YAML fields and optional fields such as =style=, =lang= and =accent=
-  - [ ] List the supported worksheet elements with short examples
+  - [x] List the supported worksheet elements with short examples
   - [ ] Introduce the built-in styles and their intended visual character
   - [ ] Add rendered PDF or screenshot examples for each style
   - [ ] Explain how to select a style and, when supported, how to create or override a custom style

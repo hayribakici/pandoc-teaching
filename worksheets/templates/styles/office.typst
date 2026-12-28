@@ -1,11 +1,11 @@
 #let style = (
   name: "office",
   meta: (
-    source: "Microsoft 365 / Word",
-    baseline: "current Office theme",
+    source: "Microsoft Word",
+    baseline: "Current Office theme",
   ),
   colors: (
-    ink: black,
+    text: black,
     muted: luma(95),
     accent: rgb("#4472C4"),
     rule: luma(175),
@@ -26,7 +26,7 @@
   ),
   text: (
     body: (
-      font: ("Calibri", "Arial", "Liberation Sans"),
+      font: ("Calibri", "Liberation Sans"),
       size: 12pt,
       weight: 400,
       leading: 1.15em,
@@ -35,6 +35,7 @@
       align: left,
     ),
     headings: (
+      font: ("Calibri", "Liberation Sans"),
       exercise: (
         size: 12pt,
         weight: 700,
@@ -95,6 +96,9 @@
       weight: 400,
       rule-size: 0.4pt,
     ),
+  ),
+  table: (
+    striped: true,
   ),
   blocks: (
     lists: (

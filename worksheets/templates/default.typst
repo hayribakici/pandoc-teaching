@@ -22,7 +22,7 @@
     font: style.text.body.font,
     size: style.text.body.size,
     weight: style.text.body.weight,
-    fill: style.colors.ink,
+    fill: style.colors.text,
   )
 
   set par(
@@ -31,6 +31,7 @@
   )
 
   {
+    // apply styles to headings h1-h5
     show heading: it => {
       // maximum of level 5 heading allowed
       let heading-style = style.text.headings.at("h" + str(it.level),
@@ -39,8 +40,10 @@
 
       set text(
         size: heading-style.size,
+        font: style.text.headings.font,
         weight: heading-style.weight,
         style: heading-style.at("style", default: "normal"),
+        fill: style.colors.accent,
       )
 
       block(
@@ -49,6 +52,30 @@
         below: heading-style.below,
         it,
       )
+    }
+
+    // apply styles to tables
+    set table(
+      fill: (x, y) => {
+        // only fill when we have a striped table set
+        if not style.table.striped {
+          style.colors.surface
+        } else {
+          if y == 0 {
+            style.colors.accent.lighten(20%)
+          } else {
+            if calc.even(y) {
+              style.colors.accent.lighten(80%)
+            }
+          }
+        }
+      },
+    )
+    show table.cell.where(y: 0): it => {
+      if style.table.striped {
+        set text(fill: style.colors.surface,  weight: 700)
+      }
+      it
     }
     doc
   }
