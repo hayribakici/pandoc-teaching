@@ -135,10 +135,6 @@
       below: 4pt,
       rule-size: 0.5pt,
     ),
-    answers: (
-      line-step: 10mm,
-      rule-size: 0.4pt,
-    ),
     columns: (
       gutter: 10mm,
     ),

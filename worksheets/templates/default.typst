@@ -4,6 +4,7 @@
 #import "styles/minimal.typst": style as minimal-style
 #import "styles/learning.typst": style as learning-style
 #import "components/callouts.typst": render-callout
+#import "components/answer-lines.typst": render-answer-lines
 
 #let selected-style = state("selected-style", office-style)
 
@@ -95,7 +96,6 @@
 
 #let callout(kind, title: auto, body) = context {
   let worksheet-style = selected-style.get()
-
   render-callout(
     worksheet-style.worksheet.callouts,
     kind,
@@ -106,7 +106,15 @@
 
 #let board(surface, height) = []
 
-#let answer-lines(count, body: []) = body
+#let answer-lines(count, body: []) = context {
+  let worksheet-style = selected-style.get()
+
+  render-answer-lines(
+    worksheet-style,
+    count,
+    body: body,
+  )
+}
 
 #let worksheet-columns(weights, ..cells) = grid(
   columns: weights.map(weight => weight * 1fr),
