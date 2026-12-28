@@ -53,7 +53,7 @@
         it,
       )
     }
-
+    
     // apply styles to tables
     set table(
       fill: (x, y) => {
@@ -71,11 +71,12 @@
         }
       },
     )
+    // first row should be have surface (white) background
     show table.cell.where(y: 0): it => {
       if style.table.striped {
         set text(fill: style.colors.surface,  weight: 700)
+        it
       }
-      it
     }
     doc
   }

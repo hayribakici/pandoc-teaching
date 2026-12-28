@@ -46,7 +46,7 @@
   - [ ] Decide how Markdown or Lua marks the first row as an important table header
   - [ ] Decide how Markdown or Lua marks the first column as important
   - [ ] Make only explicitly important rows or columns bold
-  - [ ] Render and inspect tables in the functions example
+  - [X] Render and inspect tables in the functions example
 
 *** TODO Rewrite the README documentation
   - [x] Explain the project purpose in teacher-facing, non-technical language
