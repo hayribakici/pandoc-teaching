@@ -1,0 +1,106 @@
+#import "@preview/alertoni:1.0.0" as alertoni
+#import "@preview/tableau-icons:0.344.0": ti-icon
+
+#let worksheet-icon = ti-icon.with(
+  top-edge: "bounds",
+  bottom-edge: "bounds",
+)
+
+#let make-callout-type(kind, color, icon) = (
+  type: kind,
+  paint: rgb(color),
+  icon: if icon == none { none } else { worksheet-icon(icon) },
+)
+
+#let callout-types = (
+  info: make-callout-type("info", "#E6F0FC", "info-circle"),
+  todo: make-callout-type("info", "#E6F0FC", "checklist"),
+  note: make-callout-type("info", "#E6F0FC", "note"),
+
+  example: make-callout-type("example", "#F1EEFD", "flask"),
+  definition: make-callout-type("tip", "#F1EEFD", "book-2"),
+  rule: make-callout-type("important", "#5fa89a", "exclamation-mark"),
+
+  warning: make-callout-type("warning", "#FDF1E5", "alert-triangle"),
+  caution: make-callout-type("caution", "#FDF1E5", "alert-circle"),
+  attention: make-callout-type("warning", "#FDF1E5", "exclamation-mark"),
+  question: make-callout-type("caution", "#FDF1E5", "help-circle"),
+  help: make-callout-type("caution", "#FDF1E5", "help-circle"),
+  faq: make-callout-type("caution", "#FDF1E5", "help-circle"),
+
+  danger: make-callout-type("important", "#FDEAEC", "circle-x"),
+  error: make-callout-type("important", "#FDEAEC", "circle-x"),
+  failure: make-callout-type("important", "#FDEAEC", "circle-x"),
+  fail: make-callout-type("important", "#FDEAEC", "x"),
+  missing: make-callout-type("important", "#FDEAEC", "circle-x"),
+  bug: make-callout-type("important", "#FDEAEC", "bug"),
+
+  tip: make-callout-type("tip", "#E4F8F8", "bulb"),
+  hint: make-callout-type("tip", "#E4F8F8", "bulb"),
+  important: make-callout-type("important", "#E4F8F8", "exclamation-circle"),
+
+  check: make-callout-type("correct", "#E6F7ED", "circle-check"),
+  done: make-callout-type("correct", "#E6F7ED", "check"),
+  success: make-callout-type("correct", "#E6F7ED", "circle-check"),
+
+  plain: make-callout-type("info", "#ffffff", none),
+  abstract: make-callout-type("tip", "#E4F8F8", "file-text"),
+  summary: make-callout-type("tip", "#E4F8F8", "list-details"),
+  tdlr: make-callout-type("tip", "#E4F8F8", "clipboard-list"),
+  tldr: make-callout-type("tip", "#E4F8F8", "clipboard-list"),
+  quote: make-callout-type("info", "#F5F5F5", "quote"),
+  cite: make-callout-type("info", "#F5F5F5", "file-text"),
+)
+
+#let callout-shapes = (
+  square: 0pt,
+  subtle: 2pt,
+  rounded: 0.2em,
+  soft: 0.5em,
+)
+
+// Render a callout from the worksheet configuration supplied by default.typst.
+#let render-callout(
+  settings,
+  kind,
+  title: auto,
+  body,
+) = {
+  let callout-type = callout-types.at(kind, default: callout-types.hint)
+  let callout-title = if title == auto { kind } else { title }
+  let shape = settings.at("shape", default: "rounded")
+  let radius = callout-shapes.at(shape, default: callout-shapes.rounded)
+
+  alertoni.callout(
+    type: callout-type.type,
+    color: callout-type.paint,
+    icon: callout-type.icon,
+    style: (title, icon, body, paint, height, width) => {
+      block(
+        width: width,
+        height: height,
+        inset: settings.inset,
+        fill: paint.lighten(88%),
+        stroke: settings.rule-size + paint,
+        radius: radius,
+        [
+          #if icon != none [
+            #icon
+            #h(0.4em)
+          ]
+          #text(
+            size: settings.title-size,
+            fill: paint.darken(30%),
+          )[#title]
+          #v(0.2em)
+          #text(
+            size: settings.body-size,
+            fill: paint.darken(30%),
+          )[#body]
+        ],
+      )
+    },
+    title: callout-title,
+    body,
+  )
+}

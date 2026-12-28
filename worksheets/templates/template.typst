@@ -15,7 +15,7 @@ $else$
 
   assert(
     selected in styles.keys(),
-    message: "Expected style: office, modern, playful, minimal or learning",
+    message: "Expected style: " + repr(styles.keys()),
   )
 
   styles.at(selected)

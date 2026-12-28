@@ -3,18 +3,21 @@
 #import "styles/playful.typst": style as playful-style
 #import "styles/minimal.typst": style as minimal-style
 #import "styles/learning.typst": style as learning-style
+#import "callouts.typst": render-callout
 
-#let default-style = office-style
+#let selected-style = state("selected-style", office-style)
 
 #let worksheet(
   title: [],
   worksheet-number: [],
   date: [],
   lang: "en",
-  style: default-style,
+  style: office-style,
   accent: "",
   doc,
 ) = {
+  selected-style.update(_ => style)
+
   set document(title: title)
 
   set text(
@@ -88,7 +91,18 @@
   )
 }
 
-#let callout(kind, title: auto, body) = body
+
+
+#let callout(kind, title: auto, body) = context {
+  let worksheet-style = selected-style.get()
+
+  render-callout(
+    worksheet-style.worksheet.callouts,
+    kind,
+    title: title,
+    body,
+  )
+}
 
 #let board(surface, height) = []
 

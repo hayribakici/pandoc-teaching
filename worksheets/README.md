@@ -10,7 +10,6 @@ Write one Markdown and convert it in multiple built-in styles:
   <thead>
     <tr>
       <th>Markdown</th>
-      <th>Style</th>
       <th>Preview</th>
     </tr>
   </thead>
@@ -49,23 +48,18 @@ Determine the missing values.
 </pre>
       </td>
       <td>Minimal</td>
-      <td>Preview pending</td>
     </tr>
     <tr>
       <td>Office</td>
-      <td>Preview pending</td>
     </tr>
     <tr>
       <td>Modern</td>
-      <td>Preview pending</td>
     </tr>
     <tr>
       <td>Learning</td>
-      <td>Preview pending</td>
     </tr>
     <tr>
       <td>Playful</td>
-      <td>Preview pending</td>
     </tr>
   </tbody>
 </table>
@@ -82,3 +76,11 @@ Install with `sh install.sh` and call `pandoc-worksheets example.md` to output `
 | Columns | `.columns-50` with `.column` blocks | <img src="screenshots/columns-50.png" alt="Two worksheet columns" width="420"> |
 | Boards </br>(`blank`, `grid`, `millimeter`, `dotted`, `lined`, `coordinates`, `isometric`, `polar` and `staff`) | `[]{.board .grid}` | <img src="../slides/examples/boards.png" alt="Available board surfaces" width="560"> |
 | Callouts (`hint`, `note`, `definition`, `example`) | `> [!hint]` | <img src="screenshots/callouts.png" alt="Worksheet callouts" width="420"> |
+
+## Further
+
+- [Typsidian]()
+- [obsidius]()
+- [ditto]()
+- [Alertoni]()
+- [calloutly]()

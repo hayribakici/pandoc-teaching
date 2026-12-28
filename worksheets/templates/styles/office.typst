@@ -144,12 +144,10 @@
     ),
     callouts: (
       title-size: 12pt,
-      title-weight: 700,
       body-size: 12pt,
-      body-weight: 400,
       inset: 4mm,
       rule-size: 0.5pt,
-      surface: luma(242),
+      shape: "square",
     ),
     boards: (
       default-height: 3cm,
