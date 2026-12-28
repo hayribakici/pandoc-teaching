@@ -145,8 +145,5 @@
       rule-size: 0.5pt,
       shape: "square",
     ),
-    boards: (
-      default-height: 3cm,
-    ),
   ),
 )

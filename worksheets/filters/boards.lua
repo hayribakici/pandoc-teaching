@@ -8,19 +8,19 @@ function M.board(element)
   local height = element.attributes.height
 
   if height then
-    local value = height:match("^(%d*%.?%d+)[cm]m$")
+    local value = height:match("^%s*(%d*%.?%d+)")
 
     assert(
-      value and tonumber(value) > 0
-        and not value:match("^0%d"),
-      "Expected a positive board height like 2.5cm or 50mm"
+      value and tonumber(value) > 0,
+      "Expected a positive numeric board height like 4cm"
     )
   end
 
+  local args = height and (", height: " .. height) or ""
   return utils.typst(
-    "#board(%s, %s)",
+    "#board(%s%s)",
     utils.typst_string(surface),
-    height or "auto"
+    args
   )
 end
 

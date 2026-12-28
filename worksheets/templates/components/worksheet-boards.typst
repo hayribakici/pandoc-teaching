@@ -1,12 +1,9 @@
 // Maintained by hayribakici
 // See LICENSE in the project root for the full license text.
 
-#let default-accent = black
 #let muted = gray
 
 #let grid-color = rgb("#a4b9c9")
-#let fine-grid-color = rgb("#d1dce4")
-#let margin-color = rgb("#cf8282")
 #let grid-stroke = 0.4pt + grid-color
 
 #let writing-step = 8mm
@@ -49,7 +46,7 @@
 
 // Overlay a heavier 5 mm grid on a fine 1 mm grid.
 #let draw-millimeter(width, height) = {
-  draw-grid(width, height, step: 1mm, stroke: 0.25pt + fine-grid-color)
+  draw-grid(width, height, step: 1mm, stroke: 0.25pt + rgb("#d1dce4"))
   draw-grid(width, height)
 }
 
@@ -79,7 +76,7 @@
 // Add a left margin to the ruled board.
 #let draw-lines-with-margin(width, height) = {
   draw-lines(width, height)
-  vertical(width * 0.08, height, stroke: 0.6pt + margin-color)
+  vertical(width * 0.08, height, stroke: 0.6pt + rgb("#cf8282"))
 }
 
 // Center the coordinate axes and extend a 5 mm grid from the origin.
@@ -175,26 +172,20 @@
   staff: draw-staff,
 )
 
-// Validate the surface and draw the board at the available width.
+// Validate the surface and draw the board at the provided height.
 #let board(surface, height) = {
-  let board-height = if height == auto {
-    4cm
-  } else {
-    height
-  }
-
-  assert(board-height > 0pt, message: "Board height must be positive")
+  assert(height > 0pt, message: "Board height must be positive")
   assert(surface in board-surfaces, message: "Unknown board surface: " + surface)
 
   let draw = board-surfaces.at(surface)
 
   block(
     width: 100%,
-    height: board-height,
+    height: height,
     above: 2mm,
     breakable: false,
     clip: true,
     stroke: grid-stroke,
-    layout(size => draw(size.width, board-height)),
+    layout(size => draw(size.width, height)),
   )
 }

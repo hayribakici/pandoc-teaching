@@ -30,7 +30,7 @@
 - [X] Create a =templates/components/= folder for the remaining worksheet components
   - [X] Keep callout rendering isolated from the default worksheet glue
   - [X] Move board rendering into the components folder
-  - [X] Move answer-line rendering into the components folder
+  - [X] Keep answer-line rendering in the default Typst implementation
   - [ ] Move column rendering into the components folder
   - [X] Add fill-in-the-blank syntax and rendering
     - [X] Define the Markdown syntax for blanks
@@ -60,12 +60,12 @@
   - [X] Render and inspect tables in the functions example
 
 *** TODO Rewrite the README documentation
-  - [x] Explain the project purpose in teacher-facing, non-technical language
+  - [X] Explain the project purpose in teacher-facing, non-technical language
   - [ ] Give a short overview of the repository modules and their status
-  - [x] Show the smallest complete worksheet Markdown example
-  - [x] Document installation and the =pandoc-worksheets= command
+  - [X] Show the smallest complete worksheet Markdown example
+  - [X] Document installation and the =pandoc-worksheets= command
   - [ ] Document the required YAML fields and optional fields such as =style=, =lang= and =accent=
-  - [x] List the supported worksheet elements with short examples
+  - [X] List the supported worksheet elements with short examples
   - [ ] Introduce the built-in styles and their intended visual character
   - [ ] Add rendered PDF or screenshot examples for each style
   - [ ] Explain how to select a style and, when supported, how to create or override a custom style

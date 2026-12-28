@@ -4,7 +4,7 @@
 #import "styles/minimal.typst": style as minimal-style
 #import "styles/learning.typst": style as learning-style
 #import "components/callouts.typst": render-callout
-#import "components/answer-lines.typst": render-answer-lines
+#import "components/worksheet-boards.typst" as boards
 
 #let selected-style = state("selected-style", office-style)
 
@@ -102,16 +102,25 @@
   )
 }
 
-#let board(surface, height) = []
+#let board(surface, height: 4cm) = boards.board(surface, height)
 
 #let answer-lines(count, body: []) = context {
   let worksheet-style = selected-style.get()
+  let line-step = worksheet-style.text.body.leading * 2
+  let stroke = 0.4pt + worksheet-style.colors.rule
 
-  render-answer-lines(
-    worksheet-style,
-    count,
-    body: body,
-  )
+  block(width: 100%)[
+    #body
+    #for _ in range(count) {
+      block(
+        width: 100%,
+        height: line-step,
+        above: 0pt,
+        below: 0pt,
+        stroke: (bottom: stroke),
+      )
+    }
+  ]
 }
 
 #let blank(width: 3em) = context {
