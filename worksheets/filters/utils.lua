@@ -5,6 +5,10 @@ function M.typst(format, ...)
   return pandoc.RawBlock("typst", string.format(format, ...))
 end
 
+function M.typst_inline(format, ...)
+  return pandoc.RawInline("typst", string.format(format, ...))
+end
+
 function M.stringify(s)
   return pandoc.utils.stringify(s)
 end

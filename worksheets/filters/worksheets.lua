@@ -75,6 +75,23 @@ local function answer_lines(span)
   return utils.typst("#answer-lines(%s)", count)
 end
 
+local function blank(span)
+  local width = span.attributes.width
+
+  if width then
+    -- extract digits only for validation
+    local value = width:match("^%s*(%d*%.?%d+)")
+    assert(
+      value and tonumber(value) > 0,
+      "Expected a positive numeric blank width like 2cm"
+    )
+  end
+
+  -- Let Typst apply its default width when no width was provided.
+  local arg = width and ("width: " .. width) or ""
+  return utils.typst_inline("#blank(%s)", arg)
+end
+
 local function Div(div)
   return columns.Div(div)
     or boards.Div(div)
@@ -100,11 +117,18 @@ local function Para(para)
   return answer_lines(span)
 end
 
+local function Span(span)
+  if span.classes:includes("blank") then
+    return blank(span)
+  end
+end
+
 return {
   {
     Meta = Meta,
     Div = Div,
     BlockQuote = callouts.BlockQuote,
-    Para = Para
+    Para = Para,
+    Span = Span,
   }
 }

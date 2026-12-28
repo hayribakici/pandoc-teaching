@@ -92,8 +92,6 @@
   )
 }
 
-
-
 #let callout(kind, title: auto, body) = context {
   let worksheet-style = selected-style.get()
   render-callout(
@@ -113,6 +111,15 @@
     worksheet-style,
     count,
     body: body,
+  )
+}
+
+#let blank(width: 3em) = context {
+  let worksheet-style = selected-style.get()
+  box(
+    width: width,
+    height: 1em,
+    stroke: (bottom: 0.4pt + worksheet-style.colors.rule),
   )
 }
 

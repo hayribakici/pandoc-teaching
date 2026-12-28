@@ -32,10 +32,10 @@
   - [X] Move board rendering into the components folder
   - [X] Move answer-line rendering into the components folder
   - [ ] Move column rendering into the components folder
-  - [ ] Add a fill-in-the-blank component
-    - [ ] Define the Markdown syntax for blanks
-    - [ ] Translate blank spans in Lua
-    - [ ] Render blanks with Ditto or a small local Typst component
+  - [X] Add fill-in-the-blank syntax and rendering
+    - [X] Define the Markdown syntax for blanks
+    - [X] Translate blank spans in Lua
+    - [X] Render blanks directly in the default Typst implementation
 - [X] Keep responsibilities explicit: styles own visible appearance and spacing, the default Typst file owns component behavior, the template selects styles, and Lua translates Markdown
 - [X] Centralize worksheet spacing in named, style-local spacing tokens
 - [X] Keep worksheet metadata handling in the main filter/template path; no standalone =metadata.lua= is required
