@@ -94,6 +94,10 @@
 
 #let answer-lines(count, body: []) = body
 
-#let worksheet-columns(weights, ..cells) = []
+#let worksheet-columns(weights, ..cells) = grid(
+  columns: weights.map(weight => weight * 1fr),
+  gutter: 5mm,
+  ..cells.pos(),
+)
 
 #let centered-column(body) = body
