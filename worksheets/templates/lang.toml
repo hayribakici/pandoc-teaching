@@ -1,7 +1,6 @@
 [conf]
 default-lang = "en"
 
-# Values stay lowercase; Typst applies display capitalization.
 [lang.en]
 date = "date"
 exercise = "exercise"

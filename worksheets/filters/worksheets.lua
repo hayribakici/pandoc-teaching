@@ -92,6 +92,13 @@ local function blank(span)
   return utils.typst_inline("#blank(%s)", arg)
 end
 
+local function Header(header)
+  local exercise = header.classes:includes("ex") or header.classes:includes("exercise")
+  if not exercise then return end
+
+  return utils.typst("#exercise-heading([%s])", utils.stringify(header.content))
+end
+
 local function Div(div)
   return columns.Div(div)
     or boards.Div(div)
@@ -126,6 +133,7 @@ end
 return {
   {
     Meta = Meta,
+    Header = Header,
     Div = Div,
     BlockQuote = callouts.BlockQuote,
     Para = Para,

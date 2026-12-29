@@ -32,6 +32,9 @@ $endif$
 $if(lang)$
   lang: "$lang$",
 $endif$
+$if(debug)$
+  debug: true,
+$endif$
 )
 
 $body$

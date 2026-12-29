@@ -40,7 +40,8 @@
         size: 12pt,
         weight: 700,
         above: 12pt,
-        below: 4pt,
+        below: 6pt,
+        separator: [-],
         rule-size: 0.5pt,
       ),
       h1: (
@@ -129,10 +130,11 @@
     exercise: (
       label: "Exercise",
       separator: [],
+      gutter: 2mm,
       size: 12pt,
       weight: 700,
       above: 12pt,
-      below: 4pt,
+      below: 0pt,
       rule-size: 0.5pt,
     ),
     columns: (

@@ -68,6 +68,42 @@
     )
   ]
 }
+
+#let debug-layout(body) = {
+  show block: set block(stroke: 0.35pt + rgb("#e11d48"))
+  show grid: set grid(stroke: 0.35pt + rgb("#2563eb"))
+  show table: set table(stroke: 0.35pt + rgb("#16a34a"))
+  body
+}
+
+#let exercise-counter = counter("worksheet-exercise")
+
+#let exercise-heading(body) = context {
+  let style = selected-style.get()
+  let exercise = style.worksheet.exercise
+
+  block(
+    width: 100%,
+    above: exercise.above,
+    below: exercise.below,
+    sticky: true,
+    inset: (bottom: exercise.rule-size),
+    stroke: (bottom: exercise.rule-size + style.colors.rule),
+  )[
+    #exercise-counter.step()
+    #grid(
+      columns: (auto, auto, 1fr),
+      gutter: exercise.gutter,
+      align: (left + horizon, center + horizon, left + horizon),
+      [#text(size: exercise.size, weight: exercise.weight)[
+        #localized("exercise") #context exercise-counter.display("1")
+      ]],
+      exercise.separator,
+      [#text(size: exercise.size, weight: exercise.weight)[#body]],
+    )
+  ]
+}
+
 #let initI18n(lang) = {
   set-database(toml("lang.toml"))
   set text(lang: lang)
@@ -80,6 +116,7 @@
   lang: "en",
   style: office-style,
   accent: "",
+  debug: false,
   doc,
 ) = {
   selected-style.update(_ => style)
@@ -155,7 +192,12 @@
         it
       }
     }
-    doc
+
+    if debug {
+      debug-layout(doc)
+    } else {
+      doc
+    }
   }
 }
 
