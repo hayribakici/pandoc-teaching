@@ -1,4 +1,4 @@
-#import "/worksheets/templates/default.typst": *
+#import "/Users/hbi/Workspace/pandoc-teaching/worksheets/templates/default.typst": *
 #let styles = (
   office: office-style,
   modern: modern-style,
@@ -23,7 +23,6 @@
   title: [Typography Specimen],
   worksheet-number: [99],
   lang: "en",
-  debug: true,
 )
 
 #exercise-heading([Typography Specimen])

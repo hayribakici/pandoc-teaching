@@ -3,7 +3,6 @@ title: Typography Specimen
 worksheet: 99
 lang: en
 style: office
-debug: true
 ---
 
 # Typography Specimen {.ex}

@@ -3,7 +3,6 @@ title: Lineare Funktionen
 worksheet: 4
 lang: de
 style: office
-debug: true
 ---
 
 # Vom Graphen zur Gleichung {.ex}
@@ -43,7 +42,7 @@ $x$ → **mit $-1$ multiplizieren** → **$2$ addieren** → $g(x)$
 
 :::: {.columns-50}
 ::: {.column}
-> [!note]
+> [!note] Notiz
 > Ein Kästchen entspricht auf beiden Achsen einer Einheit.
 
 []{lines=3}

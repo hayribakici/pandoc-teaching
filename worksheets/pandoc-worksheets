@@ -7,21 +7,36 @@ set -euo pipefail
 usage() {
     cat >&2 <<'EOF'
 Usage:
-  pandoc-worksheets INPUT.md [OUTPUT.pdf]
-  pandoc-worksheets --typst INPUT.md [OUTPUT.typ]
+  pandoc-worksheets [--debug] INPUT.md [OUTPUT.pdf]
+  pandoc-worksheets [--debug] --typst INPUT.md [OUTPUT.typ]
 EOF
 }
 
-if [[ ${1:-} == '-h' || ${1:-} == '--help' ]]; then
-    usage
-    exit 0
-fi
-
 output_format='pdf'
-if [[ ${1:-} == '--typst' ]]; then
-    output_format='typ'
-    shift
-fi
+debug='false'
+while [[ $# -gt 0 ]]; do
+    case "$1" in
+        -h|--help)
+            usage
+            exit 0
+            ;;
+        --typst)
+            output_format='typ'
+            shift
+            ;;
+        --debug)
+            debug='true'
+            shift
+            ;;
+        --)
+            shift
+            break
+            ;;
+        *)
+            break
+            ;;
+    esac
+done
 
 if [[ $# -lt 1 || $# -gt 2 ]]; then
     usage
@@ -53,6 +68,10 @@ options=(
     --resource-path="$worksheet_dir:."
     --variable="default-template:$template"
 )
+
+if [[ "$debug" == 'true' ]]; then
+    options+=(--metadata=debug:true)
+fi
 
 if [[ "$output_format" == 'typ' ]]; then
     options+=(--to=typst)
