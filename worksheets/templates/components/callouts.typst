@@ -95,11 +95,16 @@
             size: settings.title-size,
             fill: callout-ink,
           )[#title]
-          #v(0.2em)
-          #text(
+          #v(0.1em)
+          #set text(
             size: settings.body-size,
             fill: callout-ink,
-          )[#body]
+          )
+          #set par(
+            leading: 0.15em,
+            spacing: 0pt,
+          )
+          #body
         ],
       )
     },

@@ -197,7 +197,7 @@
         it,
       )
     }
-    
+
     // apply styles to tables
     set table(
       fill: (x, y) => {

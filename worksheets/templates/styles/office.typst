@@ -40,7 +40,7 @@
       weight: 400,
       leading: 1.15em,
       paragraph-before: 8pt,
-      paragraph-after: 8pt,
+      paragraph-after: 12pt,
       align: left,
     ),
     headings: (
@@ -139,11 +139,11 @@
     exercise: (
       label: "Exercise",
       separator: [],
-      gutter: 2mm,
+      gutter: 3mm,
       size: 12pt,
       weight: 700,
       above: 12pt,
-      below: 0pt,
+      below: 2pt,
       rule-size: 0.5pt,
     ),
     columns: (

@@ -10,7 +10,7 @@ debug: true
 
 :::: {.columns-50}
 ::: {.column}
-![Steigungsdreieck](../../slides/examples/images/slope.png){width=84%}
+![](../../slides/examples/images/slope.png){width=84%}
 :::
 
 ::: {.column}
