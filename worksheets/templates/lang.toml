@@ -1,0 +1,213 @@
+[conf]
+default-lang = "en"
+
+# Values stay lowercase; Typst applies display capitalization.
+[lang.en]
+date = "date"
+exercise = "exercise"
+page = "page"
+worksheet = "worksheet"
+worksheet_abbr = "ws"
+
+[lang.de]
+date = "datum"
+exercise = "aufgabe"
+page = "seite"
+worksheet = "arbeitsblatt"
+worksheet_abbr = "ab"
+
+[lang.fr]
+date = "date"
+exercise = "exercice"
+page = "page"
+worksheet = "fiche de travail"
+worksheet_abbr = "ft"
+
+[lang.es]
+date = "fecha"
+exercise = "ejercicio"
+page = "página"
+worksheet = "hoja de trabajo"
+worksheet_abbr = "ht"
+
+[lang.it]
+date = "data"
+exercise = "esercizio"
+page = "pagina"
+worksheet = "scheda di lavoro"
+worksheet_abbr = "sl"
+
+[lang.pt]
+date = "data"
+exercise = "exercício"
+page = "página"
+worksheet = "folha de trabalho"
+worksheet_abbr = "ft"
+
+[lang.nl]
+date = "datum"
+exercise = "oefening"
+page = "pagina"
+worksheet = "werkblad"
+worksheet_abbr = "wb"
+
+[lang.pl]
+date = "data"
+exercise = "zadanie"
+page = "strona"
+worksheet = "karta pracy"
+worksheet_abbr = "kp"
+
+[lang.sv]
+date = "datum"
+exercise = "övning"
+page = "sida"
+worksheet = "arbetsblad"
+worksheet_abbr = "ab"
+
+[lang.da]
+date = "dato"
+exercise = "øvelse"
+page = "side"
+worksheet = "arbejdsark"
+worksheet_abbr = "aa"
+
+[lang.no]
+date = "dato"
+exercise = "oppgave"
+page = "side"
+worksheet = "arbeidsark"
+worksheet_abbr = "aa"
+
+[lang.fi]
+date = "päivämäärä"
+exercise = "tehtävä"
+page = "sivu"
+worksheet = "työmoniste"
+worksheet_abbr = "tm"
+
+[lang.cs]
+date = "datum"
+exercise = "úloha"
+page = "strana"
+worksheet = "pracovní list"
+worksheet_abbr = "pl"
+
+[lang.sk]
+date = "dátum"
+exercise = "úloha"
+page = "strana"
+worksheet = "pracovný list"
+worksheet_abbr = "pl"
+
+[lang.hu]
+date = "dátum"
+exercise = "feladat"
+page = "oldal"
+worksheet = "feladatlap"
+worksheet_abbr = "fl"
+
+[lang.ro]
+date = "dată"
+exercise = "exercițiu"
+page = "pagină"
+worksheet = "fișă de lucru"
+worksheet_abbr = "fl"
+
+[lang.bg]
+date = "дата"
+exercise = "упражнение"
+page = "страница"
+worksheet = "работен лист"
+worksheet_abbr = "рл"
+
+[lang.el]
+date = "ημερομηνία"
+exercise = "άσκηση"
+page = "σελίδα"
+worksheet = "φύλλο εργασίας"
+worksheet_abbr = "φε"
+
+[lang.uk]
+date = "дата"
+exercise = "вправа"
+page = "сторінка"
+worksheet = "робочий аркуш"
+worksheet_abbr = "ра"
+
+[lang.ru]
+date = "дата"
+exercise = "упражнение"
+page = "страница"
+worksheet = "рабочий лист"
+worksheet_abbr = "рл"
+
+[lang.tr]
+date = "tarih"
+exercise = "alıştırma"
+page = "sayfa"
+worksheet = "çalışma kağıdı"
+worksheet_abbr = "çk"
+
+[lang.ar]
+date = "التاريخ"
+exercise = "تمرين"
+page = "صفحة"
+worksheet = "ورقة عمل"
+worksheet_abbr = "وع"
+
+[lang.he]
+date = "תאריך"
+exercise = "תרגיל"
+page = "עמוד"
+worksheet = "דף עבודה"
+worksheet_abbr = "דע"
+
+[lang.hi]
+date = "तारीख"
+exercise = "अभ्यास"
+page = "पृष्ठ"
+worksheet = "कार्यपत्रक"
+worksheet_abbr = "का"
+
+[lang.ja]
+date = "日付"
+exercise = "演習"
+page = "ページ"
+worksheet = "ワークシート"
+worksheet_abbr = "ws"
+
+[lang.ko]
+date = "날짜"
+exercise = "연습문제"
+page = "페이지"
+worksheet = "학습지"
+worksheet_abbr = "학"
+
+[lang.zh]
+date = "日期"
+exercise = "练习"
+page = "页"
+worksheet = "练习单"
+worksheet_abbr = "ws"
+
+[lang.id]
+date = "tanggal"
+exercise = "latihan"
+page = "halaman"
+worksheet = "lembar kerja"
+worksheet_abbr = "lk"
+
+[lang.ms]
+date = "tarikh"
+exercise = "latihan"
+page = "halaman"
+worksheet = "lembar kerja"
+worksheet_abbr = "lk"
+
+[lang.vi]
+date = "ngày"
+exercise = "bài tập"
+page = "trang"
+worksheet = "phiếu bài tập"
+worksheet_abbr = "pbt"

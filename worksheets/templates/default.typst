@@ -5,8 +5,17 @@
 #import "styles/learning.typst": style as learning-style
 #import "components/callouts.typst": render-callout
 #import "components/worksheet-boards.typst" as boards
+#import "@preview/linguify:0.5.0": *
 
 #let selected-style = state("selected-style", office-style)
+
+#let capitalize(value) = upper(value.first()) + value.slice(1)
+#let localized(key) = context {
+  capitalize(linguify-raw(key))
+}
+#let localized-abbr(key) = context {
+  upper(linguify-raw(key))
+}
 
 #let blank(width: 3em) = context {
   let worksheet-style = selected-style.get()
@@ -31,9 +40,9 @@
     #grid(
       columns: (1fr, 1fr, 1fr),
       align: (left, center, right),
-      [#worksheet-number],
+      [#localized-abbr("worksheet_abbr") #worksheet-number],
       [#text(size: style.text.header.title-size)[#title]],
-      [Date: #blank(width: 24mm)],
+      [#localized("date"): #blank(width: 24mm)],
     )
   ]
 }
@@ -59,6 +68,10 @@
     )
   ]
 }
+#let initI18n(lang) = {
+  set-database(toml("lang.toml"))
+  set text(lang: lang)
+}
 
 #let worksheet(
   title: [],
@@ -70,7 +83,7 @@
   doc,
 ) = {
   selected-style.update(_ => style)
-
+  initI18n(lang)
   set document(title: title)
 
   set text(
@@ -181,7 +194,7 @@
   let worksheet-style = selected-style.get()
   grid(
     columns: weights.map(weight => weight * 1fr),
-    gutter: worksheet-style.columns.gutter,
+    gutter: worksheet-style.worksheet.columns.gutter,
     ..cells.pos(),
   )
 }
