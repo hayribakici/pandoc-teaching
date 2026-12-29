@@ -8,6 +8,58 @@
 
 #let selected-style = state("selected-style", office-style)
 
+#let blank(width: 3em) = context {
+  let worksheet-style = selected-style.get()
+  box(
+    width: width,
+    height: 1em,
+    stroke: (bottom: 0.4pt + worksheet-style.colors.rule),
+  )
+}
+
+#let worksheet-header(style, worksheet-number, title) = context {
+  set text(
+    size: style.text.header.label-size,
+    fill: style.colors.muted,
+  )
+
+  block(
+    width: 100%,
+    inset: (bottom: 2mm),
+    stroke: (bottom: style.text.header.rule-size + style.colors.rule),
+  )[
+    #grid(
+      columns: (1fr, 1fr, 1fr),
+      align: (left, center, right),
+      [#worksheet-number],
+      [#text(size: style.text.header.title-size)[#title]],
+      [Date: #blank(width: 24mm)],
+    )
+  ]
+}
+
+#let worksheet-footer(style, title) = context {
+  set text(
+    size: style.text.footer.size,
+    fill: style.colors.muted,
+  )
+
+  let total-pages = counter(page).final().first()
+
+  block(
+    width: 100%,
+    inset: (top: 2mm),
+    stroke: (top: style.text.footer.rule-size + style.colors.rule),
+  )[
+    #grid(
+      columns: (1fr, 1fr),
+      align: (left, right),
+      [#text(size: style.text.footer.size)[#title]],
+      [#if total-pages > 1 [#counter(page).display() / #str(total-pages)]],
+    )
+  ]
+}
+
 #let worksheet(
   title: [],
   worksheet-number: [],
@@ -32,6 +84,14 @@
   set par(
     leading: style.text.body.leading,
     spacing: style.text.body.paragraph-after,
+  )
+
+  set page(
+    paper: style.page.paper,
+    margin: style.page.margin,
+    flipped: style.page.orientation == "landscape",
+    header: worksheet-header(style, worksheet-number, title),
+    footer: worksheet-footer(style, title),
   )
 
   {
@@ -84,12 +144,6 @@
     }
     doc
   }
-
-  set page(
-    paper: style.page.paper,
-    margin: style.page.margin,
-    flipped: style.page.orientation == "landscape",
-  )
 }
 
 #let callout(kind, title: auto, body) = context {
@@ -123,19 +177,13 @@
   ]
 }
 
-#let blank(width: 3em) = context {
+#let worksheet-columns(weights, ..cells) = context {
   let worksheet-style = selected-style.get()
-  box(
-    width: width,
-    height: 1em,
-    stroke: (bottom: 0.4pt + worksheet-style.colors.rule),
+  grid(
+    columns: weights.map(weight => weight * 1fr),
+    gutter: worksheet-style.columns.gutter,
+    ..cells.pos(),
   )
 }
-
-#let worksheet-columns(weights, ..cells) = grid(
-  columns: weights.map(weight => weight * 1fr),
-  gutter: 5mm,
-  ..cells.pos(),
-)
 
 #let centered-column(body) = body
