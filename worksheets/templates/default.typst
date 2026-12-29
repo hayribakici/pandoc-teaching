@@ -70,9 +70,6 @@
 }
 
 #let debug-layout(body) = {
-  show block: set block(stroke: 0.35pt + rgb("#e11d48"))
-  show grid: set grid(stroke: 0.35pt + rgb("#2563eb"))
-  show table: set table(stroke: 0.35pt + rgb("#16a34a"))
   body
 }
 
@@ -82,39 +79,35 @@
 // this grid is a shared alignment reference, not a page-by-page design API.
 #let debug-page-grid(style) = {
   let grid-style = style.grid
-  let grid-width = (
-    grid-style.columns * grid-style.cell-width
-    + (grid-style.columns - 1) * grid-style.column-gutter
-  )
-  let grid-height = (
-    grid-style.rows * grid-style.cell-height
-    + (grid-style.rows - 1) * grid-style.row-gutter
-  )
-
-  place(
-    top + left,
-    dx: (210mm - grid-width) / 2,
-    dy: (297mm - grid-height) / 2,
-    grid(
-      columns: range(grid-style.columns).map(_ => grid-style.cell-width),
-      rows: range(grid-style.rows).map(_ => grid-style.cell-height),
-      column-gutter: grid-style.column-gutter,
-      row-gutter: grid-style.row-gutter,
-      stroke: grid-style.stroke,
-      inset: 0pt,
-      ..range(grid-style.columns * grid-style.rows).map(_ => []),
+  pad(
+    top: style.page.margin.top,
+    bottom: style.page.margin.bottom,
+    left: style.page.margin.left,
+    right: style.page.margin.right,
+    block(
+      width: 100%,
+      height: 100%,
+      grid(
+        columns: range(grid-style.columns).map(_ => 1fr),
+        rows: range(grid-style.rows).map(_ => 1fr),
+        column-gutter: grid-style.column-gutter,
+        row-gutter: grid-style.row-gutter,
+        stroke: grid-style.stroke,
+        inset: 0pt,
+        ..range(grid-style.columns * grid-style.rows).map(_ => []),
+      ),
     ),
   )
 }
 
 #let exercise-heading(body) = context {
   let style = selected-style.get()
-  let exercise = style.worksheet.exercise
+  let exercise = style.text.headings.exercise
 
   block(
     width: 100%,
     above: exercise.above,
-    below: exercise.below,
+    below: style.text.body.paragraph-after,
     sticky: true,
     inset: (bottom: exercise.rule-size),
     stroke: (bottom: exercise.rule-size + style.colors.rule),
@@ -165,6 +158,9 @@
     spacing: style.text.body.paragraph-after,
   )
 
+  set enum(spacing: style.blocks.lists.item-spacing)
+  set list(spacing: style.blocks.lists.item-spacing)
+
   set page(
     paper: style.page.paper,
     margin: style.page.margin,
@@ -206,10 +202,10 @@
           style.colors.surface
         } else {
           if y == 0 {
-            style.colors.accent.lighten(20%)
+            style.colors.accent
           } else {
             if calc.even(y) {
-              style.colors.accent.lighten(80%)
+              style.colors.accent.transparentize(80%)
             }
           }
         }
@@ -241,14 +237,24 @@
   )
 }
 
-#let board(surface, height: 4cm) = boards.board(surface, height)
+#let board(surface, height: 4cm) = context {
+  let worksheet-style = selected-style.get()
+  block(
+    above: worksheet-style.text.body.paragraph-after,
+    boards.board(surface, height),
+  )
+}
 
 #let answer-lines(count, body: []) = context {
   let worksheet-style = selected-style.get()
   let line-step = worksheet-style.text.body.leading * 2
   let stroke = 0.4pt + worksheet-style.colors.rule
 
-  block(width: 100%)[
+  block(
+    width: 100%,
+    above: 0pt,
+    below: 0pt,
+  )[
     #body
     #for _ in range(count) {
       block(
@@ -264,10 +270,14 @@
 
 #let worksheet-columns(weights, ..cells) = context {
   let worksheet-style = selected-style.get()
-  grid(
-    columns: weights.map(weight => weight * 1fr),
-    gutter: worksheet-style.worksheet.columns.gutter,
-    ..cells.pos(),
+  block(
+    width: 100%,
+    breakable: false,
+    grid(
+      columns: weights.map(weight => weight * 1fr),
+      gutter: worksheet-style.grid.column-gutter,
+      ..cells.pos(),
+    ),
   )
 }
 

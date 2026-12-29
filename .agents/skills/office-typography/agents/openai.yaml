@@ -1,0 +1,3 @@
+interface:
+  display_name: "Office Typography"
+  short_description: "Apply Office typography to Typst worksheets"
