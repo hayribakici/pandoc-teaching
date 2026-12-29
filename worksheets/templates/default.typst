@@ -78,6 +78,35 @@
 
 #let exercise-counter = counter("worksheet-exercise")
 
+// The worksheet's metric master grid. Components use the available width;
+// this grid is a shared alignment reference, not a page-by-page design API.
+#let debug-page-grid(style) = {
+  let grid-style = style.grid
+  let grid-width = (
+    grid-style.columns * grid-style.cell-width
+    + (grid-style.columns - 1) * grid-style.column-gutter
+  )
+  let grid-height = (
+    grid-style.rows * grid-style.cell-height
+    + (grid-style.rows - 1) * grid-style.row-gutter
+  )
+
+  place(
+    top + left,
+    dx: (210mm - grid-width) / 2,
+    dy: (297mm - grid-height) / 2,
+    grid(
+      columns: range(grid-style.columns).map(_ => grid-style.cell-width),
+      rows: range(grid-style.rows).map(_ => grid-style.cell-height),
+      column-gutter: grid-style.column-gutter,
+      row-gutter: grid-style.row-gutter,
+      stroke: grid-style.stroke,
+      inset: 0pt,
+      ..range(grid-style.columns * grid-style.rows).map(_ => []),
+    ),
+  )
+}
+
 #let exercise-heading(body) = context {
   let style = selected-style.get()
   let exercise = style.worksheet.exercise
@@ -140,6 +169,7 @@
     paper: style.page.paper,
     margin: style.page.margin,
     flipped: style.page.orientation == "landscape",
+    background: if debug { debug-page-grid(style) } else { none },
     header: worksheet-header(style, worksheet-number, title),
     footer: worksheet-footer(style, title),
   )

@@ -3,9 +3,10 @@ title: Lineare Funktionen
 worksheet: 4
 lang: de
 style: office
+debug: true
 ---
 
-# Vom Graphen zur Gleichung
+# Vom Graphen zur Gleichung {.ex}
 
 :::: {.columns-50}
 ::: {.column}

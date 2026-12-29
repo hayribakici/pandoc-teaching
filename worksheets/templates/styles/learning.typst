@@ -24,6 +24,15 @@
 
 #let style = (
   name: "learning",
+  grid: (
+    columns: 2,
+    rows: 4,
+    cell-width: 19 * 4.512mm,
+    cell-height: 12 * 4.512mm + 9pt,
+    column-gutter: 12pt,
+    row-gutter: 15pt,
+    stroke: 0.35pt + rgb("#8fb3d9"),
+  ),
   spacing: spacing,
   colors: (
     ink: rgb("#263640"),

@@ -2,7 +2,7 @@
 title: Lokale Änderung
 worksheet: 6
 lang: de
-style: minimal
+style: office
 ---
 
 # Herr Müller · Teil II
