@@ -93,7 +93,7 @@ local function blank(span)
 end
 
 local function Header(header)
-  local exercise = header.classes:includes("ex") or header.classes:includes("exercise")
+  local exercise = header.classes:includes("ex") or header.classes:includes("exercise") 
   if not exercise then return end
 
   return utils.typst("#exercise-heading([%s])", utils.stringify(header.content))
