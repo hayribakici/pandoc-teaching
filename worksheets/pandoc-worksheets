@@ -1,84 +1,100 @@
-#!/usr/bin/env bash
-# Maintained by hayribakici
-# See LICENSE in the project root for the full license text.
+#!/usr/bin/env python3
+"""Create a Typst worksheet from a Markdown file."""
 
-set -euo pipefail
+from __future__ import annotations
 
-usage() {
-    cat >&2 <<'EOF'
-Usage:
-  pandoc-worksheets [--debug] INPUT.md [OUTPUT.pdf]
-  pandoc-worksheets [--debug] --typst INPUT.md [OUTPUT.typ]
-EOF
-}
+import argparse
+import os
+import shutil
+import subprocess
+from pathlib import Path
 
-output_format='pdf'
-debug='false'
-while [[ $# -gt 0 ]]; do
-    case "$1" in
-        -h|--help)
-            usage
-            exit 0
-            ;;
-        --typst)
-            output_format='typ'
-            shift
-            ;;
-        --debug)
-            debug='true'
-            shift
-            ;;
-        --)
-            shift
-            break
-            ;;
-        *)
-            break
-            ;;
-    esac
-done
 
-if [[ $# -lt 1 || $# -gt 2 ]]; then
-    usage
-    exit 1
-fi
+def parser() -> argparse.ArgumentParser:
+    result = argparse.ArgumentParser(
+        prog="pandoc-worksheets",
+        description="Create a Typst worksheet from Markdown.",
+    )
+    result.add_argument(
+        "--debug",
+        action="store_true",
+        help="show the worksheet layout grid",
+    )
+    result.add_argument(
+        "--typst",
+        action="store_true",
+        help="write Typst instead of PDF",
+    )
+    result.add_argument("input", type=Path, help="input Markdown file")
+    result.add_argument("output", nargs="?", type=Path, help="output file")
+    return result
 
-input="$1"
-filename="${input##*/}"
-output="${2:-${input%"$filename"}${filename%.*}.${output_format}}"
-worksheet_dir="$(cd -- "$(dirname -- "$input")" && pwd)"
 
-# A local worksheets.yaml would otherwise shadow the installed defaults.
-data_dir="$(pandoc --version | sed -n 's/^User data directory: //p')"
-if [[ -z "$data_dir" || ! -f "$data_dir/defaults/worksheets.yaml" ]]; then
-    echo 'Could not find the installed worksheet defaults. Run ./worksheets/install.sh.' >&2
-    exit 1
-fi
+def pandoc_data_dir() -> Path:
+    if shutil.which("pandoc") is None:
+        raise SystemExit("Pandoc is required but was not found on PATH.")
 
-template="$data_dir/templates/default.typst"
-for candidate in "$worksheet_dir" "$(dirname -- "$worksheet_dir")" "$(dirname -- "$(dirname -- "$worksheet_dir")")"; do
-    if [[ -f "$candidate/templates/default.typst" ]]; then
-        template="$candidate/templates/default.typst"
-        break
-    fi
-done
+    result = subprocess.run(
+        ["pandoc", "--version"],
+        check=True,
+        capture_output=True,
+        text=True,
+    )
+    for line in result.stdout.splitlines():
+        if line.startswith("User data directory:"):
+            return Path(line.split(":", 1)[1].strip())
 
-options=(
-    -d "$data_dir/defaults/worksheets.yaml"
-    --resource-path="$worksheet_dir:."
-    --variable="default-template:$template"
-)
+    raise SystemExit("Could not determine Pandoc's user data directory.")
 
-if [[ "$debug" == 'true' ]]; then
-    options+=(--metadata=debug:true)
-fi
 
-if [[ "$output_format" == 'typ' ]]; then
-    options+=(--to=typst)
-else
-    options+=(--pdf-engine-opt="--root=/")
-fi
+def local_template(input_dir: Path, installed: Path) -> Path:
+    # Prefer the repository template so style edits work without reinstalling.
+    for root in (input_dir, input_dir.parent, input_dir.parent.parent):
+        candidate = root / "templates" / "default.typst"
+        if candidate.is_file():
+            return candidate
+    return installed
 
-pandoc "${options[@]}" --output="$output" -- "$input"
 
-printf 'Created: %s\n' "$output"
+def main() -> int:
+    args = parser().parse_args()
+    input_file = args.input
+    output_suffix = ".typ" if args.typst else ".pdf"
+    output_file = args.output or input_file.with_suffix(output_suffix)
+    input_dir = input_file.parent.resolve()
+
+    data_dir = pandoc_data_dir()
+    defaults = data_dir / "defaults" / "worksheets.yaml"
+    if not defaults.is_file():
+        raise SystemExit(
+            "Could not find the installed worksheet defaults. "
+            "Run ./worksheets/install.sh."
+        )
+
+    command = [
+        "pandoc",
+        "-d",
+        str(defaults),
+        f"--resource-path={input_dir}{os.pathsep}.",
+        f"--variable=default-template:{local_template(input_dir, data_dir / 'templates' / 'default.typst')}",
+    ]
+
+    if args.debug:
+        command.append("--metadata=debug:true")
+
+    if args.typst:
+        command.append("--to=typst")
+    else:
+        command.append("--pdf-engine-opt=--root=/")
+
+    command.extend(["--output", str(output_file), "--", str(input_file)])
+    subprocess.run(command, check=True)
+    print(f"Created: {output_file}")
+    return 0
+
+
+if __name__ == "__main__":
+    try:
+        raise SystemExit(main())
+    except subprocess.CalledProcessError as error:
+        raise SystemExit(error.returncode) from error
