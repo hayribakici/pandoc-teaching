@@ -37,21 +37,44 @@ lang: en
 :::
 
 ::: {.column}
-**Read** the slope and the y-intercept.
-**Complete** the value table.
+**Read** the slope and the y-intercept. **Complete** the value table.
 
 | $x$ | $-1$ | $0$ | $1$ | $2$ |
 |:----|:----:|:---:|:---:|:---:|
 | $f(x)$ |   | $1$ |     |     |
 
 > [!hint] Hint
-> Starting at $(0|1)$, move one unit to the right.
+> Starting at the point $(0|1)$, move one 
+> unit to the right. How far do you move up?
 :::
 ::::
 
 > [!rule] Rule
-> In $f(x) = mx + b$, $m$ is the **slope** and
-> $b$ is the **y-intercept**.
+> In $f(x) = mx + b$, $m$ is the **slope** and $b$ is the **y-intercept**.
+
+A linear function describes a straight line. 
+The value $m$ tells you how steeply the line 
+rises or falls when you move one unit to the 
+right along the $x$-axis. The value $b$ shows 
+where the line crosses the $y$-axis. Describe 
+in complete sentences how you identify both 
+values in a graph.
+
+1. Read the y-intercept $b$.
+2. Choose a suitable slope triangle.
+3. Transfer the values to the function equation.
+
+## From the Rule to the Graph
+
+**Compare** the rule with the graph. **Explain** whether they match.
+
+A rule can be represented in several ways.
+You can complete a value table, plot points 
+in a coordinate system, and then connect the 
+points with a straight line. Follow the steps 
+in the correct order and label the units on the axes.
+
+$x$ → **multiply by $-1$** → **add $2$** → $g(x)$
 ```
 
 </pre>
@@ -103,10 +126,13 @@ and does not need to be written into the Markdown YAML.
 ## Available components
 
 These are the visual building blocks a teacher can place in a worksheet:
+Use answer lines for longer handwritten work and blank fields for short entries
+such as a name, date, or missing value.
 
 | Component | Markdown | What it looks like |
 |-----------|----------|-------------------|
-| Answer lines<br><small>space for handwritten work</small> | `[]{lines=4}` | <img src="screenshots/answer-lines.png" alt="Three answer lines below two exercises" width="420"> |
+| Answer lines<br><small>space for handwritten work</small> | `[]{lines=4}` | <img src="screenshots/answer-lines.png" alt="Answer lines with different writing spaces" width="420"> |
+| Blank fields<br><small>short inline responses such as a name or date</small> | `[Date]{.blank width=25mm}` | <img src="screenshots/blank.png" alt="Inline blank fields for a name, date, and value" width="300"> |
 | Columns<br><small>place tasks side by side</small> | `.columns-50` with `.column` blocks | <img src="screenshots/columns-50.png" alt="Two equal worksheet columns with answer lines" width="420"> |
 | Boards<br><small>ready-made writing and drawing surfaces</small> | `[]{.board .grid}` | <img src="../slides/examples/boards.png" alt="Grid, blank, lined, dotted, millimeter, coordinate, isometric, polar, and staff boards" width="560"> |
 | Callouts<br><small>highlight hints, rules, notes, or definitions</small> | `> [!hint] Hint` | <img src="screenshots/callouts.png" alt="Example hint, definition, note, and custom callout boxes" width="420"> |
@@ -154,7 +180,6 @@ YAML values for that render.
 - Exercise heading: `# Title {.ex}` (also `.exercise`)
 - Columns: `.columns-20`, `.columns-40`, `.columns-50`, `.columns-60`,
   `.columns-80`, or `.columns-3`, containing `.column` blocks
-- Centered columns: add `.center` to the column layout or a column
 - Response lines: `[]{lines=4}` or `[]{lines=4 label="Work"}`
 - Inline response field: `[Date]{.blank width=2cm}`
 - Boards: `[]{.board .grid height=4cm}`
