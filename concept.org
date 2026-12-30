@@ -30,19 +30,21 @@
 - [X] Create a =templates/components/= folder for the remaining worksheet components
   - [X] Keep callout rendering isolated from the default worksheet glue
   - [X] Move board rendering into the components folder
-  - [X] Keep answer-line rendering in the default Typst implementation
+  - [X] Move handwritten response rendering into =response-space.typst=
   - [ ] Move column rendering into the components folder
+  - [X] Move debug-grid rendering into the components folder
   - [X] Add fill-in-the-blank syntax and rendering
     - [X] Define the Markdown syntax for blanks
     - [X] Translate blank spans in Lua
-    - [X] Render blanks directly in the default Typst implementation
-- [X] Keep responsibilities explicit: styles own visible appearance and spacing, the default Typst file owns component behavior, the template selects styles, and Lua translates Markdown
+    - [X] Render blanks through the response-space component
+- [X] Keep responsibilities explicit: styles own visible appearance and spacing, component modules own reusable rendering, the default Typst file owns worksheet glue, the template selects styles, and Lua translates Markdown
 - [X] Centralize worksheet spacing in named, style-local spacing tokens
 - [X] Keep worksheet metadata handling in the main filter/template path; no standalone =metadata.lua= is required
 - [X] Apply one shared heading rule for levels one through five
 - [X] Keep heading font, size, weight, style and spacing in the selected style
 - [-] Define distinct visual languages for the built-in worksheet styles
   - [X] Finish =minimal= as the regular LaTeX-like baseline
+  - [X] Complete =modern= Phase 1–3: microtypography, grid/rhythm and visual refinement
   - [ ] Refine each built-in style against the same example worksheet
     - [ ] Write a one-sentence design brief for =minimal=, =office=, =modern=, =playful= and =learning=
     - [ ] Compare typography: font family, size, weight, tracking and hierarchy
