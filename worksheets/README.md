@@ -85,7 +85,6 @@ $x$ → **multiply by $-1$** → **add $2$** → $g(x)$
       </td>
       <td>
         <strong>Minimal</strong><br>
-        <small>Implemented · serif, restrained, black and white</small><br>
         <img src="screenshots/functions-minimal.png" alt="First page of Linear Functions in Minimal style" width="280">
       </td>
     </tr>
