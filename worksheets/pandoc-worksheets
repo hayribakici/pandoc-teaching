@@ -30,6 +30,11 @@ def parser() -> argparse.ArgumentParser:
         choices=["office", "minimal", "learning", "modern", "playful"],
         help="override the style from the Markdown YAML",
     )
+    result.add_argument(
+        "-a", "--accent",
+        metavar="ACCENT",
+        help="set a named or hexadecimal accent color for your document",
+    )
 
     result.add_argument("input", type=Path, help="input Markdown file")
     result.add_argument("output", nargs="?", type=Path, help="output file")
@@ -87,6 +92,9 @@ def main() -> int:
 
     if args.style:
         command.append(f"--variable=style:{args.style}")
+
+    if args.accent:
+        command.append(f"--variable=accent:{args.accent}")
 
     if args.debug:
         command.append("--metadata=debug:true")

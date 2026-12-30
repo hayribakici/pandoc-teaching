@@ -2,30 +2,15 @@ $if(worksheet-template)$
 #import "$worksheet-template$": *
 $else$
 #import "$default-template$": *
-#let styles = (
-  office: office-style,
-  modern: modern-style,
-  playful: playful-style,
-  minimal: minimal-style,
-  learning: learning-style,
-)
-
-#let resolve-style(name) = {
-  let selected = if name == "" { "office" } else { name }
-
-  assert(
-    selected in styles.keys(),
-    message: "Expected style: " + repr(styles.keys()),
-  )
-
-  styles.at(selected)
-}
 $endif$
 
 #show: worksheet.with(
 $if(worksheet-template)$
 $else$
-  style: resolve-style("$style$"),
+  style-name: "$style$",
+$if(accent)$
+  accent: "$accent$",
+$endif$
 $endif$
   title: [$title$],
   worksheet-number: [$worksheet$],

@@ -1,4 +1,4 @@
-#let style = (
+#let style(accent: black) = (
   name: "minimal",
   grid: (
     columns: 2,
@@ -10,7 +10,7 @@
   colors: (
     text: black,
     muted: luma(90),
-    accent: black,
+    accent: accent,
     rule: luma(120),
     surface: white,
   ),

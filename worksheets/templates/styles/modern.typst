@@ -1,6 +1,6 @@
 #let unit = 4pt
 
-#let style = (
+#let style(accent: luma(28)) = (
   name: "modern",
   meta: (
     source: "Modern worksheet",
@@ -17,7 +17,7 @@
   colors: (
     text: luma(18),
     muted: luma(90),
-    accent: luma(28),
+    accent: accent,
     rule: luma(130),
     surface: white,
   ),

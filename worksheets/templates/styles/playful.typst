@@ -22,7 +22,7 @@
   answer-step: 10mm,
 )
 
-#let style = (
+#let style(accent: luma(70)) = (
   name: "playful",
   grid: (
     columns: 2,
@@ -37,7 +37,7 @@
   colors: (
   ink: luma(36),
   muted: luma(112),
-  accent: luma(70),
+  accent: accent,
   rule: luma(175),
   surface: white,
 ),

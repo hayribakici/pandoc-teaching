@@ -1,4 +1,4 @@
-#let style = (
+#let style(accent: rgb("#356b7d")) = (
   name: "learning",
   grid: (
     columns: 2,
@@ -10,7 +10,7 @@
   colors: (
     text: rgb("#263640"),
     muted: rgb("#53636c"),
-    accent: rgb("#356b7d"),
+    accent: accent,
     rule: rgb("#b9c9cf"),
     surface: white,
   ),

@@ -5,18 +5,26 @@
 #import "styles/learning.typst": style as learning-style
 #import "components/callouts.typst": render-callout
 #import "components/debug-grid.typst": debug-page-grid
-#import "components/response-space.typst": response-field as render-response-field, response-area as render-response-area
+#import "components/response-space.typst": *
 #import "components/worksheet-boards.typst" as boards
 #import "@preview/linguify:0.5.0": *
+#import "utils.typst": capitalize, resolve-accent, resolve-style
 
-#let selected-style = state("selected-style", office-style)
+#let styles = (
+  office: office-style,
+  modern: modern-style,
+  playful: playful-style,
+  minimal: minimal-style,
+  learning: learning-style,
+)
 
-#let capitalize(value) = upper(value.first()) + value.slice(1)
+#let selected-style = state("selected-style", office-style())
+
 #let localized(key) = context { capitalize(linguify-raw(key)) }
 #let localized-abbr(key) = context { upper(linguify-raw(key)) }
 
 #let blank(width: 3em) = context {
-  render-response-field(selected-style.get(), width: width)
+  response-field(selected-style.get(), width: width)
 }
 #let worksheet-header(style, worksheet-number, title) = context {
   set text(
@@ -99,54 +107,59 @@
   worksheet-number: [],
   date: [],
   lang: "en",
-  style: office-style,
+  style-name: "office",
   accent: "",
   debug: false,
   doc,
 ) = {
-  selected-style.update(_ => style)
+  let active-style = resolve-style(
+    styles,
+    style-name,
+    accent: resolve-accent(accent),
+  )
+  selected-style.update(_ => active-style)
   initI18n(lang)
   set document(title: title)
 
   set text(
     lang: lang,
-    font: style.text.body.font,
-    size: style.text.body.size,
-    weight: style.text.body.weight,
-    fill: style.colors.text,
+    font: active-style.text.body.font,
+    size: active-style.text.body.size,
+    weight: active-style.text.body.weight,
+    fill: active-style.colors.text,
   )
 
   set par(
-    leading: style.text.body.leading,
-    spacing: style.text.body.paragraph-after,
+    leading: active-style.text.body.leading,
+    spacing: active-style.text.body.paragraph-after,
   )
 
-  set enum(spacing: style.blocks.lists.item-spacing)
-  set list(spacing: style.blocks.lists.item-spacing)
+  set enum(spacing: active-style.blocks.lists.item-spacing)
+  set list(spacing: active-style.blocks.lists.item-spacing)
 
   set page(
-    paper: style.page.paper,
-    margin: style.page.margin,
-    flipped: style.page.orientation == "landscape",
-    background: if debug { debug-page-grid(style) },
-    header: worksheet-header(style, worksheet-number, title),
-    footer: worksheet-footer(style, title),
+    paper: active-style.page.paper,
+    margin: active-style.page.margin,
+    flipped: active-style.page.orientation == "landscape",
+    background: if debug { debug-page-grid(active-style) },
+    header: worksheet-header(active-style, worksheet-number, title),
+    footer: worksheet-footer(active-style, title),
   )
 
   {
     // apply styles to headings h1-h5
     show heading: it => {
       // maximum of level 5 heading allowed
-      let heading-style = style.text.headings.at("h" + str(it.level),
-        default: style.text.headings.h5,
+      let heading-style = active-style.text.headings.at("h" + str(it.level),
+        default: active-style.text.headings.h5,
       )
 
       set text(
         size: heading-style.size,
-        font: style.text.headings.font,
+        font: active-style.text.headings.font,
         weight: heading-style.weight,
         style: heading-style.at("style", default: "normal"),
-        fill: style.colors.accent,
+        fill: active-style.colors.accent,
       )
 
       block(
@@ -159,18 +172,18 @@
 
     // apply styles to tables
     set table(
-      inset: style.table.at("inset", default: 0pt),
-      stroke: style.table.at("stroke", default: 0.5pt + black),
+      inset: active-style.table.at("inset", default: 0pt),
+      stroke: active-style.table.at("stroke", default: 0.5pt + black),
       fill: (x, y) => {
         // only fill when we have a striped table set
-        if not style.table.striped {
-          style.colors.surface
+        if not active-style.table.striped {
+          active-style.colors.surface
         } else {
           if y == 0 {
-            style.colors.accent
+            active-style.colors.accent
           } else {
             if calc.even(y) {
-              style.colors.accent.transparentize(80%)
+              active-style.colors.accent.transparentize(80%)
             }
           }
         }
@@ -178,8 +191,8 @@
     )
     // first row should be have surface (white) background
     show table.cell.where(y: 0): it => {
-      if style.table.striped {
-        set text(fill: style.colors.surface,  weight: 700)
+      if active-style.table.striped {
+        set text(fill: active-style.colors.surface,  weight: 700)
         it
       }
     }
@@ -206,7 +219,7 @@
 }
 
 #let answer-lines(count, body: []) = context {
-  render-response-area(selected-style.get(), count, body: body)
+  response-area(selected-style.get(), count, body: body)
 }
 
 #let worksheet-columns(weights, ..cells) = context {

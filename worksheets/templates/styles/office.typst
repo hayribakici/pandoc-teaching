@@ -1,4 +1,4 @@
-#let style = (
+#let style(accent: rgb("#4472C4")) = (
   name: "office",
   grid: (
     columns: 2,
@@ -16,7 +16,7 @@
   colors: (
     text: black,
     muted: luma(95),
-    accent: rgb("#4472C4"),
+    accent: accent,
     rule: luma(175),
     surface: white,
   ),

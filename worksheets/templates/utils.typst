@@ -1,0 +1,47 @@
+#let accents = (
+  blue: rgb("#4472C4"),
+  orange: rgb("#A7470E"),
+  purple: rgb("#7040A0"),
+  red: rgb("#AC3042"),
+  green: rgb("#257148"),
+  brown: rgb("#834927"),
+  teal: rgb("#006D69"),
+  yellow: rgb("#866200"),
+)
+
+#let resolve-accent(value) = {
+  if value == none or value == "" {
+    none
+  } else if value.first() == "#" {
+    rgb(value)
+  } else {
+    let name = lower(value)
+    assert(
+      name in accents.keys(),
+      message: "Expected accent: "
+        + repr(accents.keys())
+        + " or a hexadecimal color",
+    )
+
+    accents.at(name)
+  }
+}
+
+#let capitalize(value) = upper(value.first()) + value.slice(1)
+
+#let resolve-style(styles, name, accent: none) = {
+  let selected = if name == "" { "office" } else { name }
+
+  assert(
+    selected in styles.keys(),
+    message: "Expected style: " + repr(styles.keys()),
+  )
+
+  let factory = styles.at(selected)
+
+  if accent == none {
+    factory()
+  } else {
+    factory(accent: accent)
+  }
+}
