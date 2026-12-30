@@ -20,7 +20,10 @@ page only.
   <tbody>
     <tr>
       <td rowspan="5">
-        <pre><code>---
+        <pre>
+
+```markdown
+---
 title: Linear Functions
 worksheet: 4
 lang: en
@@ -49,7 +52,9 @@ lang: en
 > [!rule] Rule
 > In $f(x) = mx + b$, $m$ is the **slope** and
 > $b$ is the **y-intercept**.
-</code></pre>
+```
+
+</pre>
         <a href="examples/functions-en.md">Full English Markdown</a>
       </td>
       <td>
@@ -88,7 +93,6 @@ lang: en
 </table>
 
 The complete source is [`examples/functions-en.md`](examples/functions-en.md).
-The same file can also be rendered as `learning` or `playful`.
 
 ## Install
 
