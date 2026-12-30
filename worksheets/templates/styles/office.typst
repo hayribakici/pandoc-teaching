@@ -7,7 +7,7 @@
     cell-height: 12 * 4.512mm + 9pt,
     column-gutter: 12pt,
     row-gutter: 15pt,
-    stroke: 0.35pt + rgb("#8fb3d9"),
+    stroke: 0.3pt + luma(205),
   ),
   meta: (
     source: "Microsoft Word",
@@ -107,6 +107,7 @@
   table: (
     striped: true,
     inset: (x: 2mm, y: 1.5mm),
+    stroke: 0.5pt + luma(150),
   ),
   blocks: (
     lists: (
