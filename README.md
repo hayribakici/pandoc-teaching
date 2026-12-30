@@ -1,56 +1,42 @@
 # pandoc-teaching
 
-Pandoc tools for creating recurring teaching materials.
+Markdown-based tools for creating recurring teaching materials with Pandoc.
 
 ## Why this exists
 
-The aim of this project is to allow teachers to focus on their teaching content rather than repeatedly dealing with layout and formatting.
+Teachers should be able to focus on their content instead of repeatedly
+rebuilding layouts and formatting. `pandoc-teaching` provides separate tools
+for common teaching materials while keeping the source in Markdown.
 
-Teaching materials have recurring, format-specific requirements. While LibreOffice and Word already address many of these requirements through document templates, `pandoc-teaching` is designed for teachers who prefer a Markdown-based workflow.
+## Choose a module
 
-## Modules
+| Module | Purpose | Example |
+|--------|---------|---------|
+| [Flashcards](flashcards/README.md) | Printable study and classroom flashcards. | [PDF](flashcards/examples/example.pdf) |
+| [Worksheets](worksheets/README.md) | Stylized Typst worksheets from Markdown. | [PDF](worksheets/examples/ab6.pdf) |
+| [Slides](slides/README.md) | HTML slides with Reveal.js components. | [Live demo](https://hayribakici.github.io/pandoc-teaching/) |
+| [Exams](exams/README.md) | Printable exams and assessments. | [Concept](exams/concept.md) · Planned |
 
-| Module | Description | Link |
-|--------|-------------|--|
-| [Flashcards](flashcards/README.md) | Create printable flashcards for studying and classroom support. | **[Example](flashcards/examples/example.pdf)**|
-| [Worksheets](worksheets/README.md) | Create modular, stylized Typst worksheets with Pandoc and Markdown. |**[Example](worksheets/examples/ab6.pdf)** |
-| [Slides](/slides/README.md) | Create HTML Slides with pandoc and reveal.js with predefined components. | **[▶ Live Demo](https://hayribakici.github.io/pandoc-teaching/)** |
-| Exams | Create printable exams and assessments. (Planned) | | 
+## Install
 
-
-## Installation
-
-From the repository root, run:
+From the repository root, run the installer and choose a module or `all`:
 
 ```sh
 ./install.sh
 ```
 
-Commands go into `~/.local/bin` by default.
-
-## Usage
-
-After installation, run:
+Install one module directly if preferred:
 
 ```sh
-pandoc-flashcards example.md
+./flashcards/install.sh
+./slides/install.sh
+./worksheets/install.sh
 ```
 
-or
+Commands are installed in `~/.local/bin` by default. See the selected module's
+README for prerequisites, usage, and Markdown syntax.
 
-```sh
-pandoc-slides example.md
-```
-
-or
-
-```sh
-pandoc-worksheets example.md
-```
-
-See the documentation of each module for detailed usage instructions and examples.
-
-## Disclaimer
+## Project note
 
 This project was developed with AI assistance and is maintained by hayribakici.
 
@@ -58,5 +44,3 @@ This project was developed with AI assistance and is maintained by hayribakici.
 
 This project is licensed under the GNU General Public License version 3 only.
 See [LICENSE](LICENSE) for the full text.
-
-Third-party components retain their respective licenses.
