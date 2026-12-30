@@ -37,7 +37,8 @@ lang: en
 :::
 
 ::: {.column}
-**Read** the slope and the y-intercept. **Complete** the value table.
+**Read** the slope and the y-intercept. 
+> **Complete** the value table.
 
 | $x$ | $-1$ | $0$ | $1$ | $2$ |
 |:----|:----:|:---:|:---:|:---:|
@@ -50,7 +51,8 @@ lang: en
 ::::
 
 > [!rule] Rule
-> In $f(x) = mx + b$, $m$ is the **slope** and $b$ is the **y-intercept**.
+> In $f(x) = mx + b$, $m$ is the **slope** 
+> and $b$ is the **y-intercept**.
 
 A linear function describes a straight line. 
 The value $m$ tells you how steeply the line 
@@ -66,7 +68,8 @@ values in a graph.
 
 ## From the Rule to the Graph
 
-**Compare** the rule with the graph. **Explain** whether they match.
+**Compare** the rule with the graph. 
+**Explain** whether they match.
 
 A rule can be represented in several ways.
 You can complete a value table, plot points 
@@ -127,9 +130,10 @@ The complete source is [`examples/functions-en.md`](examples/functions-en.md).
   - Office: Aptos, Calibri, Arial, Liberation Sans
   - Modern: Inter, Aptos, Arial, Liberation Sans
   - Learning: Century Gothic, Arial, Verdana, Liberation Sans
-- Typst packages: [Alertoni](https://typst.app/universe/package/alertoni) 1.0.0,
-  [Tableau Icons](https://typst.app/universe/package/tableau-icons) 0.344.0,
-  [Linguify](https://typst.app/universe/package/linguify) 0.5.0
+- Typst packages:
+- [Alertoni](https://typst.app/universe/package/alertoni),
+  [Tableau Icons](https://typst.app/universe/package/tableau-icons),
+  [Linguify](https://typst.app/universe/package/linguify)
 
 ## Install
 
