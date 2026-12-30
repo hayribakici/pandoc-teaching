@@ -6,7 +6,7 @@ Write modular, stylized and printable Typst worksheets with Pandoc and Markdown.
   <img
     src="screenshots/functions-office.png"
     alt="First page of a worksheet in Office style"
-    width="220">
+    width="280">
 </div>
 
 [View the example markdown](examples/functions-en.md)
@@ -17,7 +17,7 @@ Styles can be chosen from the following style presets:
 
 | Minimal</br><small>(LaTex-like)</small> |Office</br><small>(Office-like)</small> | Modern</br><small>(Swiss-inspired)</small> | Learning</br><small>(Spacious)</small> | Playful</br><small>(Friendly)</small> |
 |:---:|:---:|:---:|:---:|:---:|
-|<img src="screenshots/functions-minimal.png" alt="First page of Linear Functions in Minimal style" width="280">| <img src="screenshots/functions-office.png" alt="First page of Linear Functions in Office style" width="290"> | <img src="screenshots/functions-modern.png" alt="First page of Linear Functions in Modern style" width="280"> | in progress | in progress|
+|<img src="screenshots/functions-minimal.png" alt="First page of Linear Functions in Minimal style" width="280">| <img src="screenshots/functions-office.png" alt="First page of Linear Functions in Office style" width="280"> | <img src="screenshots/functions-modern.png" alt="First page of Linear Functions in Modern style" width="280"> | in progress | in progress|
 
 ## Requirements
 
