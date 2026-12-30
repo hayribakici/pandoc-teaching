@@ -33,7 +33,7 @@ lang: en
 
 :::: {.columns-50}
 ::: {.column}
-![](../../slides/examples/images/slope.png){width=84%}
+![Slope graph](../../slides/examples/images/slope.png){width=84%}
 :::
 
 ::: {.column}
@@ -117,11 +117,25 @@ $x$ → **multiply by $-1$** → **add $2$** → $g(x)$
 
 The complete source is [`examples/functions-en.md`](examples/functions-en.md).
 
+## Requirements
+
+- Python 3
+- [Pandoc](https://pandoc.org/) with Lua
+- [Typst](https://typst.app/)
+- Fonts used by the styles:
+  - Minimal: Libertinus Serif, Baskerville, Times New Roman
+  - Office: Aptos, Calibri, Arial, Liberation Sans
+  - Modern: Inter, Aptos, Arial, Liberation Sans
+  - Learning: Century Gothic, Arial, Verdana, Liberation Sans
+- Typst packages: [Alertoni](https://typst.app/universe/package/alertoni) 1.0.0,
+  [Tableau Icons](https://typst.app/universe/package/tableau-icons) 0.344.0,
+  [Linguify](https://typst.app/universe/package/linguify) 0.5.0
+
 ## Install
 
-Install with `sh install.sh`, then run `pandoc-worksheets example.md` to create
-`example.pdf`. Add `--debug` for the layout grid; it is a compile-time option
-and does not need to be written into the Markdown YAML.
+From this directory, run `sh install.sh`. Then run
+`pandoc-worksheets example.md` to create `example.pdf`. Add `--debug` for the
+layout grid.
 
 ## Available components
 
@@ -193,3 +207,7 @@ YAML values for that render.
   - Completion: `check`, `done`, `success`
 
 </details>
+
+## License
+
+GPL-3.0 — see [`LICENSE`](../LICENSE).

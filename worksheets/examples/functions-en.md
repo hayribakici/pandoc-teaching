@@ -8,7 +8,7 @@ lang: en
 
 :::: {.columns-50}
 ::: {.column}
-![](../../slides/examples/images/slope.png){width=84%}
+![Slope graph](../../slides/examples/images/slope.png){width=84%}
 :::
 
 ::: {.column}
