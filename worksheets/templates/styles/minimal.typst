@@ -66,6 +66,8 @@
   ),
   table: (
     striped: false,
+    inset: (x: 2mm, y: 1.5mm),
+    stroke: 0.4pt + luma(120),
   ),
   blocks: (
     lists: (
