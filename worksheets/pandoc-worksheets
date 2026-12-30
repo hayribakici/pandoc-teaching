@@ -27,10 +27,8 @@ def parser() -> argparse.ArgumentParser:
     )
     result.add_argument(
         "-s", "--style",
-        nargs="?",
-        choices=["office", "minimal", "learning", "classic", "modern"],
-        default="office",
-        help="set the style",
+        choices=["office", "minimal", "learning", "modern", "playful"],
+        help="override the style from the Markdown YAML",
     )
 
     result.add_argument("input", type=Path, help="input Markdown file")
@@ -67,7 +65,6 @@ def local_template(input_dir: Path, installed: Path) -> Path:
 def main() -> int:
     args = parser().parse_args()
     input_file = args.input
-    style = args.style
     output_suffix = ".typ" if args.typst else ".pdf"
     output_file = args.output or input_file.with_suffix(output_suffix)
     input_dir = input_file.parent.resolve()
@@ -86,8 +83,10 @@ def main() -> int:
         str(defaults),
         f"--resource-path={input_dir}{os.pathsep}.",
         f"--variable=default-template:{local_template(input_dir, data_dir / 'templates' / 'default.typst')}",
-        f"--variable=style:{style}",
     ]
+
+    if args.style:
+        command.append(f"--variable=style:{args.style}")
 
     if args.debug:
         command.append("--metadata=debug:true")

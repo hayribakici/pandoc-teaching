@@ -94,6 +94,7 @@
           ]
           #text(
             size: settings.title-size,
+            weight: settings.at("title-weight", default: text.weight),
             fill: callout-ink,
           )[#title]
           #v(0em)

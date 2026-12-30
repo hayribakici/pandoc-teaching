@@ -1,3 +1,5 @@
+#let unit = 4pt
+
 #let style = (
   name: "modern",
   meta: (
@@ -5,10 +7,11 @@
     baseline: "Geometric sans and restrained grid",
   ),
   grid: (
+    unit: unit,
     columns: 2,
     rows: 4,
-    column-gutter: 14pt,
-    row-gutter: 18pt,
+    column-gutter: 3.5 * unit,
+    row-gutter: 4.5 * unit,
     stroke: 0.35pt + luma(190),
   ),
   colors: (
@@ -35,16 +38,16 @@
       font: ("Inter", "Aptos", "Arial", "Liberation Sans"),
       size: 11.5pt,
       weight: 400,
-      leading: 1.15em,
-      paragraph-after: 12pt,
+      leading: 0.7em,
+      paragraph-after: 3.5 * unit,
       align: left,
     ),
     headings: (
       font: ("Inter", "Aptos", "Arial", "Liberation Sans"),
       exercise: (
-        size: 11pt,
-        weight: 500,
-        above: 14pt,
+        size: 11.5pt,
+        weight: 700,
+        above: 3.5 * unit,
         separator: box(
           width: 0.5pt,
           height: 1.1em,
@@ -55,33 +58,33 @@
       ),
       h1: (
         size: 18pt,
-        weight: 400,
-        above: 22pt,
-        below: 12pt,
+        weight: 600,
+        above: 6 * unit,
+        below: 3.5 * unit,
       ),
       h2: (
-        size: 15pt,
-        weight: 400,
-        above: 18pt,
-        below: 8pt,
+        size: 14pt,
+        weight: 600,
+        above: 5 * unit,
+        below: 2.5 * unit,
       ),
       h3: (
         size: 13pt,
-        weight: 500,
-        above: 14pt,
-        below: 6pt,
+        weight: 600,
+        above: 4 * unit,
+        below: 2 * unit,
       ),
       h4: (
-        size: 11.5pt,
-        weight: 500,
-        above: 12pt,
-        below: 5pt,
+        size: 12pt,
+        weight: 600,
+        above: 3.5 * unit,
+        below: 1.5 * unit,
       ),
       h5: (
-        size: 10.5pt,
-        weight: 400,
-        above: 10pt,
-        below: 4pt,
+        size: 11.5pt,
+        weight: 500,
+        above: 3 * unit,
+        below: 1.5 * unit,
         style: "italic",
       ),
     ),
@@ -108,6 +111,7 @@
   ),
   table: (
     striped: true,
+    inset: (x: 2 * unit, y: 1.5 * unit),
   ),
   blocks: (
     lists: (
@@ -116,7 +120,7 @@
       indent: 6mm,
       body-indent: 6mm,
       nested-indent: 6mm,
-      item-spacing: 4pt,
+      item-spacing: 2.5 * unit,
     ),
     figures: (
       caption-size: 8.5pt,
@@ -124,12 +128,13 @@
     ),
   ),
   worksheet: (
+    answer-lines: (spacing: 9.7mm,),
     callouts: (
-      title-size: 10.5pt,
+      title-size: 11.5pt,
+      title-weight: 600,
       body-size: 11.5pt,
-      body-leading: 0.65em,
+      body-leading: 0.7em,
       inset: 3mm,
-      rule-size: 0.5pt,
       shape: "square",
     ),
   ),

@@ -196,6 +196,7 @@
 
     // apply styles to tables
     set table(
+      inset: style.table.at("inset", default: 0pt),
       fill: (x, y) => {
         // only fill when we have a striped table set
         if not style.table.striped {
@@ -247,7 +248,10 @@
 
 #let answer-lines(count, body: []) = context {
   let worksheet-style = selected-style.get()
-  let line-step = worksheet-style.text.body.leading * 2
+  let line-step = worksheet-style.worksheet.at("answer-lines", default: (:)).at(
+    "spacing",
+    default: worksheet-style.text.body.leading * 2,
+  )
   let stroke = 0.4pt + worksheet-style.colors.rule
 
   block(

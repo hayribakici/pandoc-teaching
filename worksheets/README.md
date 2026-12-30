@@ -69,6 +69,8 @@ Determine the missing values.
 Install with `sh install.sh` and call `pandoc-worksheets example.md` to output `example.pdf`.
 Add `--debug` when you want the layout grid in the generated worksheet; it is a
 compile-time option and does not need to be written into the Markdown YAML.
+Use `--style modern` or another built-in style for a one-off override of the
+Markdown `style:` value.
 
 ## Available components
 
