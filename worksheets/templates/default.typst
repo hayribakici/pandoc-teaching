@@ -5,6 +5,7 @@
 #import "styles/learning.typst": style as learning-style
 #import "components/callouts.typst": render-callout
 #import "components/debug-grid.typst": debug-page-grid
+#import "components/response-space.typst": response-field as render-response-field, response-area as render-response-area
 #import "components/worksheet-boards.typst" as boards
 #import "@preview/linguify:0.5.0": *
 
@@ -15,12 +16,7 @@
 #let localized-abbr(key) = context { upper(linguify-raw(key)) }
 
 #let blank(width: 3em) = context {
-  let worksheet-style = selected-style.get()
-  box(
-    width: width,
-    height: 1em,
-    stroke: (bottom: 0.4pt + worksheet-style.colors.rule),
-  )
+  render-response-field(selected-style.get(), width: width)
 }
 #let worksheet-header(style, worksheet-number, title) = context {
   set text(
@@ -210,33 +206,7 @@
 }
 
 #let answer-lines(count, body: []) = context {
-  let worksheet-style = selected-style.get()
-  let line-step = worksheet-style.worksheet.at("answer-lines", default: (:)).at(
-    "spacing",
-    default: worksheet-style.text.body.leading * 2,
-  )
-  let stroke-size = worksheet-style.worksheet.at("answer-lines", default: (:)).at(
-    "stroke",
-    default: 0.4pt,
-  )
-  let stroke = stroke-size + worksheet-style.colors.rule
-
-  block(
-    width: 100%,
-    above: 0pt,
-    below: 0pt,
-  )[
-    #body
-    #for _ in range(count) {
-      block(
-        width: 100%,
-        height: line-step,
-        above: 0pt,
-        below: 0pt,
-        stroke: (bottom: stroke),
-      )
-    }
-  ]
+  render-response-area(selected-style.get(), count, body: body)
 }
 
 #let worksheet-columns(weights, ..cells) = context {

@@ -1,0 +1,36 @@
+// Response-space components provide places for handwritten student answers.
+// The selected style is supplied by default.typst so this component stays
+// independent of worksheet state.
+
+#let response-field(style, width: 3em) = box(
+  width: width,
+  height: 1em,
+  stroke: (bottom: 0.4pt + style.colors.rule),
+)
+
+#let response-area(style, count, body: []) = {
+  let settings = style.worksheet.at("answer-lines", default: (:))
+  let line-step = settings.at(
+    "spacing",
+    default: style.text.body.leading * 2,
+  )
+  let stroke-size = settings.at("stroke", default: 0.4pt)
+  let stroke = stroke-size + style.colors.rule
+
+  block(
+    width: 100%,
+    above: 0pt,
+    below: 0pt,
+  )[
+    #body
+    #for _ in range(count) {
+      block(
+        width: 100%,
+        height: line-step,
+        above: 0pt,
+        below: 0pt,
+        stroke: (bottom: stroke),
+      )
+    }
+  ]
+}
