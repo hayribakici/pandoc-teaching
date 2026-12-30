@@ -1,0 +1,19 @@
+{
+  "skills": {
+    "book-to-skill": {
+      "commit": "263b0dfa0409ebd077659d126eb2e7769aa338c5",
+      "computedHash": "08503b696040c4b2786028b2994371ae1ee084e26430c08d8e8d2c02d8cc60cc",
+      "skillPath": "SKILL.md",
+      "source": "virgiliojr94/book-to-skill",
+      "sourceType": "github"
+    },
+    "swiss-design": {
+      "commit": "285009f3dc4ba311f59bb757973274de2c9446c3",
+      "computedHash": "4d18df6bb47ef12c5e658b469ee1f368039c2aec0aea43827b0c494a0175e503",
+      "skillPath": "swiss-design/SKILL.md",
+      "source": "zeke/swiss-design-skill",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

@@ -25,6 +25,14 @@ def parser() -> argparse.ArgumentParser:
         action="store_true",
         help="write Typst instead of PDF",
     )
+    result.add_argument(
+        "-s", "--style",
+        nargs="?",
+        choices=["office", "minimal", "learning", "classic", "modern"],
+        default="office",
+        help="set the style",
+    )
+
     result.add_argument("input", type=Path, help="input Markdown file")
     result.add_argument("output", nargs="?", type=Path, help="output file")
     return result
@@ -59,6 +67,7 @@ def local_template(input_dir: Path, installed: Path) -> Path:
 def main() -> int:
     args = parser().parse_args()
     input_file = args.input
+    style = args.style
     output_suffix = ".typ" if args.typst else ".pdf"
     output_file = args.output or input_file.with_suffix(output_suffix)
     input_dir = input_file.parent.resolve()
@@ -77,6 +86,7 @@ def main() -> int:
         str(defaults),
         f"--resource-path={input_dir}{os.pathsep}.",
         f"--variable=default-template:{local_template(input_dir, data_dir / 'templates' / 'default.typst')}",
+        f"--variable=style:{style}",
     ]
 
     if args.debug:

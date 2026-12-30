@@ -182,7 +182,6 @@
   block(
     width: 100%,
     height: height,
-    above: 2mm,
     breakable: false,
     clip: true,
     stroke: grid-stroke,

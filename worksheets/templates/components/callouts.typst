@@ -82,6 +82,7 @@
       block(
         width: width,
         height: height,
+        breakable: false,
         inset: settings.inset,
         fill: paint,
         stroke: if rule-size != none { rule-size + paint.darken(20%) },
@@ -95,13 +96,13 @@
             size: settings.title-size,
             fill: callout-ink,
           )[#title]
-          #v(0.1em)
+          #v(0em)
           #set text(
             size: settings.body-size,
             fill: callout-ink,
           )
           #set par(
-            leading: 0.15em,
+            leading: settings.at("body-leading", default: 0.65em),
             spacing: 0pt,
           )
           #body
