@@ -4,18 +4,15 @@
 #import "styles/minimal.typst": style as minimal-style
 #import "styles/learning.typst": style as learning-style
 #import "components/callouts.typst": render-callout
+#import "components/debug-grid.typst": debug-page-grid
 #import "components/worksheet-boards.typst" as boards
 #import "@preview/linguify:0.5.0": *
 
 #let selected-style = state("selected-style", office-style)
 
 #let capitalize(value) = upper(value.first()) + value.slice(1)
-#let localized(key) = context {
-  capitalize(linguify-raw(key))
-}
-#let localized-abbr(key) = context {
-  upper(linguify-raw(key))
-}
+#let localized(key) = context { capitalize(linguify-raw(key)) }
+#let localized-abbr(key) = context { upper(linguify-raw(key)) }
 
 #let blank(width: 3em) = context {
   let worksheet-style = selected-style.get()
@@ -25,7 +22,6 @@
     stroke: (bottom: 0.4pt + worksheet-style.colors.rule),
   )
 }
-
 #let worksheet-header(style, worksheet-number, title) = context {
   set text(
     size: style.text.header.label-size,
@@ -69,36 +65,7 @@
   ]
 }
 
-#let debug-layout(body) = {
-  body
-}
-
 #let exercise-counter = counter("worksheet-exercise")
-
-// The worksheet's metric master grid. Components use the available width;
-// this grid is a shared alignment reference, not a page-by-page design API.
-#let debug-page-grid(style) = {
-  let grid-style = style.grid
-  pad(
-    top: style.page.margin.top,
-    bottom: style.page.margin.bottom,
-    left: style.page.margin.left,
-    right: style.page.margin.right,
-    block(
-      width: 100%,
-      height: 100%,
-      grid(
-        columns: range(grid-style.columns).map(_ => 1fr),
-        rows: range(grid-style.rows).map(_ => 1fr),
-        column-gutter: grid-style.column-gutter,
-        row-gutter: grid-style.row-gutter,
-        stroke: grid-style.stroke,
-        inset: 0pt,
-        ..range(grid-style.columns * grid-style.rows).map(_ => []),
-      ),
-    ),
-  )
-}
 
 #let exercise-heading(body) = context {
   let style = selected-style.get()
@@ -165,7 +132,7 @@
     paper: style.page.paper,
     margin: style.page.margin,
     flipped: style.page.orientation == "landscape",
-    background: if debug { debug-page-grid(style) } else { none },
+    background: if debug { debug-page-grid(style) },
     header: worksheet-header(style, worksheet-number, title),
     footer: worksheet-footer(style, title),
   )
@@ -197,6 +164,7 @@
     // apply styles to tables
     set table(
       inset: style.table.at("inset", default: 0pt),
+      stroke: style.table.at("stroke", default: 0.5pt + black),
       fill: (x, y) => {
         // only fill when we have a striped table set
         if not style.table.striped {
@@ -219,12 +187,7 @@
         it
       }
     }
-
-    if debug {
-      debug-layout(doc)
-    } else {
-      doc
-    }
+    doc
   }
 }
 
@@ -252,7 +215,11 @@
     "spacing",
     default: worksheet-style.text.body.leading * 2,
   )
-  let stroke = 0.4pt + worksheet-style.colors.rule
+  let stroke-size = worksheet-style.worksheet.at("answer-lines", default: (:)).at(
+    "stroke",
+    default: 0.4pt,
+  )
+  let stroke = stroke-size + worksheet-style.colors.rule
 
   block(
     width: 100%,
@@ -284,5 +251,3 @@
     ),
   )
 }
-
-#let centered-column(body) = body

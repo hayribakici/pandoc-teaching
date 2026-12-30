@@ -12,7 +12,7 @@
     rows: 4,
     column-gutter: 3.5 * unit,
     row-gutter: 4.5 * unit,
-    stroke: 0.35pt + luma(190),
+    stroke: 0.3pt + luma(205),
   ),
   colors: (
     text: luma(18),
@@ -112,6 +112,7 @@
   table: (
     striped: true,
     inset: (x: 2 * unit, y: 1.5 * unit),
+    stroke: 0.4pt + luma(135),
   ),
   blocks: (
     lists: (
@@ -128,7 +129,10 @@
     ),
   ),
   worksheet: (
-    answer-lines: (spacing: 9.7mm,),
+    answer-lines: (
+      spacing: 9.7mm,
+      stroke: 0.35pt,
+    ),
     callouts: (
       title-size: 11.5pt,
       title-weight: 600,

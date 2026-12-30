@@ -1,0 +1,25 @@
+// The worksheet's metric master grid. Components use the available width;
+// this grid is a shared alignment reference, not a page-by-page design API.
+#let debug-page-grid(style) = {
+  let grid-style = style.grid
+
+  pad(
+    top: style.page.margin.top,
+    bottom: style.page.margin.bottom,
+    left: style.page.margin.left,
+    right: style.page.margin.right,
+    block(
+      width: 100%,
+      height: 100%,
+      grid(
+        columns: range(grid-style.columns).map(_ => 1fr),
+        rows: range(grid-style.rows).map(_ => 1fr),
+        column-gutter: grid-style.column-gutter,
+        row-gutter: grid-style.row-gutter,
+        stroke: grid-style.stroke,
+        inset: 0pt,
+        ..range(grid-style.columns * grid-style.rows).map(_ => []),
+      ),
+    ),
+  )
+}
