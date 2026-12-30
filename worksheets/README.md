@@ -19,7 +19,7 @@ page only.
   </thead>
   <tbody>
     <tr>
-      <td rowspan="5">
+      <td rowspan="3">
         <pre>
 
 ```markdown
@@ -92,14 +92,12 @@ $x$ → **multiply by $-1$** → **add $2$** → $g(x)$
     <tr>
       <td>
         <strong>Office</strong><br>
-        <small>Implemented · ordered, classroom-oriented, Aptos</small><br>
         <img src="screenshots/functions-office.png" alt="First page of Linear Functions in Office style" width="280">
       </td>
     </tr>
     <tr>
       <td>
         <strong>Modern</strong><br>
-        <small>Implemented · geometric, crisp, Inter</small><br>
         <img src="screenshots/functions-modern.png" alt="First page of Linear Functions in Modern style" width="280">
       </td>
     </tr>
