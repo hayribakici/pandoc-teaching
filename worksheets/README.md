@@ -1,121 +1,23 @@
 # pandoc-worksheets
 
-Create modular, stylized Typst worksheets with Pandoc and Markdown. Keep the
-content in Markdown, choose a visual style at render time, and get a printable
-PDF through Typst.
+Write modular, stylized and printable Typst worksheets with Pandoc and Markdown.
 
-## One worksheet, multiple styles
+<div align="center">
+  <img
+    src="screenshots/functions-office.png"
+    alt="First page of a worksheet in Office style"
+    width="220">
+</div>
 
-Write one Markdown file and render it with a built-in style. The same English
-example is shown below; only the style changes. The previews show the first
-page only.
+[View the example markdown](examples/functions-en.md)
 
-<table>
-  <thead>
-    <tr>
-      <th>Markdown</th>
-      <th>Styles</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td rowspan="5">
-        <pre>
+## Styles
 
-```markdown
----
-title: Linear Functions
-worksheet: 4
-lang: en
----
+Styles can be chosen from the following style presets:
 
-# From the Graph to the Equation {.ex}
-
-:::: {.columns-50}
-::: {.column}
-![Slope graph](../../slides/examples/images/slope.png){width=84%}
-:::
-
-::: {.column}
-**Read** the slope and the y-intercept. 
-> **Complete** the value table.
-
-| $x$ | $-1$ | $0$ | $1$ | $2$ |
-|:----|:----:|:---:|:---:|:---:|
-| $f(x)$ |   | $1$ |     |     |
-
-> [!hint] Hint
-> Starting at the point $(0|1)$, move one 
-> unit to the right. How far do you move up?
-:::
-::::
-
-> [!rule] Rule
-> In $f(x) = mx + b$, $m$ is the **slope** 
-> and $b$ is the **y-intercept**.
-
-A linear function describes a straight line. 
-The value $m$ tells you how steeply the line 
-rises or falls when you move one unit to the 
-right along the $x$-axis. The value $b$ shows 
-where the line crosses the $y$-axis. Describe 
-in complete sentences how you identify both 
-values in a graph.
-
-1. Read the y-intercept $b$.
-2. Choose a suitable slope triangle.
-3. Transfer the values to the function equation.
-
-## From the Rule to the Graph
-
-**Compare** the rule with the graph. 
-**Explain** whether they match.
-
-A rule can be represented in several ways.
-You can complete a value table, plot points 
-in a coordinate system, and then connect the 
-points with a straight line. Follow the steps 
-in the correct order and label the units on the axes.
-
-$x$ → **multiply by $-1$** → **add $2$** → $g(x)$
-```
-
-</pre>
-        <a href="examples/functions-en.md">Full English Markdown</a>
-      </td>
-      <td>
-        <strong>Minimal</strong><br>
-        <img src="screenshots/functions-minimal.png" alt="First page of Linear Functions in Minimal style" width="280">
-      </td>
-    </tr>
-    <tr>
-      <td>
-        <strong>Office</strong><br>
-        <img src="screenshots/functions-office.png" alt="First page of Linear Functions in Office style" width="280">
-      </td>
-    </tr>
-    <tr>
-      <td>
-        <strong>Modern</strong><br>
-        <img src="screenshots/functions-modern.png" alt="First page of Linear Functions in Modern style" width="280">
-      </td>
-    </tr>
-    <tr>
-      <td>
-        <strong>Learning</strong><br>
-        <small>TODO · larger, slower-paced learning layout</small>
-      </td>
-    </tr>
-    <tr>
-      <td>
-        <strong>Playful</strong><br>
-        <small>TODO · friendly, approachable worksheet layout</small>
-      </td>
-    </tr>
-  </tbody>
-</table>
-
-The complete source is [`examples/functions-en.md`](examples/functions-en.md).
+| Minimal</br><small>(LaTex-like)</small> |Office</br><small>(Office-like)</small> | Modern</br><small>(Swiss-inspired)</small> | Learning</br><small>(Spacious)</small> | Playful</br><small>(Friendly)</small> |
+|:---:|:---:|:---:|:---:|:---:|
+|<img src="screenshots/functions-minimal.png" alt="First page of Linear Functions in Minimal style" width="280">| <img src="screenshots/functions-office.png" alt="First page of Linear Functions in Office style" width="290"> | <img src="screenshots/functions-modern.png" alt="First page of Linear Functions in Modern style" width="280"> | in progress | in progress|
 
 ## Requirements
 
@@ -123,37 +25,64 @@ The complete source is [`examples/functions-en.md`](examples/functions-en.md).
 - [Pandoc](https://pandoc.org/) with Lua
 - [Typst](https://typst.app/)
 - Fonts used by the styles:
-  - Minimal: Libertinus Serif, Baskerville, Times New Roman
-  - Office: Aptos, Calibri, Arial, Liberation Sans
-  - Modern: Inter, Aptos, Arial, Liberation Sans
-  - Learning: Century Gothic, Arial, Verdana, Liberation Sans
+  - Minimal: [Libertinus Serif](https://ctan.org/pkg/libertinus-fonts), Baskerville, Times New Roman
+  - Office: [Aptos](https://learn.microsoft.com/en-us/typography/font-list/aptos), Calibri, Arial, Liberation Sans
+  - Modern: [Inter](https://github.com/rsms/inter), Aptos, Arial, Liberation Sans
+  - Learning: [Century Gothic](https://learn.microsoft.com/en-us/typography/font-list/century-gothic), Arial, Verdana, Liberation Sans
 - Typst packages:
-- [Alertoni](https://typst.app/universe/package/alertoni),
-  [Tableau Icons](https://typst.app/universe/package/tableau-icons),
-  [Linguify](https://typst.app/universe/package/linguify)
+  - [Alertoni](https://typst.app/universe/package/alertoni),
+  - [Tableau Icons](https://typst.app/universe/package/tableau-icons),
+  - [Linguify](https://typst.app/universe/package/linguify)
 
-## Install
+## Try it
 
-From this directory, run `sh install.sh`. Then run
-`pandoc-worksheets example.md` to create `example.pdf`. Add `--debug` for the
-layout grid.
+```sh
+sh install.sh
+pandoc-worksheets --style office examples/functions-en.md
+```
 
-## Available components
+## Components
 
-These are the visual building blocks a teacher can place in a worksheet:
-Use answer lines for longer handwritten work and blank fields for short entries
-such as a name, date, or missing value.
+The worksheet vocabulary stays small. Each component is optional and follows the selected style.
 
-| Component | Markdown | What it looks like |
-|-----------|----------|-------------------|
-| Answer lines<br><small>space for handwritten work</small> | `[]{lines=4}` | <img src="screenshots/answer-lines.png" alt="Answer lines with different writing spaces" width="420"> |
-| Blank fields<br><small>short inline responses such as a name or date</small> | `[Date]{.blank width=25mm}` | <img src="screenshots/blank.png" alt="Inline blank fields for a name, date, and value" width="300"> |
-| Columns<br><small>place tasks side by side</small> | `.columns-50` with `.column` blocks | <img src="screenshots/columns-50.png" alt="Two equal worksheet columns with answer lines" width="420"> |
-| Boards<br><small>ready-made writing and drawing surfaces</small> | `[]{.board .grid}` | <img src="../slides/examples/boards.png" alt="Grid, blank, lined, dotted, millimeter, coordinate, isometric, polar, and staff boards" width="560"> |
-| Callouts<br><small>highlight hints, rules, notes, or definitions</small> | `> [!hint] Hint` | <img src="screenshots/callouts.png" alt="Example hint, definition, note, and custom callout boxes" width="420"> |
-
-Available board surfaces are `blank`, `grid`, `millimeter`, `dotted`, `lined`,
-`lined-margin`, `coordinates`, `isometric`, `polar`, and `staff`.
+<table>
+<tr>
+<td width="50%" valign="top">
+<h3>Answer lines</h3>
+<img src="screenshots/components/answer-lines.png" alt="Worksheet with answer lines for handwritten work" width="520">
+<p>Space for calculations, explanations, or longer written answers.</p>
+<code>[]{lines=4}</code>
+</td>
+<td width="50%" valign="top">
+<h3>Blank fields</h3>
+<img src="screenshots/components/blank-fields.png" alt="Worksheet with inline blank fields" width="520">
+<p>Short inline response fields for names, dates, values, or missing terms.</p>
+<code>[Date]{.blank width=25mm}</code>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<h3>Columns</h3>
+<img src="screenshots/components/columns.png" alt="Two worksheet tasks arranged in columns" width="520">
+<p>Place related tasks next to each other without writing layout code.</p>
+<code>:::: {.columns-50}</code>
+</td>
+<td width="50%" valign="top">
+<h3>Boards</h3>
+<img src="screenshots/components/boards.png" alt="Available grid, lined, dotted, coordinate, isometric, polar, and staff boards" width="520">
+<p>Ready-made surfaces for drawing, writing, graphs, and coordinate systems.</p>
+<code>[]{.board .grid height=4cm}</code>
+</td>
+</tr>
+<tr>
+<td colspan="2" valign="top">
+<h3>Callouts</h3>
+<img src="screenshots/components/callouts.png" alt="Hint, example, rule, warning, and completion callouts" width="520">
+<p>Highlight hints, rules, definitions, examples, warnings, and other teaching notes.</p>
+<code>&gt; [!hint] Hint</code>
+</td>
+</tr>
+</table>
 
 <details>
 <summary>CLI options and Markdown vocabulary</summary>
@@ -189,24 +118,6 @@ accent: blue
 
 The command-line `--style` and `--accent` values override the corresponding
 YAML values for that render.
-
-### Markdown vocabulary
-
-- Exercise heading: `# Title {.ex}` (also `.exercise`)
-- Columns: `.columns-20`, `.columns-40`, `.columns-50`, `.columns-60`,
-  `.columns-80`, or `.columns-3`, containing `.column` blocks
-- Response lines: `[]{lines=4}` or `[]{lines=4 label="Work"}`
-- Inline response field: `[Date]{.blank width=2cm}`
-- Boards: `[]{.board .grid height=4cm}`
-- Page break: `[]{.pagebreak}` or `[]{.pagebreak landscape}`
-- Callouts: `> [!hint] Hint`. The type chooses the visual meaning and icon:
-  - Information: `info`, `note`, `todo`, `plain`, `quote`, `cite`
-  - Learning support: `hint`, `tip`, `important`, `abstract`, `summary`, `tdlr`, `tldr`
-  - Explanations: `example`, `definition`, `rule`
-  - Warnings and questions: `warning`, `caution`, `attention`, `question`, `help`, `faq`
-  - Problems: `danger`, `error`, `failure`, `fail`, `missing`, `bug`
-  - Completion: `check`, `done`, `success`
-
 </details>
 
 ## License
