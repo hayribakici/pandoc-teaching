@@ -1,90 +1,166 @@
 # pandoc-worksheets
 
-Create modular, stylized Typst worksheets with Pandoc and Markdown.
+Create modular, stylized Typst worksheets with Pandoc and Markdown. Keep the
+content in Markdown, choose a visual style at render time, and get a printable
+PDF through Typst.
 
-## Multiple styles
+## One worksheet, multiple styles
 
-Write one Markdown and convert it in multiple built-in styles:
+Write one Markdown file and render it with a built-in style. The same English
+example is shown below; only the style changes. The previews show the first
+page only.
 
 <table>
   <thead>
     <tr>
       <th>Markdown</th>
-      <th>Preview</th>
+      <th>Styles</th>
     </tr>
   </thead>
   <tbody>
     <tr>
       <td rowspan="5">
-        <pre>
-
-```markdown
----
+        <pre><code>---
 title: Linear Functions
-worksheet: 1
-style: minimal
+worksheet: 4
+lang: en
 ---
 
-# From the Graph to the Equation
+# From the Graph to the Equation {.ex}
 
-Determine the missing values.
+:::: {.columns-50}
+::: {.column}
+![](../../slides/examples/images/slope.png){width=84%}
+:::
 
-| $x$  | $f(x)=x+1$ | Explanation |
-|------|------------|-------------|
-| $-1$ |            |             |
-| $0$  |            |             |
-| $1$  |            |             |
+::: {.column}
+**Read** the slope and the y-intercept.
+**Complete** the value table.
 
-[]{lines=3}
+| $x$ | $-1$ | $0$ | $1$ | $2$ |
+|:----|:----:|:---:|:---:|:---:|
+| $f(x)$ |   | $1$ |     |     |
 
-> [!definition] Linear Functions
-> A linear function is a function 
-> that represents a straight line 
-> on the coordinate plane. 
-> It has the form $f(x) = mx + b$ 
-> where $m$ and $b$ are real numbers. 
-```
+> [!hint] Hint
+> Starting at $(0|1)$, move one unit to the right.
+:::
+::::
 
-</pre>
+> [!rule] Rule
+> In $f(x) = mx + b$, $m$ is the **slope** and
+> $b$ is the **y-intercept**.
+</code></pre>
+        <a href="examples/functions-en.md">Full English Markdown</a>
       </td>
-      <td>Minimal</td>
+      <td>
+        <strong>Minimal</strong><br>
+        <small>Implemented · serif, restrained, black and white</small><br>
+        <img src="screenshots/functions-minimal.png" alt="First page of Linear Functions in Minimal style" width="280">
+      </td>
     </tr>
     <tr>
-      <td>Office</td>
+      <td>
+        <strong>Office</strong><br>
+        <small>Implemented · ordered, classroom-oriented, Aptos</small><br>
+        <img src="screenshots/functions-office.png" alt="First page of Linear Functions in Office style" width="280">
+      </td>
     </tr>
     <tr>
-      <td>Modern</td>
+      <td>
+        <strong>Modern</strong><br>
+        <small>Implemented · geometric, crisp, Inter</small><br>
+        <img src="screenshots/functions-modern.png" alt="First page of Linear Functions in Modern style" width="280">
+      </td>
     </tr>
     <tr>
-      <td>Learning</td>
+      <td>
+        <strong>Learning</strong><br>
+        <small>TODO · larger, slower-paced learning layout</small>
+      </td>
     </tr>
     <tr>
-      <td>Playful</td>
+      <td>
+        <strong>Playful</strong><br>
+        <small>TODO · friendly, approachable worksheet layout</small>
+      </td>
     </tr>
   </tbody>
 </table>
 
+The complete source is [`examples/functions-en.md`](examples/functions-en.md).
+The same file can also be rendered as `learning` or `playful`.
+
 ## Install
 
-Install with `sh install.sh` and call `pandoc-worksheets example.md` to output `example.pdf`.
-Add `--debug` when you want the layout grid in the generated worksheet; it is a
-compile-time option and does not need to be written into the Markdown YAML.
-Use `--style modern` or another built-in style for a one-off override of the
-Markdown `style:` value.
+Install with `sh install.sh`, then run `pandoc-worksheets example.md` to create
+`example.pdf`. Add `--debug` for the layout grid; it is a compile-time option
+and does not need to be written into the Markdown YAML.
 
 ## Available components
 
-|Name | Markdown | Preview |
-|-----|----------|---------|
-| Answer lines | `[]{lines=4}` | <img src="screenshots/answer-lines.png" alt="Answer lines" width="420"> |
-| Columns | `.columns-50` with `.column` blocks | <img src="screenshots/columns-50.png" alt="Two worksheet columns" width="420"> |
-| Boards </br>(`blank`, `grid`, `millimeter`, `dotted`, `lined`, `coordinates`, `isometric`, `polar` and `staff`) | `[]{.board .grid}` | <img src="../slides/examples/boards.png" alt="Available board surfaces" width="560"> |
-| Callouts (`hint`, `note`, `definition`, `example`) | `> [!hint]` | <img src="screenshots/callouts.png" alt="Worksheet callouts" width="420"> |
+These are the visual building blocks a teacher can place in a worksheet:
 
-## Further
+| Component | Markdown | What it looks like |
+|-----------|----------|-------------------|
+| Answer lines<br><small>space for handwritten work</small> | `[]{lines=4}` | <img src="screenshots/answer-lines.png" alt="Three answer lines below two exercises" width="420"> |
+| Columns<br><small>place tasks side by side</small> | `.columns-50` with `.column` blocks | <img src="screenshots/columns-50.png" alt="Two equal worksheet columns with answer lines" width="420"> |
+| Boards<br><small>ready-made writing and drawing surfaces</small> | `[]{.board .grid}` | <img src="../slides/examples/boards.png" alt="Grid, blank, lined, dotted, millimeter, coordinate, isometric, polar, and staff boards" width="560"> |
+| Callouts<br><small>highlight hints, rules, notes, or definitions</small> | `> [!hint] Hint` | <img src="screenshots/callouts.png" alt="Example hint, definition, note, and custom callout boxes" width="420"> |
 
-- [Typsidian]()
-- [obsidius]()
-- [ditto]()
-- [Alertoni]()
-- [calloutly]()
+Available board surfaces are `blank`, `grid`, `millimeter`, `dotted`, `lined`,
+`lined-margin`, `coordinates`, `isometric`, `polar`, and `staff`.
+
+<details>
+<summary>CLI options and Markdown vocabulary</summary>
+
+### Commands
+
+```sh
+sh install.sh
+pandoc-worksheets input.md [output.pdf]
+pandoc-worksheets --typst input.md [output.typ]
+pandoc-worksheets --debug input.md
+pandoc-worksheets --style modern input.md
+pandoc-worksheets --accent blue input.md
+pandoc-worksheets --accent "#4472C4" input.md
+pandoc-worksheets --help
+```
+
+`--style` accepts `office`, `minimal`, `learning`, `modern`, or `playful`.
+`--accent` accepts a named accent (`blue`, `orange`, `purple`, `red`, `green`,
+`brown`, `teal`, or `yellow`) or a `#RGB` / `#RRGGBB` color.
+Short forms are `-s` for `--style`, `-a` for `--accent`, and `-h` for
+`--help`.
+
+### YAML
+
+```yaml
+title: Linear Functions
+worksheet: 4
+lang: en
+style: office
+accent: blue
+```
+
+The command-line `--style` and `--accent` values override the corresponding
+YAML values for that render.
+
+### Markdown vocabulary
+
+- Exercise heading: `# Title {.ex}` (also `.exercise`)
+- Columns: `.columns-20`, `.columns-40`, `.columns-50`, `.columns-60`,
+  `.columns-80`, or `.columns-3`, containing `.column` blocks
+- Centered columns: add `.center` to the column layout or a column
+- Response lines: `[]{lines=4}` or `[]{lines=4 label="Work"}`
+- Inline response field: `[Date]{.blank width=2cm}`
+- Boards: `[]{.board .grid height=4cm}`
+- Page break: `[]{.pagebreak}` or `[]{.pagebreak landscape}`
+- Callouts: `> [!hint] Hint`. The type chooses the visual meaning and icon:
+  - Information: `info`, `note`, `todo`, `plain`, `quote`, `cite`
+  - Learning support: `hint`, `tip`, `important`, `abstract`, `summary`, `tdlr`, `tldr`
+  - Explanations: `example`, `definition`, `rule`
+  - Warnings and questions: `warning`, `caution`, `attention`, `question`, `help`, `faq`
+  - Problems: `danger`, `error`, `failure`, `fail`, `missing`, `bug`
+  - Completion: `check`, `done`, `success`
+
+</details>
