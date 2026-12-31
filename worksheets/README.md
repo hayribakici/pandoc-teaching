@@ -1,6 +1,6 @@
 # pandoc-worksheets
 
-Write modular, stylized and printable Typst worksheets with Pandoc and Markdown.
+Write modular, stylized and printable grid-based Typst worksheets with Pandoc and Markdown.
 
 <div align="center">
   <img
@@ -15,7 +15,7 @@ Write modular, stylized and printable Typst worksheets with Pandoc and Markdown.
 
 Styles can be chosen from the following style presets:
 
-| Minimal</br><small>(LaTex-like)</small> |Office</br><small>(Office-like)</small> | Modern</br><small>(Swiss-inspired)</small> | Learning</br><small>(Spacious)</small> | Playful</br><small>(Friendly)</small> |
+| Minimal</br><small>(LaTeX-like)</small> |Office</br><small>(Office-like)</small> | Modern</br><small>(Swiss-inspired)</small> | Learning</br><small>(Spacious)</small> | Playful</br><small>(Friendly)</small> |
 |:---:|:---:|:---:|:---:|:---:|
 |<img src="screenshots/functions-minimal.png" alt="First page of Linear Functions in Minimal style" width="280">| <img src="screenshots/functions-office.png" alt="First page of Linear Functions in Office style" width="280"> | <img src="screenshots/functions-modern.png" alt="First page of Linear Functions in Modern style" width="280"> | <img src="screenshots/functions-learning.png" alt="First page of Linear Functions in Learning style" width="280"> | in progress|
 
