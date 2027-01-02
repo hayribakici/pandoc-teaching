@@ -63,7 +63,7 @@ The worksheet vocabulary stays small. Each component is optional and follows the
         <h3>Blank fields</h3>
         <img src="screenshots/components/blank-fields.png" alt="Worksheet with inline blank fields" width="360">
         <p>Short inline response fields for names, dates, values, or missing terms.</p>
-        <pre><code>[Date]{.blank width=25mm}</code></pre>
+        <code>[Date]{.blank width=25mm}</code>
       </td>
     </tr>
     <tr>
@@ -77,7 +77,7 @@ The worksheet vocabulary stays small. Each component is optional and follows the
         <h3>Boards</h3>
         <img src="screenshots/components/boards.png" alt="Available grid, lined, dotted, coordinate, isometric, polar, and staff boards" width="360">
         <p>Ready-made surfaces</p>
-        <pre><code>[]{.board .grid height=4cm}</code></pre>
+        <code>[]{.board .grid height=4cm}</code>
       </td>
     </tr>
     <tr>
@@ -92,8 +92,8 @@ The worksheet vocabulary stays small. Each component is optional and follows the
         <img src="screenshots/components/side-notes.png" alt="A worksheet paragraph with a side note in the outer margin" width="360">
         <p>Place short notes in the outer margin.</br>
         <small>Available in <strong>Office, Modern, and Playful</strong>.</small></p>
-        <pre><code>... identify both values in a graph.[^slope]
-[^slope]: **Slope** describes ...</code></pre>
+        <code>... identify both values in a graph.[^slope]
+[^slope]: **Slope** describes ...</code>
       </td>
     </tr>
   </tbody>
