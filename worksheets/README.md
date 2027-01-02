@@ -71,31 +71,39 @@ The worksheet vocabulary stays small. Each component is optional and follows the
         <h3>Columns</h3>
         <img src="screenshots/components/columns.png" alt="Two worksheet tasks arranged in columns" width="360">
         <p>Place related tasks next to each other without writing layout code.</p>
-        <code>:::: {.columns-50}</code>
-      </td>
-      <td width="50%" valign="top">
-        <h3>Boards</h3>
-        <img src="screenshots/components/boards.png" alt="Available grid, lined, dotted, coordinate, isometric, polar, and staff boards" width="360">
-        <p>Ready-made surfaces</p>
-        <code>[]{.board .grid height=4cm}</code>
-      </td>
-    </tr>
-    <tr>
-      <td width="50%" valign="top">
-        <h3>Callouts</h3>
-        <img src="screenshots/components/callouts.png" alt="Hint, example, rule, warning, and completion callouts" width="360">
-        <p>Highlight hints, rules, definitions, examples, warnings etc.</p>
-        <code>&gt; [!definition] The slope describes the rate of change.</code>
-      </td>
-      <td width="50%" valign="top">
-        <h3>Side notes</h3>
-        <img src="screenshots/components/side-notes.png" alt="A worksheet paragraph with a side note in the outer margin" width="360">
-        <p>Place short notes in the outer margin.</br>
-        <small>Available in <strong>Office, Modern, and Playful</strong>.</small></p>
-        <code>... identify both values in a graph.[^slope]
+        <code>:::: {.columns-50}
+::: {.column}
+**Task A**
+:::
+::: {.column}
+**Tasb B**
+:::
+::::</code>
+</td>
+<td width="50%" valign="top">
+<h3>Boards</h3>
+<img src="screenshots/components/boards.png" alt="Available grid, lined, dotted, coordinate, isometric, polar, and staff boards" width="360">
+<p>Ready-made surfaces</p>
+<code>[]{.board .grid height=4cm}</code>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<h3>Callouts</h3>
+<img src="screenshots/components/callouts.png" alt="Hint, example, rule, warning, and completion callouts" width="360">
+<p>Highlight hints, rules, definitions, examples, warnings etc.</p>
+<code>&gt; [!definition] The slope describes the rate of change.</code>
+</td>
+<td width="50%" valign="top">
+<h3>Side notes</h3>
+<img src="screenshots/components/side-notes.png" alt="A worksheet paragraph with a side note in the outer margin" width="360">
+<p>Place short notes in the outer margin.</br>
+<small>Available in <strong>Office, Modern, and Playful</strong>.</small></p>
+<code>... identify both values in a graph.[^slope]
 [^slope]: **Slope** describes ...</code>
-      </td>
-    </tr>
+</td>
+</tr>
+
   </tbody>
 </table>
 
