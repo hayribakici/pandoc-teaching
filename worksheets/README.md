@@ -83,6 +83,16 @@ The worksheet vocabulary stays small. Each component is optional and follows the
 <code>&gt; [!hint] Hint</code>
 </td>
 </tr>
+<tr>
+<td colspan="2" valign="top">
+<h3>Side notes</h3>
+<img src="screenshots/components/side-notes.png" alt="A worksheet paragraph with a side note in the outer margin" width="520">
+<p>Place short definitions or terminology notes in the outer margin. Side notes are currently available in <strong>Office, Modern, and Playful</strong>.
+</p>
+<pre><code>Describe in complete sentences how you identify both values in a graph.[^slope]
+[^slope]: **Slope** describes ...</code></pre>
+</td>
+</tr>
 </table>
 
 <details>

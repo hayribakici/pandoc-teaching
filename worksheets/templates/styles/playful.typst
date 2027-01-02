@@ -25,10 +25,16 @@
       top: 23mm,
       bottom: 22mm,
       left: 21mm,
-      right: 21mm,
+      right: 30mm,
     ),
     header: true,
     footer: true,
+    sidenotes: (
+      side: "right",
+      width: 23mm,
+      size: 9pt,
+      leading: 1.15em,
+    ),
   ),
   text: (
     body: (
