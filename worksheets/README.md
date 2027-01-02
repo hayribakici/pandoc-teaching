@@ -46,17 +46,21 @@ pandoc-worksheets --style office examples/functions-en.md
 
 The worksheet vocabulary stays small. Each component is optional and follows the selected style.
 
-<table>
+<table width="100%">
+<colgroup>
+<col width="50%">
+<col width="50%">
+</colgroup>
 <tr>
 <td width="50%" valign="top">
 <h3>Answer lines</h3>
-<img src="screenshots/components/answer-lines.png" alt="Worksheet with answer lines for handwritten work" width="520">
+<img src="screenshots/components/answer-lines.png" alt="Worksheet with answer lines for handwritten work" width="100%">
 <p>Space for calculations, explanations, or longer written answers.</p>
 <code>[]{lines=4}</code>
 </td>
 <td width="50%" valign="top">
 <h3>Blank fields</h3>
-<img src="screenshots/components/blank-fields.png" alt="Worksheet with inline blank fields" width="520">
+<img src="screenshots/components/blank-fields.png" alt="Worksheet with inline blank fields" width="100%">
 <p>Short inline response fields for names, dates, values, or missing terms.</p>
 <code>[Date]{.blank width=25mm}</code>
 </td>
@@ -64,13 +68,13 @@ The worksheet vocabulary stays small. Each component is optional and follows the
 <tr>
 <td width="50%" valign="top">
 <h3>Columns</h3>
-<img src="screenshots/components/columns.png" alt="Two worksheet tasks arranged in columns" width="520">
+<img src="screenshots/components/columns.png" alt="Two worksheet tasks arranged in columns" width="100%">
 <p>Place related tasks next to each other without writing layout code.</p>
 <code>:::: {.columns-50}</code>
 </td>
 <td width="50%" valign="top">
 <h3>Boards</h3>
-<img src="screenshots/components/boards.png" alt="Available grid, lined, dotted, coordinate, isometric, polar, and staff boards" width="520">
+<img src="screenshots/components/boards.png" alt="Available grid, lined, dotted, coordinate, isometric, polar, and staff boards" width="100%">
 <p>Ready-made surfaces for drawing, writing, graphs, and coordinate systems.</p>
 <code>[]{.board .grid height=4cm}</code>
 </td>
@@ -78,13 +82,13 @@ The worksheet vocabulary stays small. Each component is optional and follows the
 <tr>
 <td width="50%" valign="top">
 <h3>Callouts</h3>
-<img src="screenshots/components/callouts.png" alt="Hint, example, rule, warning, and completion callouts" width="520">
+<img src="screenshots/components/callouts.png" alt="Hint, example, rule, warning, and completion callouts" width="100%">
 <p>Highlight hints, rules, definitions, examples, warnings, and other teaching notes.</p>
 <code>&gt; [!hint] Hint</code>
 </td>
 <td width="50%" valign="top">
 <h3>Side notes</h3>
-<img src="screenshots/components/side-notes.png" alt="A worksheet paragraph with a side note in the outer margin" width="520">
+<img src="screenshots/components/side-notes.png" alt="A worksheet paragraph with a side note in the outer margin" width="100%">
 <p>Place short definitions or terminology notes in the outer margin. Side notes are currently available in <strong>Office, Modern, and Playful</strong>.
 </p>
 <pre><code>Describe in complete sentences how you identify both values in a graph.[^slope]
