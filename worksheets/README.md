@@ -56,40 +56,42 @@ The worksheet vocabulary stays small. Each component is optional and follows the
       <td width="50%" valign="top">
         <h3>Answer lines</h3>
         <img src="screenshots/components/answer-lines.png" alt="Worksheet with answer lines for handwritten work" width="360">
-        <code>[]{lines=4}</code>
+        <p>Space for calculations, explanations, or longer written answers.</p>
+        <pre><code>[]{lines=4}</code></pre>
       </td>
       <td width="50%" valign="top">
         <h3>Blank fields</h3>
         <img src="screenshots/components/blank-fields.png" alt="Worksheet with inline blank fields" width="360">
-        <p>Short inline response fields.</p>
-        <code>[Date]{.blank width=25mm}</code>
+        <p>Short inline response fields for names, dates, values, or missing terms.</p>
+        <pre><code>[Date]{.blank width=25mm}</code></pre>
       </td>
     </tr>
     <tr>
       <td width="50%" valign="top">
         <h3>Columns</h3>
         <img src="screenshots/components/columns.png" alt="Two worksheet tasks arranged in columns" width="360">
+        <p>Place related tasks next to each other without writing layout code.</p>
         <code>:::: {.columns-50}</code>
       </td>
       <td width="50%" valign="top">
         <h3>Boards</h3>
         <img src="screenshots/components/boards.png" alt="Available grid, lined, dotted, coordinate, isometric, polar, and staff boards" width="360">
-        <p>Ready-made surfaces.</p>
-        <code>[]{.board .grid height=4cm}</code>
+        <p>Ready-made surfaces</p>
+        <pre><code>[]{.board .grid height=4cm}</code></pre>
       </td>
     </tr>
     <tr>
       <td width="50%" valign="top">
         <h3>Callouts</h3>
         <img src="screenshots/components/callouts.png" alt="Hint, example, rule, warning, and completion callouts" width="360">
-        <p>Highlight hints, rules, definitions, examples, warnings, and other teaching notes.</p>
+        <p>Highlight hints, rules, definitions, examples, warnings etc.</p>
         <code>&gt; [!hint] Hint</code>
       </td>
       <td width="50%" valign="top">
         <h3>Side notes</h3>
         <img src="screenshots/components/side-notes.png" alt="A worksheet paragraph with a side note in the outer margin" width="360">
-        <p>Place short notes in the outer margin. </br>
-        <small>Available in <strong>Office, </br>Modern, and Playful</strong>.</small></p>
+        <p>Place short notes in the outer margin.</br>
+        <small>Available in <strong>Office, Modern, and Playful</strong>.</small></p>
         <pre><code>... identify both values in a graph.[^slope]
 [^slope]: **Slope** describes ...</code></pre>
       </td>
