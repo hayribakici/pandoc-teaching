@@ -46,7 +46,7 @@ pandoc-worksheets --style office examples/functions-en.md
 
 The worksheet vocabulary stays small. Each component is optional and follows the selected style.
 
-<table width="100%">
+<table width="100%" style="table-layout: fixed;">
 <colgroup>
 <col width="50%">
 <col width="50%">
