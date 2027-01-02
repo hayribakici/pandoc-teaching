@@ -99,6 +99,11 @@ local function Header(header)
   return utils.typst("#exercise-heading([%s])", utils.stringify(header.content))
 end
 
+local function Note(note)
+  local content = pandoc.write(pandoc.Pandoc(note.content), "typst")
+  return utils.typst_inline("#worksheet-sidenote[%s]", content)
+end
+
 local function Div(div)
   return columns.Div(div)
     or boards.Div(div)
@@ -138,5 +143,6 @@ return {
     BlockQuote = callouts.BlockQuote,
     Para = Para,
     Span = Span,
+    Note = Note,
   }
 }

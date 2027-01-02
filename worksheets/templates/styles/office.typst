@@ -31,6 +31,11 @@
     ),
     header: true,
     footer: true,
+    sidenotes: (
+      width: 20mm,
+      size: 9pt,
+      leading: 1em,
+    ),
   ),
   text: (
     body: (

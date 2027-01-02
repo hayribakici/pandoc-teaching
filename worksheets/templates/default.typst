@@ -7,6 +7,7 @@
 #import "components/debug-grid.typst": debug-page-grid
 #import "components/response-space.typst": *
 #import "components/worksheet-boards.typst" as boards
+#import "components/sidenotes.typst" as sidenotes
 #import "@preview/linguify:0.5.0": *
 #import "utils.typst": capitalize, resolve-accent, resolve-style
 
@@ -22,6 +23,23 @@
 
 #let localized(key) = context { capitalize(linguify-raw(key)) }
 #let localized-abbr(key) = context { upper(linguify-raw(key)) }
+
+#let worksheet-sidenote(body) = context {
+  let style = selected-style.get()
+  let settings = style.page.at("sidenotes", default: none)
+
+  if settings == none {
+    footnote(body)
+  } else {
+    sidenotes.render(style, body)
+  }
+}
+
+#let init-sidenotes(style) = {
+  if style.page.at("sidenotes", default: none) != none {
+    sidenotes.init(style)
+  }
+}
 
 #let blank(width: 3em) = context {
   response-field(selected-style.get(), width: width)
@@ -179,6 +197,8 @@
     header: worksheet-header(active-style, worksheet-number, title),
     footer: worksheet-footer(active-style, title),
   )
+
+  init-sidenotes(active-style)
 
   {
     // apply styles to headings h1-h5

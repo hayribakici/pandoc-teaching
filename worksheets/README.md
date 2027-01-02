@@ -17,7 +17,7 @@ Styles can be chosen from the following style presets:
 
 | Minimal</br><small>(LaTeX-like)</small> |Office</br><small>(Office-like)</small> | Modern</br><small>(Swiss-inspired)</small> | Learning</br><small>(Spacious)</small> | Playful</br><small>(Friendly)</small> |
 |:---:|:---:|:---:|:---:|:---:|
-|<img src="screenshots/functions-minimal.png" alt="First page of Linear Functions in Minimal style" width="280">| <img src="screenshots/functions-office.png" alt="First page of Linear Functions in Office style" width="280"> | <img src="screenshots/functions-modern.png" alt="First page of Linear Functions in Modern style" width="280"> | <img src="screenshots/functions-learning.png" alt="First page of Linear Functions in Learning style" width="280"> | in progress|
+|<img src="screenshots/functions-minimal.png" alt="First page of Linear Functions in Minimal style" width="280">| <img src="screenshots/functions-office.png" alt="First page of Linear Functions in Office style" width="280"> | <img src="screenshots/functions-modern.png" alt="First page of Linear Functions in Modern style" width="280"> | <img src="screenshots/functions-learning.png" alt="First page of Linear Functions in Learning style" width="280"> | <img src="screenshots/functions-playful.png" alt="First page of Linear Functions in Playful style" width="280">|
 
 ## Requirements
 
@@ -32,7 +32,8 @@ Styles can be chosen from the following style presets:
 - Typst packages:
   - [Alertoni](https://typst.app/universe/package/alertoni),
   - [Tableau Icons](https://typst.app/universe/package/tableau-icons),
-  - [Linguify](https://typst.app/universe/package/linguify)
+  - [Linguify](https://typst.app/universe/package/linguify),
+  - [Marginalia](https://typst.app/universe/package/marginalia)
 
 ## Try it
 

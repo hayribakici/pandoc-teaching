@@ -26,7 +26,7 @@ lang: en
 > [!rule] Rule
 > In $f(x) = mx + b$, $m$ is the **slope** and $b$ is the **y-intercept**.
 
-A linear function describes a straight line. The value $m$ tells you how steeply the line rises or falls when you move one unit to the right along the $x$-axis. The value $b$ shows where the line crosses the $y$-axis. Describe in complete sentences how you identify both values in a graph.
+A linear function describes a straight line. The value $m$ tells you how steeply the line rises or falls when you move one unit to the right along the $x$-axis. The value $b$ shows where the line crosses the $y$-axis. Describe in complete sentences how you identify both values in a graph.[^slope]
 
 1. Read the y-intercept $b$.
 2. Choose a suitable slope triangle.
@@ -94,3 +94,5 @@ Substitute the coordinates of $B$ into your function equation. If both sides hav
 Finally, explain how you can tell whether a function equation belongs to a graph. Use the terms **slope**, **y-intercept**, and **point check**. Your explanation should contain at least three complete sentences.
 
 []{lines=4}
+
+[^slope]: **Slope** describes how much the function value changes when the input increases by one unit.

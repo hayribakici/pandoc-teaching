@@ -1,0 +1,44 @@
+#import "@preview/marginalia:0.3.1" as marginalia
+
+#let init(style) = {
+  let settings = style.page.sidenotes
+
+  show: marginalia.setup.with(
+    outer: (
+      far: 2mm,
+      width: settings.width,
+      sep: 3mm,
+    ),
+    top: style.page.margin.top,
+    bottom: style.page.margin.bottom,
+    book: false,
+    clearance: 10pt,
+  )
+}
+
+#let render(style, body) = context {
+  let settings = style.page.sidenotes
+
+  marginalia.note(
+    side: settings.at("side", default: "right"),
+    counter: marginalia.notecounter,
+    numbering: none,
+    anchor-numbering: (..) => super[
+      #text(fill: style.colors.accent)[•]
+    ],
+    flush-numbering: true,
+    keep-order: true,
+    shift: "avoid",
+    text-style: (
+      size: settings.at("size", default: style.text.body.size * 0.8),
+      fill: style.colors.muted,
+    ),
+    par-style: (
+      leading: settings.at("leading", default: 1em),
+      spacing: 0pt,
+    ),
+    block-style: (
+      width: 100%,
+    ),
+  )[#body]
+}
