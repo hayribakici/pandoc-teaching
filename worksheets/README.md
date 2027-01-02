@@ -76,15 +76,13 @@ The worksheet vocabulary stays small. Each component is optional and follows the
 </td>
 </tr>
 <tr>
-<td colspan="2" valign="top">
+<td width="50%" valign="top">
 <h3>Callouts</h3>
 <img src="screenshots/components/callouts.png" alt="Hint, example, rule, warning, and completion callouts" width="520">
 <p>Highlight hints, rules, definitions, examples, warnings, and other teaching notes.</p>
 <code>&gt; [!hint] Hint</code>
 </td>
-</tr>
-<tr>
-<td colspan="2" valign="top">
+<td width="50%" valign="top">
 <h3>Side notes</h3>
 <img src="screenshots/components/side-notes.png" alt="A worksheet paragraph with a side note in the outer margin" width="520">
 <p>Place short definitions or terminology notes in the outer margin. Side notes are currently available in <strong>Office, Modern, and Playful</strong>.
