@@ -28,10 +28,17 @@
       top: 22mm,
       bottom: 20mm,
       left: 20mm,
-      right: 20mm,
+      // Reserve a narrow right rail for marginal notes.
+      right: 31mm,
     ),
     header: true,
     footer: true,
+    sidenotes: (
+      side: "right",
+      width: 24mm,
+      size: 8.5pt,
+      leading: 1em,
+    ),
   ),
   text: (
     body: (
