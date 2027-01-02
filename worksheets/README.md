@@ -57,7 +57,7 @@ The worksheet vocabulary stays small. Each component is optional and follows the
         <h3>Answer lines</h3>
         <img src="screenshots/components/answer-lines.png" alt="Worksheet with answer lines for handwritten work" width="360">
         <p>Space for calculations, explanations, or longer written answers.</p>
-        <pre><code>[]{lines=4}</code></pre>
+        <code>[]{lines=4}</code>
       </td>
       <td width="50%" valign="top">
         <h3>Blank fields</h3>
